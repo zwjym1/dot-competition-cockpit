@@ -1,88 +1,355 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>我的比赛进度看板</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f766e'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white'>赛</text></svg>">
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand-row">
-      <h1>我的比赛进度看板</h1>
-      <span class="live-pill"><i class="pulse"></i><span id="live-time">实时同步中</span></span>
-    </div>
-    <nav class="page-tabs" role="tablist" aria-label="选择比赛">
-      <button id="tab-ac40" class="ptab active" role="tab" aria-selected="true">🚀 华为 AC40</button>
-      <button id="tab-fro" class="ptab" role="tab" aria-selected="false">🏆 FrontierOR</button>
-    </nav>
-  </header>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self' data:; base-uri 'none'; object-src 'none'"><title>Competition Cockpit · 我的比赛看板</title><style>
+:root{--bg:#f2f6fb;--card:#fff;--text:#142338;--muted:#576c80;--line:#dce7ed;--teal:#0f766e;--soft:#e6f5f1;--amber:#a86008;--amber-bg:#fff4de;--red:#ad2b35;--red-bg:#fff0f0;--green:#176849;--green-bg:#eaf8f2;--slate:#43586e;--shadow:0 8px 30px rgba(31,65,87,.06);--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft Yahei",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #0ea5e9;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:20px;font-weight:850;letter-spacing:-.03em}h2{font-size:18px;letter-spacing:-.01em;line-height:1.45}h3{font-size:15px}a{color:var(--teal)}.wrap{max-width:1100px;margin:auto;padding:0 20px}.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);padding:14px 0 11px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.brand-main{display:flex;align-items:center;gap:10px}.logo{display:grid;background:var(--teal);color:white;border-radius:11px;width:37px;height:37px;place-items:center;font-weight:800;font-size:19px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--teal)}.meta{color:var(--muted);font-size:12px;text-align:right}.nav{display:flex;gap:7px;border:1px solid var(--line);background:#eef3f6;border-radius:12px;padding:4px}.tab{flex:1;color:var(--muted);font-weight:800;border:0;background:transparent;padding:9px 12px;border-radius:8px;display:flex;justify-content:center;align-items:center;gap:7px}.tab[aria-selected=true]{color:var(--teal);background:white;box-shadow:0 1px 7px #162a3a12}.subnote{font-size:12px;color:var(--muted);padding:10px 0 0}.label{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800;white-space:nowrap;line-height:1.3}.label:before{content:"";width:7px;height:7px;border-radius:100%;background:currentColor}.verified{background:var(--green-bg);color:var(--green)}.pending{background:var(--amber-bg);color:#985605}.blocked{background:var(--red-bg);color:var(--red)}.unknown{background:#eef1f5;color:#65778b}.main{padding:18px 20px 40px}.view[hidden]{display:none}.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}.cardhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:15px}.muted{color:var(--muted);font-size:12px}.section-index{font-size:11px;color:var(--teal);letter-spacing:.11em;text-transform:uppercase;font-weight:800;margin-bottom:4px}.hero{background:linear-gradient(125deg,#0d554f,#11364c 85%);color:#fff;border-radius:18px;padding:23px 25px 20px;margin-bottom:15px;box-shadow:0 8px 22px #103b3820}.hero .eyebrow{color:#a6e3d2}.hero h2{font-size:23px;margin:8px 0}.hero .hero-note{color:#c7e3e2;font-size:13px;max-width:840px}.hero .label{margin-top:3px}.metrics{display:grid;grid-template-columns:1.15fr 1.15fr 1.05fr .8fr;gap:9px;margin-top:18px}.metric{border:1px solid #ffffff26;border-radius:11px;background:#fff1;padding:12px;min-width:0}.metric span{display:block;color:#bfe2df;font-size:11px;margin-bottom:6px}.metric strong{display:block;color:white;font-size:22px;line-height:1.15;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric small{display:block;color:#d3e9eb;font-size:11px;margin-top:5px}.scoreline{margin:18px 0 3px;background:#ffffff20;border-radius:10px;height:8px;overflow:hidden}.scoreline i{display:block;height:8px;border-radius:10px;background:linear-gradient(90deg,#83e2c8,#d1f1ab)}.bar-labels{display:flex;justify-content:space-between;color:#d4e9e6;font-size:11px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2>*{min-width:0}.callout{padding:12px 13px;border-radius:11px;background:#f6faf9;border-left:4px solid #159485;font-size:13px}.callout.amber{background:var(--amber-bg);border-color:#d49a34}.decision{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}.verdict{font-size:23px;color:var(--teal);font-weight:850;letter-spacing:-.03em;margin:3px 0 9px}.decision p{font-size:13px}.why{border:1px solid var(--line);border-radius:13px;padding:13px;background:#f7fafb}.why div+div{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.why strong{display:block;font-size:12px;margin-bottom:3px}.why span{font-size:12px;color:var(--muted)}.archnav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 14px}.route{border:1px solid var(--line);background:#f7fafb;border-radius:11px;text-align:left;padding:11px 12px;color:var(--text);min-width:0}.route strong{display:block;font-size:14px}.route small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.route[aria-pressed=true]{border-color:#0a8d7b;background:#e7f6f1;box-shadow:inset 0 0 0 1px #0a8d7b}.route .label{margin:0 0 6px}.flow-area{background:#f4f8f8;border:1px solid #d9e6e8;border-radius:14px;padding:15px;position:relative;overflow:hidden;background-image:radial-gradient(#91a5a622 1px,transparent 1px);background-size:13px 13px}.flow-line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:5px 0 14px}.node{position:relative;background:white;border:1px solid #c8d9de;border-radius:11px;padding:12px 9px;text-align:left;min-width:0;color:var(--text);display:flex;flex-direction:column;gap:6px;min-height:124px}.node:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:43%;width:16px;color:#819c9a;text-align:center;font-weight:900;pointer-events:none}.node.active{background:#e7f7f1;border-color:#0f766e;box-shadow:0 0 0 2px #15948535}.node.active .node-num{background:#0f766e;color:#fff}.node.active:not(:last-child):after{color:#0f766e;animation:arrow 1.15s ease-out infinite}.node.done{border-color:#9ccdc0}.node-name{font-size:13px;font-weight:850;line-height:1.3}.node small{display:block;color:#58707e;font-size:10.5px;line-height:1.45}.node-num{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:8px;font-weight:850;font-size:11px;background:#e5eef0;color:#38646b}.route-desc{font-size:12px;color:#466273;margin-bottom:9px}.branch{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:5px 0 12px}.branchbox{border-radius:10px;border:1px solid #cbded7;background:#f4fbf6;padding:10px 12px}.branchbox.negative{background:#fff4f3;border-color:#eed4d3}.branchbox strong{display:block;font-size:13px;margin-bottom:3px}.branchbox span{font-size:11px;color:#536674}.branchbox.active{box-shadow:0 0 0 2px #0f766e55}.branchbox.negative.active{box-shadow:0 0 0 2px #d5384f55}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid #dbe5e5;margin-top:12px;padding-top:10px}.btn{font-size:12px;border:1px solid #c9d7dc;background:#fff;color:#2e4b5c;min-height:34px;border-radius:8px;font-weight:750;padding:6px 11px}.btn:hover{border-color:#0f766e;color:#0f766e}.btn.primary{border-color:var(--teal);background:var(--teal);color:#fff}.btn[aria-pressed=true]{background:#e2f3ed;border-color:var(--teal);color:var(--teal)}.controls .step-count{margin-left:auto;color:#58717b;font-size:11px;font-variant-numeric:tabular-nums}.detail{display:grid;grid-template-columns:32px 1fr;gap:11px;margin-top:12px;background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.detail-num{display:grid;place-items:center;border-radius:9px;background:#0f766e;color:#fff;width:31px;height:31px;font-weight:850}.detail strong{display:block;font-size:13px;margin-bottom:3px}.detail p{font-size:12px;color:#466273}.diagram-caption{margin-top:8px;color:#65778b;font-size:11px}.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.comp{border-radius:12px;background:#f8fafc;border:1px solid var(--line);padding:12px;min-width:0}.comp h3{font-size:14px;margin:9px 0 4px}.comp p{font-size:12px;color:#466273}.comp strong.big{display:block;font-size:19px;line-height:1.3;margin-top:5px;font-variant-numeric:tabular-nums}.fact-row{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}.fact-row:last-of-type{border-bottom:0}.fact-row b{font-weight:780}.fact-row a,.fact-row .label{flex-shrink:0}.fact-row .desc{display:block;color:var(--muted);font-size:11px;margin-top:3px}.evidence-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.chart{width:100%;height:auto;display:block}.chart text{font-family:inherit}.chart-point{cursor:pointer;outline:none}.chart-point:focus circle,.chart-point:focus-visible circle{stroke:#0f766e;stroke-width:4}.chart-note{padding:10px 12px;border-radius:10px;background:#f5f8fb;color:#3a5668;font-size:12px;min-height:42px}.trendcard{display:grid;grid-template-columns:1.55fr .75fr;gap:17px}.chartscroll{overflow:auto;max-width:100%}.chartscroll svg{min-width:480px}.bars{margin:10px 0 3px}.barrow{margin:14px 0}.barrow .bartext{display:flex;justify-content:space-between;font-size:12px;font-weight:750;gap:10px}.barrow .rail{height:8px;background:#e6eef2;border-radius:5px;overflow:hidden;margin:6px 0 5px}.barrow .rail i{display:block;height:100%;border-radius:5px;background:#0f766e}.barrow small{font-size:10.5px;color:var(--muted)}.result{padding:10px 12px;border-radius:10px;background:#fff6e3;color:#845000;font-size:12px;font-weight:700;margin-top:12px}.status-row{display:grid;grid-template-columns:minmax(140px,.85fr) minmax(0,1.6fr) auto;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.status-row:last-child{border-bottom:0}.status-row strong{font-size:13px}.status-row p{font-size:12px;color:var(--muted)}.status-row .label{justify-self:end}.ticket{padding:13px;border:1px solid var(--line);background:#f8fafb;border-radius:12px}.ticket h3{margin:8px 0 4px}.ticket p{font-size:12px;color:#466273}.families{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.family{border:1px solid var(--line);background:#f8fafb;border-radius:10px;padding:10px 11px;display:flex;justify-content:space-between;gap:6px;align-items:center}.family b{font-size:12px;overflow-wrap:anywhere}.family small{color:var(--muted);font-size:11px}.family.done{background:#eff9f2;border-color:#cbe7d5}.family .label{font-size:10px}.note{color:#526a7c;font-size:12px;background:#f8fafb;border:1px dashed #c9dce2;padding:12px;border-radius:11px}.footer{font-size:11px;color:#60788a;padding:10px 0;text-align:center}.narrative{display:grid;grid-template-columns:1fr 1fr;gap:10px}.narrative b{display:block;font-size:12px;margin-bottom:6px}.narrative p{font-size:12px;color:var(--muted)}.pill{font-size:11px;border:1px solid #cbd5df;background:#f6f8fa;border-radius:999px;padding:4px 9px;color:#526779;font-weight:700}.stage-warning{color:#7f500b;font-weight:750}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes arrow{0%,100%{opacity:.45;transform:translateX(-2px)}50%{opacity:1;transform:translateX(2px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:800px){.wrap{padding-left:14px;padding-right:14px}.main{padding:14px 14px 32px}.hero{padding:20px}.metric strong{font-size:19px}.decision,.trendcard{grid-template-columns:1fr}.flow-line{gap:10px}.node:not(:last-child)::after{right:-10px;width:10px}.node{padding:10px 7px}.node-name{font-size:12px}.node small{font-size:10px}}
+@media(max-width:580px){.wrap{padding:0 11px}.main{padding:12px 10px 28px}.top{padding:10px 0 7px}.brand{align-items:flex-start;gap:7px;margin-bottom:8px}.brand-main{gap:7px}.logo{width:31px;height:31px;border-radius:8px;font-size:17px}h1{font-size:15.5px}.eyebrow{font-size:9px}.meta{font-size:10px;max-width:115px}.nav .tab{font-size:12px;padding:8px 4px}.subnote{font-size:10px;padding-top:7px}.card{padding:13px;border-radius:13px;margin-bottom:11px}.cardhead{flex-wrap:wrap;margin-bottom:10px}.hero{padding:16px 13px;margin-bottom:11px;border-radius:14px}.hero h2{font-size:20px}.hero .hero-note{font-size:12px}.metrics{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.metric{padding:10px}.metric strong{font-size:20px}.grid2,.grid3,.compare-grid,.families,.narrative{grid-template-columns:1fr;gap:9px}.verdict{font-size:20px}.archnav{grid-template-columns:1fr 1fr;gap:7px}.route{padding:8px 9px}.route:first-child{grid-column:1/-1}.route .label{font-size:10px}.route strong{font-size:13px}.flow-area{padding:10px}.flow-line{grid-template-columns:1fr;gap:12px;margin:4px 0 12px}.node{display:grid;grid-template-columns:26px 1fr;gap:2px 8px;min-height:0;padding:9px 10px;align-items:center}.node .node-num{grid-row:1/3}.node-name{font-size:13px}.node small{grid-column:2;font-size:11px}.node:not(:last-child)::after{content:"↓";left:50%;right:auto;top:auto;bottom:-12px;height:12px;width:16px;line-height:12px}.branchbox{padding:9px 9px}.branchbox strong{font-size:12px}.branchbox span{font-size:10px}.controls .step-count{margin-left:0;width:100%}.status-row{grid-template-columns:1fr auto;gap:6px 7px}.status-row p{grid-column:1/-1;grid-row:2}.status-row .label{grid-column:2;grid-row:1}.status-row .label{font-size:10px}.label{padding:4px 8px}.comp strong.big{font-size:17px}}
 
-  <main class="container">
-    <!-- ==================== PAGE 1: HUAWEI AC40 ==================== -->
-    <div id="page-ac40" class="page">
-      <section id="ac40-light" class="light-card"></section>
+/* v2 visual system and accessible theme */
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1621;--card:#142332;--text:#e7eff7;--muted:#a9bac9;--line:#314758;--teal:#6dd8c2;--soft:#183e3a;--amber:#ffd18a;--amber-bg:#3a2e20;--red:#ffb0b2;--red-bg:#432b34;--green:#87dfbc;--green-bg:#183a35;--slate:#bccbd8;--shadow:0 8px 24px #070e19b0}
+:root[data-theme="dark"] body{background:var(--bg);color:var(--text)}
+:root[data-theme="dark"] .top{background:#132230f7}
+:root[data-theme="dark"] .nav{background:#0e1d2b}
+:root[data-theme="dark"] .tab[aria-selected=true]{background:#233a4b}
+:root[data-theme="dark"] .hero{background:linear-gradient(125deg,#124a48,#1c344b);color:#fff}
+:root[data-theme="dark"] .logo,:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .detail-num{background:#0b6a60;color:#f1fffc}
+:root[data-theme="dark"] .verified{background:#1b443a;color:#a2eccb}
+:root[data-theme="dark"] .pending{background:#49391f;color:#ffd797}
+:root[data-theme="dark"] .blocked{background:#4b2a34;color:#ffb5ba}
+:root[data-theme="dark"] .unknown{background:#283c50;color:#c4d1de}
+:root[data-theme="dark"] .callout,:root[data-theme="dark"] .why,:root[data-theme="dark"] .route,:root[data-theme="dark"] .comp,:root[data-theme="dark"] .ticket,:root[data-theme="dark"] .family,:root[data-theme="dark"] .note,:root[data-theme="dark"] .pill,:root[data-theme="dark"] .chart-note,:root[data-theme="dark"] .btn{background:#1a2c3d;color:var(--text);border-color:var(--line)}
+:root[data-theme="dark"] .callout.amber,:root[data-theme="dark"] .result{background:#3c3022;color:#f9d59c}
+:root[data-theme="dark"] .route[aria-pressed=true],:root[data-theme="dark"] .btn[aria-pressed=true]{background:#17443f;color:#c6fff0;border-color:#6dd8c2}
+:root[data-theme="dark"] .flow-area{background-color:#102131;border-color:#2b4356;background-image:radial-gradient(#87c1d323 1px,transparent 1px)}
+:root[data-theme="dark"] .flow-area .node,:root[data-theme="dark"] .detail{background:#192d40;color:var(--text);border-color:#3f586d}
+:root[data-theme="dark"] .node.active{background:#194842;border-color:#72e0c6;box-shadow:0 0 0 2px #5ccdb940}
+:root[data-theme="dark"] .node.active .node-num{background:#17675f;color:white}
+:root[data-theme="dark"] .node-num{background:#31465a;color:#b7d8e4}
+:root[data-theme="dark"] .branchbox{background:#18352e;border-color:#376355}
+:root[data-theme="dark"] .branchbox.negative{background:#3d2b34;border-color:#794654}
+:root[data-theme="dark"] .branchbox.active{box-shadow:0 0 0 2px #9ae5c7}
+:root[data-theme="dark"] .branchbox.negative.active{box-shadow:0 0 0 2px #f3a2a8}
+:root[data-theme="dark"] .family.done{background:#18352e;border-color:#376355}
+:root[data-theme="dark"] .flow-area,.route-desc,:root[data-theme="dark"] .diagram-caption,:root[data-theme="dark"] .footer,:root[data-theme="dark"] .comp p,:root[data-theme="dark"] .ticket p,:root[data-theme="dark"] .branchbox span,:root[data-theme="dark"] .detail p,:root[data-theme="dark"] .node small,:root[data-theme="dark"] .controls .step-count,:root[data-theme="dark"] .note,:root[data-theme="dark"] .meta{color:var(--muted)}
+:root[data-theme="dark"] .chart text{fill:#c5d5e3!important}
+:root[data-theme="dark"] .chart line{stroke:#39556a}
+:root[data-theme="dark"] .chart polyline{stroke:#77d6c9}
+.theme-button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:9px;font-weight:800;padding:5px 10px;font-size:12px;min-height:31px}
+.theme-button:hover{border-color:var(--teal)}
+.progress-board{display:grid;grid-template-columns:1fr 1fr;gap:14px}.progress-item{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.progress-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.progress-head h3{font-size:16px}
+.receipt{margin:11px 0 14px}.receipt-title{display:flex;justify-content:space-between;gap:6px;align-items:baseline}.receipt-title strong{font-size:12px}.receipt-title span{font-weight:850;font-variant-numeric:tabular-nums;font-size:13px}
+.receipt-meter{height:10px;background:var(--line);border-radius:100px;overflow:hidden;margin-top:6px}
+.receipt-meter i{display:block;height:100%;background:#319b88;border-radius:100px;transition:width .35s ease}
+.receipt-meter i.caution{background:#d29a46}
+.receipt-note{color:var(--muted);font-size:11px;margin-top:4px}
+.gate-receipt{border-top:1px solid var(--line);padding-top:10px;margin-top:16px}.gate-meter{background:#cb5e65}.gate-meter i{background:#319b88}.progress-decision{margin-top:12px;border-radius:10px;background:var(--red-bg);color:var(--red);font-size:12px;padding:10px 12px;font-weight:750}
+.unknown-track{height:10px;border-radius:100px;background:repeating-linear-gradient(135deg,var(--line),var(--line) 8px,var(--bg) 8px,var(--bg) 16px)}
+.flow-explain{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.layerpanel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
+.layerpanel h3{margin-bottom:9px}
+.stack{display:grid;gap:8px}.layer{display:grid;grid-template-columns:26px 1fr;gap:9px;align-items:start;position:relative;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);min-width:0}
+.layer>span{display:grid;place-items:center;border-radius:7px;width:25px;height:25px;background:var(--soft);color:var(--teal);font-weight:800;font-size:12px}.layer strong{font-size:13px;display:block}.layer p{margin:4px 0 0;font-size:11.8px;color:var(--muted)}
+.mechanism{border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--bg);overflow:hidden}
+.simnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.sim-mode{width:100%;text-align:left;padding:10px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;min-height:68px}
+.sim-mode[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);background:var(--soft)}
+.sim-mode b{display:block;font-size:12px}.sim-mode small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.simtitle{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.simtitle h3{font-size:15px}.scenario-expl{font-size:12px;color:var(--muted);margin:5px 0 13px}
+.simboard{display:grid;grid-template-columns:1fr 1.55fr;gap:13px;margin:8px 0}
+.waiting,.machine{border-radius:11px;border:1px solid var(--line);padding:12px;min-width:0;background:var(--card)}
+.waiting h3,.machine h3{font-size:13px}.waiting small,.machine small{font-size:11px;color:var(--muted)}
+.waitlist{display:flex;gap:6px;flex-wrap:wrap;min-height:45px;margin-top:9px}
+.taskchip{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;padding:7px 8px;color:#fff;font-size:11px;font-weight:800;line-height:1.2;text-align:center;min-height:32px;max-width:100%}
+.taskchip.long{background:#8c5a9b}.taskchip.short{background:#137c73}.taskchip.dep{background:#526c9c}.taskchip.waitingchip{background:var(--line);color:var(--text);border:1px dashed var(--muted)}.taskchip.idle{color:var(--muted);background:var(--bg);border:1px dashed var(--line)}.taskchip.hazard{background:#c2514b;color:white}.taskchip.done{background:#358258}
+.gpu-board{display:grid;gap:9px}.machine-line{display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:center}.machine-line .gpu-label{color:var(--text);font-size:12px;font-weight:800;letter-spacing:.01em}.machine .slotset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.slotset .taskchip{min-height:43px}
+.memtext{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);margin:10px 0 4px}
+.membar{height:9px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.membar i{background:var(--line);border-radius:3px}.membar i.used{background:#d5a04c}
+.simmsg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;display:grid;grid-template-columns:30px 1fr;gap:8px}.simmsg .simstep{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--teal);font-weight:850}.simmsg p{font-size:12px;color:var(--muted);margin-top:4px}.simmsg strong{font-size:13px}
+.simboard.is-moving .taskchip:not(.idle){animation:task-in .5s cubic-bezier(.2,.9,.25,1)}
+@keyframes task-in{0%{transform:translateY(7px);opacity:.35}100%{transform:translateY(0);opacity:1}}
+.simlegend{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:10.5px;color:var(--muted)}
+.simlegend .taskchip{min-height:0;padding:3px 5px;font-size:10px}
+.roadmap{display:grid;gap:10px;margin-top:14px}.road{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--card);display:grid;grid-template-columns:35px 1.1fr 1fr;gap:12px;align-items:start}
+.road-num{height:31px;width:31px;display:grid;place-items:center;border-radius:9px;background:var(--soft);color:var(--teal);font-weight:850}
+.road h3{font-size:14px}.road p{font-size:12px;color:var(--muted);margin-top:6px}.road aside{border-left:1px solid var(--line);padding-left:12px;font-size:12px;color:var(--text)}
+.road aside b{display:block;color:var(--teal);margin-bottom:3px}
+.gateways{display:grid;gap:7px;margin:11px 0}
+.gate-arrow{text-align:center;font-weight:850;color:var(--teal);line-height:1}
+.gatebox{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 13px;color:var(--text);font-size:12px}
+.gatebox b{display:block;font-size:13px}
+.gateway-split{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12px}
+.gateway-split .no{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.gateway-split .yes{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.control-loop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+.control-loop .note{background:var(--bg)}
+:root[data-theme="dark"] .diagram-caption{color:var(--muted)}
+@media(max-width:730px){.progress-board,.flow-explain{grid-template-columns:1fr}.simnav{grid-template-columns:1fr 1fr}.road{grid-template-columns:33px 1fr}.road aside{grid-column:2;border-left:0;border-top:1px solid var(--line);padding:9px 0 0}.control-loop{grid-template-columns:1fr}.simboard{grid-template-columns:1fr}}
+@media(max-width:580px){.theme-button{padding:4px 7px;min-height:30px;font-size:10px}.meta{max-width:160px}.progress-item,.layerpanel,.mechanism{padding:11px}.sim-mode{min-height:62px}.simboard{gap:9px}.road{padding:10px;gap:8px}.gateway-split{grid-template-columns:1fr}}
 
-      <section class="card">
-        <div class="card-head">
-          <h2>5 秒动画看懂：我们到底在改什么？</h2>
-          <button id="btn-replay-sim" class="btn-ghost">↻ 重播</button>
-        </div>
-        <p class="hint">不用懂任何算法！把“大任务”想成<b>慢大卡车</b>，“小任务”想成<b>快小摩托</b>：</p>
-        <div class="sim-grid">
-          <div class="sim-box">
-            <div class="sim-title bad">❌ 老办法（P46-B）：大车一来，4车道全封</div>
-            <canvas id="cv-old" width="420" height="170"></canvas>
-            <div id="stat-old" class="sim-stat">小摩托干等排队，时间浪费多</div>
-          </div>
-          <div class="sim-box">
-            <div class="sim-title good">✅ 新办法（P49）：小车见缝插针先走</div>
-            <canvas id="cv-new" width="420" height="170"></canvas>
-            <div id="stat-new" class="sim-stat">大车照常走，小车飞速先完成</div>
-          </div>
-        </div>
-      </section>
+/* V3: focused desktop console and mobile-first reading view */
+:root{--radius:14px;--shadow:0 4px 16px #13394c0b}
+:root[data-theme="dark"]{--shadow:none}
+html{scroll-padding-top:104px}body{font-size:13px;line-height:1.45}
+.wrap{max-width:1400px;padding-left:24px;padding-right:24px}.top{padding:10px 0 8px}.top .wrap{display:grid;grid-template-columns:1fr minmax(330px,540px) auto;gap:12px;align-items:center}
+.brand{display:contents}.brand-main{gap:9px}.brand h1,h1{font-size:18px;letter-spacing:-.02em}.logo{width:30px;height:30px;font-size:17px;border-radius:8px}.meta{grid-column:3;grid-row:1;display:flex;align-items:center;gap:8px;white-space:nowrap}.meta small{font-size:10px;color:var(--muted)}.nav{grid-column:2;grid-row:1;gap:5px}.tab{padding:7px 8px;font-size:13px}.jumpnav{grid-column:1/-1;display:flex;align-items:center;gap:5px;justify-content:center}.jumpnav button{border:0;background:none;color:var(--muted);font-size:12px;padding:4px 13px;border-radius:6px;font-weight:700;min-height:30px}.jumpnav button:hover{background:var(--soft);color:var(--teal)}.v3-note{grid-column:1/-1;text-align:center;color:var(--muted);font-size:10px}
+.main{padding:14px 24px 28px}.hero{padding:17px 20px 15px;border-radius:14px;margin-bottom:12px}.hero .eyebrow{font-size:10px}.hero-row{display:flex;justify-content:space-between;gap:12px;align-items:center}.hero h2{margin:4px 0 1px;font-size:22px;letter-spacing:-.035em}.hero .hero-note{font-size:12px}.metrics{margin-top:12px;gap:8px}.metric{padding:10px 12px}.metric span{margin-bottom:4px}.metric strong{font-size:clamp(17px,2vw,24px)}.metric small{font-size:10px;margin-top:3px}.scoreline{margin:12px 0 3px;height:6px}.scoreline i{height:6px}.bar-labels{font-size:10px}
+.overview-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);gap:12px;align-items:start}.overview-grid>*{min-width:0}.card{padding:15px;margin-bottom:12px;border-radius:var(--radius)}.section-index{font-size:10px;letter-spacing:.09em;margin-bottom:3px}.cardhead{margin-bottom:11px;gap:7px;align-items:center}.card h2{font-size:17px}.card .muted{font-size:11.5px}
+.progress-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.progress-item{padding:12px;border-radius:11px}.progress-head{margin-bottom:7px;gap:5px}.progress-head h3{font-size:13px}.progress-head .label{font-size:10px;padding:3px 6px}
+.gate-score{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}.gate-score b{font-size:27px;letter-spacing:-.055em;color:var(--text);line-height:1.15}.gate-score span{font-size:11px;color:var(--muted);font-weight:800}.receipt-meter{height:8px;margin-top:5px}.gate-meter{background:#c05b64}.gate-meter i{background:#319b88}.exec-meter{height:6px}.execution-summary{margin-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:11px;gap:6px;font-variant-numeric:tabular-nums}
+.execution-summary strong{color:var(--teal)}.execution-summary span{color:var(--muted)}
+.receipt-mini{font-size:10.8px;color:var(--muted);margin:8px 0}.receipt-fail{font-size:11px;color:var(--red);line-height:1.45;font-weight:750;margin:3px 0 8px}.receipt-more{margin-top:8px}
+.v3-more{border:1px solid var(--line);border-radius:9px;background:var(--card);min-width:0}.v3-more summary{padding:9px 11px;cursor:pointer;color:var(--teal);font-weight:750;font-size:12px;list-style:none;display:flex;align-items:center;gap:8px;min-height:36px}.v3-more summary::-webkit-details-marker{display:none}.v3-more summary::after{content:"＋";margin-left:auto;font-weight:900}.v3-more[open]>summary::after{content:"−"}.v3-more[open]>summary{border-bottom:1px solid var(--line)}.v3-more>.receipt,.v3-more>.progress-decision{margin:10px}.receipt-more summary{padding:8px;font-size:11px;min-height:34px}.disclosure-body{padding:12px;min-width:0}
+.recommend{border-top:3px solid var(--teal);display:grid;gap:9px}.recommend h2{font-size:19px;line-height:1.3}.recommend .sub{font-size:12px;color:var(--muted)}.nextpill{display:inline-flex;border:1px solid var(--line);padding:6px 8px;border-radius:8px;font-size:11px;color:var(--muted);font-weight:700;gap:5px;align-items:center}.nextpill b{color:var(--teal)}
+.orderlist{display:grid;gap:7px;margin:0;padding:0;list-style:none}.orderlist li{border-radius:8px;background:var(--bg);border:1px solid var(--line);padding:8px 10px;display:flex;align-items:flex-start;gap:8px}.orderlist .rank{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:var(--soft);color:var(--teal);font-weight:900;font-size:11px}.orderlist strong{display:block;font-size:13px}.orderlist small{display:block;font-size:11px;color:var(--muted);margin-top:2px}.mini-judgement{color:var(--red);font-weight:780;background:var(--red-bg);padding:8px 10px;border-radius:8px;font-size:11px}
+.workspaces{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:12px;align-items:start}.workspaces>*{min-width:0}.workspace-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 0 9px}.workspace-title h2{font-size:18px}.workspace-title small{font-size:12px;color:var(--muted)}
+.archnav{gap:6px;margin-bottom:9px}.route{padding:8px 9px;border-radius:8px}.route .label{font-size:9px;padding:3px 6px;margin-bottom:4px}.route strong{font-size:11px;line-height:1.3}.route small{font-size:10px}.flow-area{padding:10px;border-radius:10px}.flow-line{display:grid;grid-template-columns:1fr;gap:10px;margin:3px 0 8px}.node{min-height:0;display:grid;grid-template-columns:25px 1fr;gap:2px 7px;padding:8px 9px;border-radius:8px;align-items:center}.node .node-num{grid-row:1/3;width:22px;height:22px}.node-name{font-size:12px}.node small{grid-column:2;font-size:10px}.node:not(:last-child)::after{content:"↓";top:auto;left:50%;right:auto;bottom:-10px;width:12px;height:10px;font-size:11px;line-height:10px}.route-desc{font-size:11px;margin-bottom:7px}.branch{gap:6px;margin:5px 0 7px}.branchbox{padding:8px}.branchbox strong{font-size:11px}.branchbox span{font-size:10px}.detail{padding:8px;grid-template-columns:26px 1fr;gap:6px;margin-top:8px}.detail-num{width:25px;height:25px}.detail strong{font-size:12px}.detail p{font-size:11px}.controls{margin-top:9px;padding-top:8px;gap:6px}.btn{font-size:11.5px;min-height:34px;padding:6px 9px}.controls .step-count{font-size:10px}.diagram-caption{font-size:10px;margin-top:6px}
+.mechanism{padding:10px;border-radius:11px}.simnav{gap:6px;margin-bottom:10px}.sim-mode{min-height:58px;padding:7px 8px;border-radius:8px}.sim-mode b{font-size:11px}.sim-mode small{font-size:10px}.simtitle h3{font-size:14px}.scenario-expl{font-size:11px;margin:3px 0 9px}.simboard{gap:8px;margin:5px 0}.machine,.waiting{padding:9px;border-radius:9px}.machine .slotset{gap:4px}.machine-line{grid-template-columns:40px 1fr;gap:6px}.machine-line .gpu-label{font-size:11px}.waiting h3{font-size:12px}.waitlist{margin-top:6px;min-height:35px}.slotset .taskchip{min-height:37px}.taskchip{font-size:10px;padding:6px;min-height:29px}.memtext{margin:7px 0 4px}.gpu-board{gap:6px}.simmsg{padding:8px;gap:6px;grid-template-columns:25px 1fr}.simmsg .simstep{width:24px;height:24px}.simmsg p{font-size:11px}.simmsg strong{font-size:12px}.simlegend{font-size:10px}.simlegend .taskchip{font-size:9px}.simnav .sim-mode{border-color:var(--line)}
+.dual-disclosures{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}.layerpanel{padding:10px;border-radius:9px}.layerpanel h3{font-size:13px}.layer{padding:7px;gap:6px}.layer strong{font-size:12px}.layer p{font-size:11px}
+.road{padding:9px;grid-template-columns:28px 1fr 1fr;gap:8px}.road-num{width:26px;height:26px}.road h3{font-size:13px}.road p,.road aside{font-size:11px}.road aside{padding-left:8px}.roadmap{gap:7px;margin-top:9px}.gateways{gap:5px}.gatebox{padding:9px 10px;font-size:11px}.gatebox b{font-size:12px}.gateway-split{gap:6px}
+.chartscroll svg{min-width:0}.chart-note{min-height:0;font-size:11px}.families{gap:6px;margin-top:9px}.family{padding:8px 9px;border-radius:8px}.family b{font-size:12px}.family small{font-size:10px}
+.fro-overview{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;align-items:start}.fro-overview>*{min-width:0}.fro-ticket-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ticket{padding:9px}.ticket h3{margin:5px 0 2px;font-size:13px}.ticket p{font-size:11px}.ticket .label{font-size:10px}
+.fro-progress-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:7px 0 2px}.fro-progress-row b{font-size:22px}.fro-progress-row small{font-size:11px;color:var(--muted)}.body-title{font-size:11px;font-weight:800;color:var(--teal)}
+.footer{font-size:10px;padding:5px 0}
+:root[data-theme="dark"] .v3-more{background:var(--card)}
+:root[data-theme="dark"] .recommend .sub,:root[data-theme="dark"] .gate-score span{color:var(--muted)}
+@media(max-width:1050px){.top .wrap{grid-template-columns:1fr auto}.nav{grid-column:1/-1;grid-row:2}.meta{grid-column:2;grid-row:1}.top .wrap{gap:7px}.jumpnav{grid-row:3}.v3-note{display:none}.wrap{padding-left:16px;padding-right:16px}.main{padding:12px 16px 24px}.workspaces{grid-template-columns:1fr 1fr}.simnav{grid-template-columns:1fr 1fr}.simboard{grid-template-columns:1fr}.hero-row{align-items:flex-start}}
+@media(max-width:760px){html{scroll-padding-top:150px}.top{padding:8px 0 6px}.top .wrap{padding:0 10px;gap:5px}.brand-main{gap:6px}.brand-main .eyebrow{font-size:8px;letter-spacing:.08em}.brand-main h1{font-size:14px}.logo{width:27px;height:27px;font-size:14px}.meta{gap:4px}.meta .label{font-size:9px;padding:4px 6px}.meta small{display:none}.theme-button{font-size:10px;padding:6px 7px;min-height:32px}.nav{padding:3px}.tab{min-height:36px;font-size:12px;padding:6px 4px}.jumpnav{justify-content:stretch;background:var(--bg);border-radius:8px;gap:3px}.jumpnav button{flex:1;font-size:11px;padding:6px;min-height:34px}
+.main{padding:10px 10px 22px}.hero{padding:13px 12px;border-radius:12px;margin-bottom:10px}.hero-row{align-items:flex-start;flex-wrap:wrap;gap:5px}.hero h2{font-size:19px;margin:4px 0}.hero .hero-note{font-size:11px}.hero .label{font-size:10px}.metrics{grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.metric{padding:8px 9px}.metric strong{font-size:19px}.metric span{font-size:10px}.metric small{font-size:10px}.scoreline{margin-top:9px}.bar-labels{font-size:9px}
+.overview-grid,.workspaces,.fro-overview,.dual-disclosures{display:grid;grid-template-columns:1fr;gap:9px}.overview-grid .card,.workspaces .card,.fro-overview .card{margin-bottom:0}.overview-grid,.workspaces,.fro-overview{margin-bottom:11px}.card{padding:12px;border-radius:11px;margin-bottom:10px}.card h2{font-size:16px}.cardhead{justify-content:space-between;flex-wrap:nowrap;margin-bottom:9px}.cardhead .label{font-size:10px}.section-index{font-size:9px}
+.progress-board{grid-template-columns:1fr;gap:8px}.progress-item{padding:11px}.progress-head h3{font-size:13px}.gate-score b{font-size:24px}.gate-score span{font-size:11px}.receipt-mini{font-size:10px;margin:7px 0}.receipt-fail{font-size:10.5px}.receipt-more summary{min-height:38px}.recommend{gap:7px}.recommend h2{font-size:17px}.orderlist li{padding:8px}.orderlist strong{font-size:12px}.orderlist small{font-size:11px}
+.workspace-title{margin:4px 0 8px}.workspace-title h2{font-size:16px}.workspace-title small{font-size:10px}.archnav{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.route:first-child{grid-column:auto}.route{padding:6px 7px;min-height:55px}.route .label{font-size:8px;white-space:normal;display:inline-flex;line-height:1.2}.route strong{font-size:11px}.route small{display:none}.node{padding:8px;min-height:44px}.node-name{font-size:12px}.node small{font-size:10px}.branchbox strong{font-size:11px}.branchbox span{font-size:10px}.btn{min-height:40px;padding:7px 9px;font-size:11px}.controls .step-count{margin-left:auto;width:auto}.detail p{font-size:11px}.flow-area{padding:9px}.mechanism{padding:10px}.simnav{grid-template-columns:1fr 1fr}.sim-mode{min-height:55px}.sim-mode b{font-size:11px}.simboard{grid-template-columns:1fr}.gpu-board{grid-template-columns:1fr;gap:6px}.waitlist{min-height:27px}.machine-line{grid-template-columns:43px 1fr}.simmsg p{font-size:11px}.simlegend{max-width:100%;gap:4px}.branch{grid-template-columns:1fr 1fr}.v3-more summary{min-height:41px}
+.grid3,.grid2,.fro-ticket-grid{grid-template-columns:1fr;gap:7px}.ticket{display:grid;grid-template-columns:1fr auto;gap:3px}.ticket h3{grid-column:1;grid-row:1;margin:0}.ticket .label{grid-column:2;grid-row:1;justify-self:end}.ticket p{grid-column:1/-1}.layerpanel{padding:10px}.road{grid-template-columns:25px 1fr}.road aside{grid-column:2;border-left:0;border-top:1px solid var(--line);padding:6px 0 0}.families{grid-template-columns:1fr}.chartscroll{overflow:hidden}.chartscroll svg{width:100%;min-width:0}.chart text{font-size:12px}.chart-note{font-size:11px}
+}
+@media(max-width:380px){.brand-main h1{font-size:13px}.brand-main .eyebrow{font-size:7.5px}.meta .label{font-size:8px}.theme-button{font-size:10px;padding:5px}.hero .metric strong{font-size:18px}.gate-score b{font-size:23px}.archnav .route strong{font-size:10px}.simnav .sim-mode b{font-size:10.5px}}
 
-      <section class="card">
-        <h2>爬山进度图（点任意圆点看这一步发生了什么）</h2>
-        <div id="climb-chart" class="chart-wrap"></div>
-        <div id="climb-story" class="story-box">点击上方任意圆点，看这一步是大涨还是走岔路。</div>
-      </section>
+/* live view: sanitized dashboard data, compact and accessible */
+.live-label{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:10px;color:var(--muted)}
+.live-label.error{color:var(--red)}.live-label.ok{color:var(--teal)}
+.current-progress{display:grid;gap:5px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:9px;background:var(--bg)}
+.current-progress .line{display:flex;align-items:center;justify-content:space-between;gap:8px}.current-progress b{font-size:12px}
+.current-progress p{font-size:11px;color:var(--muted)}
+.history-label{color:var(--muted);font-size:10px;font-weight:800;margin-bottom:6px;letter-spacing:.03em}
+.hero .label{white-space:normal}
+.live-metric{font-variant-numeric:tabular-nums}
+.mini-sub{font-size:10px;color:var(--muted)}
+.hero .metric strong{overflow-wrap:normal}
+@media(max-width:760px){.meta{gap:5px}.live-label{display:none}.current-progress{padding:8px 9px}.live-mobile{display:block}.hero-row .label{font-size:10px}.hero .metric strong{font-size:18px}.card.headline{padding:11px}}
+@media(min-width:761px){.live-mobile{display:none}}
+@media(max-width:380px){.hero .metric strong{font-size:17px}}
+</style></head><body><header class="top"><div class="wrap"><div class="brand-main"><div class="logo" aria-hidden="true">赛</div><div><div class="eyebrow">COMPETITION COCKPIT</div><h1>我的比赛看板</h1></div></div><nav class="nav" role="tablist" aria-label="选择比赛"><button id="tab-ac40" class="tab" role="tab" aria-controls="view-ac40" aria-selected="true">华为 AC40</button><button id="tab-fro" class="tab" role="tab" aria-controls="view-fro" aria-selected="false">FrontierOR</button></nav><div class="meta"><button id="theme-toggle" class="theme-button" type="button" aria-label="切换日夜模式" aria-pressed="false">◐ 夜间</button><span id="live-time" class="live-label" role="status">加载状态…</span><span class="label verified">V3</span></div><nav class="jumpnav" aria-label="快速定位"><button data-section="overview">总览</button><button data-section="architecture">架构 / 动画</button><button data-section="direction">下一步</button></nav></div></header><main class="wrap main"><section id="view-ac40" class="view" role="tabpanel" aria-labelledby="tab-ac40"><section id="ac40-overview" class="hero"><div class="hero-row"><div><div class="eyebrow">AC40 / 实时数据</div><h2 id="ac-title">等待状态同步</h2><p class="hero-note" id="ac-note">加载最新公开看板状态。</p><p class="hero-note live-mobile" id="ac-mobile-time"></p></div><span id="ac-status" class="label unknown">待数据</span></div><div class="metrics"><div class="metric"><span>公榜最高</span><strong id="ac-best" class="live-metric">—</strong><small id="ac-anchor">公榜记录</small></div><div class="metric"><span>榜首</span><strong id="ac-leader">—</strong></div><div class="metric"><span>差距</span><strong id="ac-gap">—</strong></div><div class="metric"><span>数据端剩余配额</span><strong id="ac-quota">—</strong></div></div><div class="scoreline" id="score-rail" role="img" aria-label="公榜比例未知"><i id="score-fill" style="width:0%"></i></div><div class="bar-labels"><span id="ac-ratio">公榜分数 / 榜首分数 未知</span><span>非完成度</span></div></section>
+<div class="overview-grid"><section class="card" id="verified-progress"><div class="cardhead"><div><div class="section-index">进度 / 门禁</div><h2>当前轮次与验收</h2></div><span id="progress-badge" class="label unknown">待回执</span></div>
+<div class="current-progress"><div class="line"><b id="active-round">当前轮次：待同步</b><span id="active-pct" class="label unknown">分母未知</span></div><div class="unknown-track" id="active-progress" aria-label="实时完成比例未知"></div><p id="active-progress-note">暂无可核验的实时执行分母，不显示估计比例。</p></div>
+<div class="history-label">已归档历史 · P49 / 2026-12-28</div>
+<div class="progress-board" id="receipt-progress">
+<article class="progress-item v3-receipt"><div class="progress-head"><h3>P49-A · 新架构</h3><span class="label blocked">未过全闸</span></div><div class="gate-score"><b>15/21</b><span>71.4% 门禁通过</span></div><div class="receipt-meter gate-meter" role="progressbar" aria-label="P49-A 历史门禁通过数" aria-valuemin="0" aria-valuemax="21" aria-valuenow="15"><i style="width:71.4286%"></i></div><div class="execution-summary"><strong>已完成验收</strong><span>执行进度 100%</span></div><div class="receipt-meter exec-meter" role="progressbar" aria-label="P49-A 历史验收执行" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="width:100%"></i></div><p class="receipt-fail">复杂场景、稳定性门槛未过。</p><details class="v3-more receipt-more"><summary>验收说明</summary><div class="disclosure-body"><p>6项门槛未过；仅留验收证据，无候选。</p></div></details></article>
+<article class="progress-item v3-receipt"><div class="progress-head"><h3>P49-B · 混合架构</h3><span class="label blocked">未过全闸</span></div><div class="gate-score"><b>19/23</b><span>82.6% 门禁通过</span></div><div class="receipt-meter gate-meter" role="progressbar" aria-label="P49-B 历史门禁通过数" aria-valuemin="0" aria-valuemax="23" aria-valuenow="19"><i style="width:82.6087%"></i></div><div class="execution-summary"><strong>已完成验收</strong><span>执行进度 100%</span></div><div class="receipt-meter exec-meter" role="progressbar" aria-label="P49-B 历史验收执行" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="width:100%"></i></div><p class="receipt-fail">部分复杂场景与压力门槛未过。</p><details class="v3-more receipt-more"><summary>验收说明</summary><div class="disclosure-body"><p>4项门槛未过；仅留验收证据，无候选。</p></div></details></article>
+</div><p class="diagram-caption">历史执行已完成 ≠ 全部门禁通过；当前阶段以最新回执为准。</p></section>
+<section class="card recommend" id="ac40-direction"><div class="section-index">方向 / 下一步</div><h2>下一代：先稳后快</h2><p class="sub">研究方向建议，不是当前执行或公榜预测。</p><ul class="orderlist"><li><span class="rank">1</span><div><strong>降低复杂场景退化</strong><small>先确认物理限制和资源安全。</small></div></li><li><span class="rank">2</span><div><strong>保留独立对照</strong><small>同预算比较，避免局部过拟合。</small></div></li><li><span class="rank">3</span><div><strong>统一验收</strong><small>合法、稳定、质量、时限缺一不可。</small></div></li></ul><div class="mini-judgement">任一硬门槛失败：只留证据，不发版。</div><details class="v3-more"><summary>下一代方向 / 停止条件</summary><div class="disclosure-body"><div class="gateways"><div class="gatebox"><b>冻结已知基准 → 建立假设</b>独立复现复杂场景。</div><div class="gate-arrow">↓</div><div class="gatebox"><b>候选方案 → 安全与时间校验</b>同预算、未知情况也稳。</div><div class="gateway-split"><div class="gatebox no">失败 → 保留证据</div><div class="gatebox yes">全绿 → 冻结 / 人工审批</div></div></div><p class="muted">高层研究方向，非候选实现细节。</p></div></details></section></div>
+<div id="ac40-architecture" class="workspace-title"><h2>算法架构与机制</h2><small>切换 / 播放 / 单步</small></div><div class="workspaces"><section class="card"><div class="cardhead"><h2>三条路线 · 决策流</h2><span class="pill">高层示意</span></div><div id="ac-flow"></div></section><section class="card"><div class="cardhead"><h2>GPU / 显存 / 槽位</h2><span class="pill">示意动画</span></div><div class="mechanism" id="mechanism"><div class="simnav" id="simnav"></div><div class="simtitle"><h3 id="simname"></h3><span id="simstate" class="label"></span></div><p class="scenario-expl" id="simexplain"></p>
+<div class="simboard" id="simboard"><div class="waiting"><h3>任务在入口 / 就绪池</h3><small id="simevent"></small><div id="simwaiting" class="waitlist"></div></div><div class="gpu-board" id="simgpus"></div></div>
+<div class="simlegend"><span class="taskchip long">长任务</span><span class="taskchip short">短任务</span><span class="taskchip dep">依赖</span><span class="taskchip hazard">受限/等待</span><span class="taskchip idle">空槽</span><span>黄格代表资源已占用（纯示意）</span></div>
+<div class="simmsg" aria-live="polite"><span id="simstep" class="simstep"></span><div><strong id="simcaption"></strong><p id="simreason"></p></div></div>
+<div class="controls"><button class="btn primary" id="simplay" type="button">▶ 播放机制</button><button class="btn" id="simprev" type="button">上一步</button><button class="btn" id="simnext" type="button">下一步</button><button class="btn" id="simreset" type="button">重播</button><button class="btn" id="simgate" type="button" hidden>切换入口示意</button><span id="simcounter" class="step-count"></span></div>
+</div>
+<p class="diagram-caption">虚构示例，不是实测或具体候选源码。</p></section></div><div class="dual-disclosures"><details class="v3-more"><summary>架构分层</summary><div class="disclosure-body"><div class="grid3"><article class="layerpanel"><span class="label verified">稳定方案</span><h3>固定归属</h3><div class="stack"><div class="layer"><span>1</span><div><strong>任务到达 / 依赖</strong><p>在线更新就绪状态。</p></div></div><div class="layer"><span>2</span><div><strong>归属 / 安全预留</strong><p>资源分配有安全约束。</p></div></div><div class="layer"><span>3</span><div><strong>执行 / 释放</strong><p>完成反馈下一步。</p></div></div></div></article><article class="layerpanel"><span class="label pending">探索方案</span><h3>动态调度</h3><div class="stack"><div class="layer"><span>1</span><div><strong>实时资源状态</strong><p>显存、槽位、依赖。</p></div></div><div class="layer"><span>2</span><div><strong>动态匹配</strong><p>寻求合法可执行机会。</p></div></div><div class="layer"><span>3</span><div><strong>预算 / 安全验证</strong><p>保障复杂场景稳定。</p></div></div></div></article><article class="layerpanel"><span class="label pending">混合方案</span><h3>安全门控</h3><div class="stack"><div class="layer"><span>1</span><div><strong>可见状态</strong><p>不得使用未来信息。</p></div></div><div class="layer"><span>2</span><div><strong>路线选择</strong><p>选择适合的执行方式。</p></div></div><div class="layer"><span>3</span><div><strong>一致性验证</strong><p>只按已验证状态推进。</p></div></div></div></article></div></div></details><details class="v3-more"><summary>公榜历史</summary><div class="disclosure-body"><div class="chartscroll"><svg class="chart" id="history" viewBox="0 0 668 245" role="img" aria-label="历次公榜分数"></svg></div><div id="history-note" class="chart-note" aria-live="polite">等待数据。</div><p class="muted" style="margin-top:8px">本地收益与公榜成绩分开看。</p></div></details></div></section><section id="view-fro" class="view" role="tabpanel" aria-labelledby="tab-fro" hidden><section id="fro-overview" class="hero"><div class="hero-row"><div><div class="eyebrow">FRONTIEROR / 实时数据</div><h2 id="fro-title">热身与正赛准备</h2><p class="hero-note" id="fro-status-note">等待同步。</p><p class="hero-note live-mobile" id="fro-mobile-time"></p></div><span class="label unknown" id="fro-badge">待数据</span></div><div class="metrics"><div class="metric"><span>热身分数</span><strong id="fro-score">—</strong></div><div class="metric"><span>热身排名</span><strong id="fro-rank">—</strong></div><div class="metric"><span>已验证题型</span><strong id="fro-cover">—</strong></div><div class="metric"><span>正式赛启动</span><strong id="fro-start">—</strong><small id="fro-start-year"></small></div></div></section><div class="fro-overview"><section class="card"><div class="section-index">进度 / 证据</div><div class="cardhead"><h2>题型热身</h2><span class="label unknown" id="fro-cover-badge">待数据</span></div><div class="fro-progress-row"><b id="fro-cover-pct">—</b><small>按类别统计</small></div><div class="receipt-meter" id="fro-progress" role="progressbar" aria-label="题型热身覆盖"><i id="fro-progress-fill" style="width:0%"></i></div><div class="fro-progress-row"><strong>Agent 全链验收</strong><small>未知 · 无分母</small></div><div class="unknown-track" aria-label="全链验收比例未知"></div><div class="fro-ticket-grid" id="tickets" style="margin-top:13px"></div></section><section id="fro-direction" class="card recommend"><div class="section-index">方向 / 下一步</div><h2>先保可行率，再求性能</h2><ul class="orderlist"><li><span class="rank">1</span><div><strong id="fro-next">扩大题型覆盖</strong><small>合法保底优先。</small></div></li><li><span class="rank">2</span><div><strong>独立校验</strong><small>官方检查、回放、准时退出。</small></div></li><li><span class="rank">3</span><div><strong>多候选统一对比</strong><small>整包复验，人工审批。</small></div></li></ul></section></div><div id="fro-architecture" class="workspace-title"><h2>Agent 架构与题型</h2><small>高层设计 · 全链待核验</small></div><div class="workspaces"><section class="card"><div class="cardhead"><h2>模型 → 求解 → 校验 → 交付</h2><span class="label unknown">设计</span></div><div id="fro-flow"></div></section><section class="card"><div class="cardhead"><h2 id="family-title">题型地图</h2><div class="controls" style="padding:0;margin:0;border:0"><button id="fam-all" class="btn" type="button" aria-pressed="true">全部</button><button id="fam-todo" class="btn" type="button" aria-pressed="false">待练</button></div></div><div id="families" class="families"></div><p id="fam-note" class="muted" style="margin-top:8px">等待同步。</p></section></div><details class="v3-more"><summary>Agent 分层 / 失败处置</summary><div class="disclosure-body"><div class="grid3"><div class="layerpanel"><h3>读题与建模</h3><div class="stack"><div class="layer"><span>1</span><div><strong>独立解析</strong><p>目标与约束。</p></div></div><div class="layer"><span>2</span><div><strong>交叉审查</strong><p>定位误读与反例。</p></div></div></div></div><div class="layerpanel"><h3>算法候选</h3><div class="stack"><div class="layer"><span>1</span><div><strong>合法保底</strong><p>先确保可行。</p></div></div><div class="layer"><span>2</span><div><strong>同预算优选</strong><p>不同方法比较。</p></div></div></div></div><div class="layerpanel"><h3>独立验收</h3><div class="stack"><div class="layer"><span>1</span><div><strong>校验器和复现</strong><p>失败回到诊断。</p></div></div><div class="layer"><span>2</span><div><strong>整体重测</strong><p>证据通过后审批。</p></div></div></div></div></div></div></details></section><footer class="footer"><span id="sync-footer">等待公开数据同步。</span> · 原五分钟数据同步 · 本页每30秒刷新 · 架构仅高层示意，非运行记录</footer></main><script>
+'use strict';
+const E=id=>document.getElementById(id),$all=(s,ctx=document)=>Array.from(ctx.querySelectorAll(s));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const data={
+ac40:{routes:[
+{title:'固定归属',badge:'稳定参考',cls:'verified',sub:'已知基准',description:'固定资源归属与安全条件约束。',nodes:[['任务到达','在线可见','仅可使用当前已到达任务。'],['就绪队列','依赖','依赖满足才可执行。'],['资源分配','固定归属','按安全约束选择资源。'],['执行反馈','释放资源','完成事件更新可用资源。'],['独立验收','比较基准','保留可复现证据。']]},
+{title:'动态调度',badge:'探索方案',cls:'pending',sub:'新结构',description:'动态匹配任务与可用资源，以合法为先。',nodes:[['任务到达','在线可见','只使用当下状态。'],['事件更新','依赖 / 资源','更新就绪内核与资源账本。'],['动态匹配','安全约束','寻找合法可执行机会。'],['执行反馈','成本边界','完成释放，限制运行成本。'],['独立验收','复杂场景','质量、安全、时间统一验收。']]},
+{title:'安全混合',badge:'探索方案',cls:'pending',sub:'路线选择',description:'在可见信息内选择合适路线；跨状态切换需要安全验证。',nodes:[['任务到达','可见信息','不得预读未来。'],['路线选择','状态评估','基于当下状态作保守决定。'],['资源安全','合法约束','确保资源和依赖一致。'],['执行反馈','适用边界','异常时遵循验证过的状态规则。'],['独立验收','整体对比','不因局部收益放宽门槛。']]}
+],success:['全部验收通过（示意）','保留验证证据 · 等人工批准'],failure:['任一项未过（示意）','只留报告 · 回到诊断']},
+fro:{routes:[{title:'统一验证流水线',badge:'方案设计',cls:'unknown',sub:'待全链核验',description:'将读题、建模、候选和检查分开。',nodes:[['模型读题','独立理解','提取题目目标和约束。'],['题型与建模','规则 / 数据','按题型选择适合建模方式。'],['候选求解','保底 / 优选','先可行，再同预算优选。'],['可行性校验','独立回放','通过官方检查和时间边界。'],['交付复测','结果 / 审批','整包验证，人工确认。']]}],success:['检查通过（示意）','保留有效解 · 等审核'],failure:['检查失败（示意）','记录原因 · 回到诊断']}
+};
+const flow={};
+function renderFlow(key){
+ const c=E(key==='ac40'?'ac-flow':'fro-flow'), spec=data[key];
+ const s={route:0,step:0,running:false,timer:null,outcome:'failure'};flow[key]=s;
+ c.innerHTML='<div class="archnav" style="'+(spec.routes.length===1?'grid-template-columns:1fr':'')+'"></div><div class="flow-area"><div class="route-desc"></div><div class="flow-line" aria-label="按顺序查看架构节点"></div><div class="branch"><div class="branchbox positive"><strong></strong><span></span></div><div class="branchbox negative"><strong></strong><span></span></div></div><div class="controls"><button class="btn primary play" type="button">▶ 播放流程</button><button class="btn next" type="button">下一步</button><button class="btn reset" type="button">重新开始</button><span class="muted">模拟分支：</span><button class="btn outcome-good" type="button" aria-pressed="false">通过</button><button class="btn outcome-bad" type="button" aria-pressed="true">未过</button><span class="step-count"></span></div><div class="detail" aria-live="polite"><span class="detail-num"></span><div><strong></strong><p></p></div></div></div>';
+ const n=c.querySelector('.archnav');
+ spec.routes.forEach((r,i)=>{const b=document.createElement('button');b.className='route';b.type='button';b.setAttribute('aria-pressed','false');const l=document.createElement('span');l.className='label '+r.cls;l.textContent=r.badge;const h=document.createElement('strong');h.textContent=r.title;const p=document.createElement('small');p.textContent=r.sub;b.append(l,h,p);b.onclick=()=>{pause();s.route=i;s.step=0;drawRoute();};n.append(b);});
+ const br=c.querySelectorAll('.branchbox');
+ [spec.success,spec.failure].forEach((a,i)=>{br[i].querySelector('strong').textContent=a[0];br[i].querySelector('span').textContent=a[1];});
+ function pause(){clearInterval(s.timer);s.timer=null;s.running=false;c.querySelector('.play').textContent='▶ 播放流程';}
+ function tick(){if(s.step>=5){pause();return;}s.step++;drawStep();if(s.step===5)pause();}
+ function drawRoute(){const r=spec.routes[s.route];$all('.route',c).forEach((b,i)=>b.setAttribute('aria-pressed',String(s.route===i)));c.querySelector('.route-desc').textContent=r.description;const ln=c.querySelector('.flow-line');ln.replaceChildren();
+  r.nodes.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='node';const ix=document.createElement('span');ix.className='node-num';ix.textContent=String(i+1).padStart(2,'0');const name=document.createElement('span');name.className='node-name';name.textContent=a[0];const sub=document.createElement('small');sub.textContent=a[1];b.append(ix,name,sub);b.onclick=()=>{pause();s.step=i;drawStep();};ln.append(b);});drawStep();}
+ function drawStep(){const r=spec.routes[s.route];$all('.node',c).forEach((b,i)=>{b.classList.toggle('active',s.step===i);b.classList.toggle('done',s.step>i);b.setAttribute('aria-current',s.step===i?'step':'false');});c.querySelector('.positive').classList.toggle('active',s.step===5&&s.outcome==='success');c.querySelector('.negative').classList.toggle('active',s.step===5&&s.outcome==='failure');c.querySelector('.outcome-good').setAttribute('aria-pressed',String(s.outcome==='success'));c.querySelector('.outcome-bad').setAttribute('aria-pressed',String(s.outcome==='failure'));c.querySelector('.step-count').textContent=s.step===5?'阶段 6/6 · 示意结果':'阶段 '+(s.step+1)+'/6 · 示意流程';
+  const box=c.querySelector('.detail');box.querySelector('.detail-num').textContent=s.step===5?'✓':String(s.step+1);box.querySelector('strong').textContent=s.step===5?(s.outcome==='success'?spec.success[0]:spec.failure[0]):r.nodes[s.step][0];box.querySelector('p').textContent=s.step===5?(s.outcome==='success'?spec.success[1]:spec.failure[1])+'。这只是模拟分支，不能改变真实验收状态。':r.nodes[s.step][2];}
+ c.querySelector('.play').onclick=()=>{if(s.running){pause();return;}if(s.step>=5)s.step=0;s.running=true;c.querySelector('.play').textContent='Ⅱ 暂停';drawStep();s.timer=setInterval(tick,reduced?2400:1700);};
+ c.querySelector('.next').onclick=()=>{pause();if(s.step>=5)s.step=0;else s.step++;drawStep();};
+ c.querySelector('.reset').onclick=()=>{pause();s.step=0;drawStep();};
+ c.querySelector('.outcome-good').onclick=()=>{pause();s.outcome='success';s.step=5;drawStep();};
+ c.querySelector('.outcome-bad').onclick=()=>{pause();s.outcome='failure';s.step=5;drawStep();};
+ s.pause=pause;drawRoute();
+}
 
-      <section class="card">
-        <h2>最大提分突破口（算力该往哪砸？）</h2>
-        <div id="gap-bars"></div>
-      </section>
-    </div>
+function setTab(id,update=true){for(const key of ['ac40','fro']){const on=id===key;E('view-'+key).hidden=!on;E('tab-'+key).setAttribute('aria-selected',String(on));E('tab-'+key).tabIndex=on?0:-1;if(!on&&flow[key])flow[key].pause()}if(update&&location.hash!=='#'+id)location.hash=id;scrollTo({top:0,behavior:'instant'})}
+for(const id of ['ac40','fro']){E('tab-'+id).onclick=()=>setTab(id);E('tab-'+id).onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){let k=id==='ac40'?'fro':'ac40';setTab(k);E('tab-'+k).focus();e.preventDefault()}}}
+addEventListener('hashchange',()=>setTab(location.hash==='#fro'?'fro':'ac40',false));
+renderFlow('ac40');renderFlow('fro');setTab(location.hash==='#fro'?'fro':'ac40',false);
+(function(){
+ const m=matchMedia('(prefers-color-scheme: dark)');let manual='';
+ try{const v=localStorage.getItem('competition-cockpit-theme-v3');if(v==='dark'||v==='light')manual=v;}catch(_){}
+ const btn=E('theme-toggle');function theme(t){document.documentElement.dataset.theme=t;btn.textContent=t==='dark'?'☀ 白天':'☾ 夜间';btn.setAttribute('aria-pressed',String(t==='dark'));btn.setAttribute('aria-label',t==='dark'?'切换白天模式':'切换夜间模式');}
+ theme(manual||(m.matches?'dark':'light'));
+ btn.onclick=()=>{manual=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(manual);try{localStorage.setItem('competition-cockpit-theme-v3',manual);}catch(_){}};
+ if(m.addEventListener)m.addEventListener('change',ev=>{if(!manual)theme(ev.matches?'dark':'light');});
+})();
 
-    <!-- ==================== PAGE 2: FRONTIEROR ==================== -->
-    <div id="page-fro" class="page hidden">
-      <section id="fro-light" class="light-card"></section>
+const SIM=[
+{name:'固定归属 · 稳定参考',desc:'合规分配；资源预留可能导致某些等待。',cls:'verified',status:'机制示意',frames:[
+{title:'长任务到达',event:'第一批任务',queue:[['D 等依赖','dep']],gpus:[[['L 长任务','long'],['空槽','idle'],3],[['空槽','idle'],['空槽','idle'],0]],note:'任务进入所属资源，等待依赖就绪。'},
+{title:'后续短任务到达',event:'第二批任务',queue:[['S1 等候','waitingchip'],['D 等依赖','dep']],gpus:[[['L 长任务','long'],['受限','hazard'],3],[['S2 短任务','short'],['空槽','idle'],1]],note:'资源与依赖约束可能限制可执行机会。'},
+{title:'完成与资源释放',event:'完成事件',queue:[['S1 就绪','short']],gpus:[[['D 后继','dep'],['S1 短任务','short'],2],[['完成','done'],['空槽','idle'],0]],note:'完成释放资源，剩余任务继续执行。'},
+{title:'正常收尾',event:'任务结束',queue:[['完成','done']],gpus:[[['完成','done'],['空槽','idle'],0],[['完成','done'],['空槽','idle'],0]],note:'合法是第一门槛，效率仍应独立测试。'}]},
+{name:'动态调度 · 探索',desc:'尝试匹配当前可用卡和槽位，复杂场景仍需验证。',cls:'pending',status:'机制示意',frames:[
+{title:'更新资源账本',event:'第一批任务',queue:[['D 等依赖','dep']],gpus:[[['L 长任务','long'],['空槽','idle'],2],[['空槽','idle'],['空槽','idle'],0]],note:'记录依赖、显存与空闲槽位。'},
+{title:'尝试使用可用资源',event:'第二批任务',queue:[['D 等依赖','dep']],gpus:[[['L 长任务','long'],['S1 短任务','short'],3],[['S2 短任务','short'],['空槽','idle'],1]],note:'仅在满足约束时使用可执行机会。'},
+{title:'复杂场景发生约束',event:'资源压力',queue:[['D 等候','waitingchip'],['S3 等候','waitingchip']],gpus:[[['受限执行','hazard'],['空槽','idle'],3],[['空槽','idle'],['空槽','idle'],0]],note:'资源不足时不能冒险，需检查稳定性与效率。'},
+{title:'记录未通过情况',event:'验证结束',queue:[['保留证据','hazard']],gpus:[[['完成','done'],['空槽','idle'],0],[['完成','done'],['空槽','idle'],0]],note:'示意不代表实测性能；失败后只保留报告。'}]},
+{name:'安全混合 · 探索',desc:'基于当前可见情况选择已验证的执行方式。',cls:'pending',status:'机制示意',frames:[
+{title:'当前状态可见',event:'入口状态',queue:[['L 长任务','long'],['D 依赖','dep']],gpus:[[['空槽','idle'],['空槽','idle'],0],[['空槽','idle'],['空槽','idle'],0]],note:'仅看当前已知任务。'},
+{title:'选择探索路线',event:'高层选择示意',queue:[['D 等依赖','dep']],gpus:[[['L 长任务','long'],['空槽','idle'],2],[['空槽','idle'],['空槽','idle'],0]],note:'不同路线必须自行保持安全状态。'},
+{title:'路线执行',event:'后续任务',queue:[['D 等依赖','dep']],gpus:[[['L 长任务','long'],['S1 短任务','short'],3],[['S2 短任务','short'],['空槽','idle'],1]],note:'实际质量需独立验收，不能用示例推断。'},
+{title:'统一验证',event:'门槛检查',queue:[['等待验收','waitingchip']],gpus:[[['结束','done'],['空槽','idle'],0],[['结束','done'],['空槽','idle'],0]],note:'任一门槛未过，仅交证据。'}],
+base:[
+{title:'当前状态可见',event:'入口状态',queue:[['L 长任务','long'],['D 依赖','dep']],gpus:[[['空槽','idle'],['空槽','idle'],0],[['空槽','idle'],['空槽','idle'],0]],note:'仅看当前已知任务。'},
+{title:'选择稳定路线',event:'保守路线示意',queue:[['D 等依赖','dep']],gpus:[[['L 长任务','long'],['空槽','idle'],3],[['空槽','idle'],['空槽','idle'],0]],note:'不同路线应有自身一致的安全状态。'},
+{title:'路线执行',event:'后续任务',queue:[['S1 等候','waitingchip'],['D 等依赖','dep']],gpus:[[['L 长任务','long'],['受限','hazard'],3],[['S2 短任务','short'],['空槽','idle'],1]],note:'保守路线也需要质量和时限验证。'},
+{title:'统一验证',event:'门槛检查',queue:[['等待验收','waitingchip']],gpus:[[['结束','done'],['空槽','idle'],0],[['结束','done'],['空槽','idle'],0]],note:'失败时保存证据，人工判断下一步。'}]},
+{name:'下一代 · 研究方向',desc:'研究建议，不代表新候选已实现。',cls:'unknown',status:'研究方向',frames:[
+{title:'确定待解决场景',event:'入口与约束',queue:[['D 等依赖','dep']],gpus:[[['L 长任务','long'],['空槽','idle'],2],[['空槽','idle'],['空槽','idle'],0]],note:'以已知基准和独立复验为对照。'},
+{title:'尝试更有效资源利用',event:'安全评估',queue:[['D 等依赖','dep']],gpus:[[['L 长任务','long'],['S1 短任务','short'],3],[['S2 短任务','short'],['空槽','idle'],1]],note:'可执行性与安全需一并确认。'},
+{title:'约束不成立就停止',event:'压力情况',queue:[['检查约束','hazard']],gpus:[[['合法执行','dep'],['等待','waitingchip'],2],[['空槽','idle'],['空槽','idle'],0]],note:'不放宽约束换表面性能。'},
+{title:'以证据决定',event:'尚未验证',queue:[['等待验证','waitingchip']],gpus:[[['待证据','waitingchip'],['空槽','idle'],0],[['待证据','waitingchip'],['空槽','idle'],0]],note:'全部门槛达标才由人工决定后续。'}]}
+];
+let sim={route:0,step:0,timer:null,base:false};
+function chip(a){const e=document.createElement('span');e.className='taskchip '+a[1];e.textContent=a[0];return e}
+function drawSim(){
+ const m=SIM[sim.route],frames=sim.route===2&&sim.base?m.base:m.frames,f=frames[sim.step];E('simname').textContent=m.name;E('simstate').className='label '+m.cls;E('simstate').textContent=m.status;E('simexplain').textContent=m.desc;
+ E('simgate').hidden=sim.route!==2;E('simgate').textContent=sim.base?'切换探索路线':'切换稳定路线';
+ $all('.sim-mode',E('simnav')).forEach((i,j)=>i.setAttribute('aria-pressed',String(j===sim.route)));
+ E('simevent').textContent=f.event;E('simwaiting').replaceChildren(...f.queue.map(chip));
+ const board=E('simgpus');board.replaceChildren();f.gpus.forEach((g,i)=>{const m=document.createElement('article');m.className='machine';const line=document.createElement('div');line.className='machine-line';const lab=document.createElement('div');lab.className='gpu-label';lab.textContent='GPU '+i;
+ const slots=document.createElement('div');slots.className='slotset';slots.append(chip(g[0]),chip(g[1]));line.append(lab,slots);const txt=document.createElement('div');txt.className='memtext';txt.textContent='显存示意';const n=document.createElement('span');n.textContent=g[2]+'/4 格';txt.append(n);
+ const mem=document.createElement('div');mem.className='membar';mem.setAttribute('aria-label','示意显存占用'+g[2]+'/4格');for(let k=0;k<4;k++){const p=document.createElement('i');if(k<g[2])p.className='used';mem.append(p);}m.append(line,txt,mem);board.append(m);});
+ const area=E('simboard');area.classList.remove('is-moving');if(!reduced){void area.offsetWidth;area.classList.add('is-moving');}
+ E('simstep').textContent=String(sim.step+1);E('simcaption').textContent=f.title;E('simreason').textContent=f.note;E('simcounter').textContent='示意帧 '+(sim.step+1)+' / '+frames.length;
+}
+function stopSim(){if(sim.timer)clearInterval(sim.timer);sim.timer=null;E('simplay').textContent='▶ 播放机制'}
+function gotoSim(step){sim.step=Math.max(0,Math.min(3,step));drawSim()}
+function tickSim(){if(sim.step>=3){stopSim();return}gotoSim(sim.step+1);if(sim.step===3)stopSim()}
+SIM.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='sim-mode';const title=document.createElement('b');title.textContent=a.name;const cap=document.createElement('small');cap.textContent=i===0?'稳定锚点':i===1?'动态资源':i===2?'路线选择':'研究方向';b.append(title,cap);b.onclick=()=>{stopSim();sim.route=i;sim.base=false;gotoSim(0)};E('simnav').append(b)});
+E('simplay').onclick=()=>{if(sim.timer){stopSim();return}if(sim.step===3)gotoSim(0);E('simplay').textContent='Ⅱ 暂停机制';sim.timer=setInterval(tickSim,reduced?2500:2000)};
+E('simprev').onclick=()=>{stopSim();gotoSim(sim.step-1)};E('simnext').onclick=()=>{stopSim();gotoSim(sim.step+1)};
+E('simreset').onclick=()=>{stopSim();gotoSim(0)};
+E('simgate').onclick=()=>{stopSim();sim.base=!sim.base;gotoSim(0)};
+E('tab-fro').addEventListener('click',stopSim);addEventListener('hashchange',()=>{if(location.hash==='#fro')stopSim()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSim()});drawSim();
 
-      <section class="card">
-        <h2>3 张获奖“彩票”（多条路一起提高获奖概率）</h2>
-        <div id="ticket-grid" class="ticket-grid"></div>
-      </section>
 
-      <section class="card">
-        <h2>正式赛 10 大题型热身地图</h2>
-        <p class="hint">提前把常见题型练熟，1 月 4 日开赛就不慌。绿色打钩 = 已跑通官方检查器！</p>
-        <div id="fam-grid" class="fam-grid"></div>
-      </section>
-    </div>
-
-    <!-- ==================== SHARED QUICK ACTIONS ==================== -->
-    <section class="card action-card">
-      <div class="card-head">
-        <h2>快速交互（点一下就复制好指令，不用打字）</h2>
-        <button id="btn-copy-brief" class="btn-primary">📋 复制给 Gemini 讨论</button>
-      </div>
-      <div id="quick-cmds" class="quick-grid"></div>
-    </section>
-  </main>
-
-  <div id="toast" class="toast hidden">已复制！</div>
-  <script src="./app.js"></script>
-</body>
-</html>
+// State adapter: read only the existing published JSON. Never use free-form stories, commands,
+// paths, heuristic progress_pct, or unsupported fields as dashboard labels.
+const current={families:[],filter:false,last:null};
+const set=(id,t)=>{E(id).textContent=String(t)};
+const isNum=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
+const fmt=v=>isNum(v)?Math.round(v).toLocaleString('en-US'):'—';
+const datestr=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null;
+const quota=v=>typeof v==='string'&&/^\d{1,3}\s*\/\s*\d{1,3}$/.test(v)?v.replace(/\s*\/\s*/,' / '):'—';
+const rank=quota;
+const safeTime=v=>typeof v==='string'&&/^\d{2}:\d{2}:\d{2}$/.test(v)?v:'未知';
+function badge(id,cls,label){const b=E(id);b.className='label '+cls;b.textContent=label}
+function stateSummary(light){
+ const label=typeof light?.label==='string'?light.label:'';
+ const head=typeof light?.headline==='string'?light.headline:'';
+ const version=(label+' '+head).match(/\bP\d{1,3}(?:-[A-Z])?\b/i)?.[0]?.toUpperCase()||null;
+ const whole=label+' '+head;
+ if(/(归档|报告|完成|等待下一轮)/.test(whole))return{version,cls:'pending',word:'最新一轮已归档'};
+ if(/(正在|运行|推进)/.test(whole))return{version,cls:'pending',word:'任务推进中'};
+ if(light?.level==='red')return{version,cls:'blocked',word:'需复核'};
+ return{version,cls:'unknown',word:'等待回执'};
+}
+const familyAllow=new Set(['排班与生产调度','送货与车辆路线','挑最有价值的组合','网络关系/分组优化','卡时间点送货路线','选哪里建仓库/门店','搭管道/通信网络','其他综合运筹题','库存备货与补货','装箱与材料切割']);
+function readFamilies(fro){
+ const out=[],seen=new Set();
+ if(Array.isArray(fro?.families))for(const f of fro.families){
+  if(typeof f?.cn!=='string'||!familyAllow.has(f.cn)||seen.has(f.cn)||!Number.isInteger(f.count)||f.count<0||f.count>10000||typeof f.done!=='boolean')continue;
+  seen.add(f.cn);out.push({cn:f.cn,count:f.count,done:f.done});
+ }return out;
+}
+function drawFamilies(todo=current.filter){
+ current.filter=todo;E('fam-all').setAttribute('aria-pressed',String(!todo));E('fam-todo').setAttribute('aria-pressed',String(todo));
+ const p=E('families');p.replaceChildren();
+ const rows=current.families.filter(a=>!todo||!a.done);
+ for(const f of rows){const item=document.createElement('div');item.className='family'+(f.done?' done':'');const col=document.createElement('div'),b=document.createElement('b'),small=document.createElement('small'),br=document.createElement('br'),l=document.createElement('span');b.textContent=f.cn;small.textContent=f.count+' 道（题库口径）';col.append(b,br,small);l.className='label '+(f.done?'verified':'pending');l.textContent=f.done?'有通过记录':'待练';item.append(col,l);p.append(item)}
+ set('fam-note',current.families.length===10?(todo?'显示 '+rows.length+' 个待练题型。':'显示 '+rows.length+' 个题型。'):'题型数据不完整，覆盖比例未知。');
+}
+E('fam-all').onclick=()=>drawFamilies(false);E('fam-todo').onclick=()=>drawFamilies(true);
+const ns='http://www.w3.org/2000/svg';
+function sv(tag,a={},t){let e=document.createElementNS(ns,tag);for(let [k,v] of Object.entries(a))e.setAttribute(k,String(v));if(t!=null)e.textContent=t;return e}
+function drawHistory(raw,leader){
+ const s=E('history');s.replaceChildren();
+ const points=Array.isArray(raw)?raw.filter(p=>typeof p?.ver==='string'&&/^P\d{1,3}[a-z]?(?:-[A-Z])?$/i.test(p.ver)&&isNum(p.val)&&p.val<10000).slice(-20):[];
+ if(!points.length){s.append(sv('text',{x:40,y:40,fill:'#64748b'},'暂无公榜历史记录'));set('history-note','暂无公榜历史记录。');return}
+ const l=isNum(leader)?leader/1000000:null,vals=points.map(p=>p.val);if(l!==null)vals.push(l);
+ const mn=Math.min(...vals)-.3,mx=Math.max(...vals)+.3,dx=(i)=>40+i*605/Math.max(1,points.length-1),dy=v=>204-(v-mn)*175/Math.max(.6,mx-mn);
+ if(l!==null){s.append(sv('line',{x1:35,y1:dy(l),x2:650,y2:dy(l),stroke:'#d29e4a','stroke-dasharray':'6 5'}),sv('text',{x:646,y:dy(l)-5,'text-anchor':'end','font-size':11,fill:'#94641a'},'榜首 '+l.toFixed(2)+'M'))}
+ s.append(sv('polyline',{points:points.map((p,i)=>dx(i)+','+dy(p.val)).join(' '),fill:'none',stroke:'#0f8d80','stroke-width':3}));
+ points.forEach((p,i)=>{const g=sv('g',{class:'chart-point',role:'button',tabindex:0,'aria-label':p.ver+' '+p.val+'M'});g.append(sv('circle',{cx:dx(i),cy:dy(p.val),r:6,fill:p.status==='fail'?'#bc3641':'#0f766e',stroke:'white','stroke-width':2}),sv('text',{x:dx(i),y:225,'text-anchor':'middle','font-size':10,fill:'#576c80'},p.ver));const select=()=>set('history-note',p.ver+'：'+p.val.toFixed(3)+'M（公开记录口径）');g.addEventListener('click',select);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}});s.append(g)});
+ const p=points[points.length-1];set('history-note',p.ver+'：'+p.val.toFixed(3)+'M（公开记录口径）');
+}
+function renderTickets(raw){
+ const names=['原创出题奖','最佳报告奖','正式赛'],p=E('tickets');p.replaceChildren();
+ names.forEach((name,i)=>{const t=typeof raw?.[i]?.status==='string'?raw[i].status:'';
+ let label='待确认',cls='unknown';
+ if(/审核/.test(t)){label='审核中';cls='pending'}else if(/素材/.test(t)){label='素材就绪';cls='pending'}else if(/开赛/.test(t)){label='按赛程准备';cls='pending'}else if(/成功|已投/.test(t)){label='已提交';cls='verified'}
+ const e=document.createElement('article');e.className='ticket';const h=document.createElement('h3');h.textContent=name;const b=document.createElement('span');b.className='label '+cls;b.textContent=label;e.append(h,b);p.append(e)
+ });
+}
+function renderExplicitProgress(s,round){
+ // Optional tested schema for a future data producer; current producer has no denominator.
+ const node=s?.public_progress;
+ const row=node&&node.schema_version===1&&node.ac40?.round===round?node.ac40:null;
+ const ok=Number.isInteger(row?.completed)&&Number.isInteger(row?.total)&&row.total>0&&row.completed>=0&&row.completed<=row.total&&row.total<=100000000;
+ const rail=E('active-progress');rail.replaceChildren();rail.removeAttribute('aria-valuenow');rail.removeAttribute('aria-valuemax');rail.removeAttribute('aria-valuemin');rail.removeAttribute('role');
+ if(ok){const pct=100*row.completed/row.total;rail.className='receipt-meter';rail.setAttribute('role','progressbar');rail.setAttribute('aria-label','当前测试执行进度');rail.setAttribute('aria-valuemin','0');rail.setAttribute('aria-valuemax',row.total);rail.setAttribute('aria-valuenow',row.completed);const fill=document.createElement('i');fill.style.width=pct+'%';rail.append(fill);badge('active-pct','verified',row.completed+'/'+row.total+' · '+pct.toFixed(1)+'%');set('active-progress-note','当前执行进度，仅以有效分母统计。')}
+ else{rail.className='unknown-track';rail.setAttribute('aria-label','实时完成比例未知');badge('active-pct','unknown','分母未知');set('active-progress-note','暂无可核验的实时执行分母，不显示估计比例。')}
+}
+function applyState(s){
+ if(!s||typeof s!=='object'||typeof s.ac40!=='object'||typeof s.fro!=='object'||!isNum(s.ac40.best)||!isNum(s.ac40.leader))throw Error('state schema');
+ const a=s.ac40,f=s.fro,ts=safeTime(s.updated_at),live=stateSummary(s.ac40_light),round=live.version;
+ const ratio=a.leader>0?100*a.best/a.leader:null;
+ set('ac-best',fmt(a.best));set('ac-leader',fmt(a.leader));set('ac-gap',fmt(Math.max(0,a.leader-a.best)));set('ac-quota',quota(a.quota_left));
+ E('score-fill').style.width=ratio==null?'0%':Math.min(100,Math.max(0,ratio))+'%';
+ set('ac-ratio',ratio==null?'公榜分数 / 榜首分数 未知':'公榜分数 / 榜首分数 '+ratio.toFixed(2)+'%');
+ E('score-rail').setAttribute('aria-label',E('ac-ratio').textContent);
+ set('ac-title',(round?round+' · ':'')+live.word);set('ac-note','公开状态已同步；已归档验收与当前执行分开。');badge('ac-status',live.cls,live.word);
+ set('active-round','当前轮次：'+(round||'待确认'));badge('progress-badge',live.cls,live.word);renderExplicitProgress(s,round);
+ const versions=Array.isArray(s.climb)?s.climb.filter(x=>x?.status==='best'&&typeof x.ver==='string'&&/^P\d{1,3}[a-z]?(?:-[A-Z])?$/i.test(x.ver)):[];set('ac-anchor',versions.length?versions[versions.length-1].ver:'公榜记录');
+ drawHistory(s.climb,a.leader);
+ set('fro-score',isNum(f.best_testing)?f.best_testing.toFixed(4):'—');set('fro-rank',rank(f.rank));
+ const start=datestr(f.stage1_start);set('fro-start',start?start.slice(5).replace('-','/'):'—');set('fro-start-year',start?start.slice(0,4)+'年':'');
+ const families=readFamilies(f),known=families.length===10,done=families.filter(x=>x.done).length;
+ current.families=families;set('family-title',known?'10 类题型地图':'题型地图');set('fro-cover',known?done+'/10':'—');set('fro-cover-pct',known?done*10+'%':'未知');badge('fro-cover-badge',known?'pending':'unknown',known?done+'/10 有通过记录':'分母未知');badge('fro-badge',known?'pending':'unknown',known?'待练 '+(10-done)+' 类':'待数据');
+ set('fro-next',known?'覆盖剩余 '+(10-done)+' 类':'扩大题型覆盖');set('fro-title','热身与正赛准备');set('fro-status-note',known?'题型通过记录 '+done+'/10；全链验收未知。':'全链验收与题型分母待确认。');
+ if(known){E('fro-progress').setAttribute('aria-valuemin','0');E('fro-progress').setAttribute('aria-valuemax','10');E('fro-progress').setAttribute('aria-valuenow',String(done));E('fro-progress-fill').style.width=done*10+'%'}else{E('fro-progress').removeAttribute('aria-valuenow');E('fro-progress-fill').style.width='0%'}
+ drawFamilies(current.filter);renderTickets(f.tickets);
+ current.last=ts;const msg='数据 '+ts+' · 每30秒刷新';set('live-time',msg);E('live-time').className='live-label ok';set('ac-mobile-time',msg);set('fro-mobile-time',msg);set('sync-footer','数据端 '+ts+' · 拉取成功');
+}
+let busy=false,fetchSeq=0;
+async function loadState(){
+ if(busy)return;busy=true;const controller=new AbortController(),n=++fetchSeq;
+ let timer=setTimeout(()=>controller.abort(),10000);
+ try{const r=await fetch('./dashboard_state.json?t='+Date.now(),{cache:'no-store',credentials:'same-origin',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(n===fetchSeq)applyState(data)}
+ catch(e){const text=current.last?'拉取失败 · 保留 '+current.last:'数据暂不可用 · 稍后重试';set('live-time',text);E('live-time').className='live-label error';set('ac-mobile-time',text);set('fro-mobile-time',text);set('sync-footer',text)}
+ finally{clearTimeout(timer);busy=false}
+}
+loadState();setInterval(loadState,30000);
+for(const b of document.querySelectorAll('[data-section]'))b.addEventListener('click',()=>{const active=E('tab-fro').getAttribute('aria-selected')==='true'?'fro':'ac40';const anchor=E(active+'-'+b.dataset.section);if(anchor)anchor.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})});
+</script></body></html>
