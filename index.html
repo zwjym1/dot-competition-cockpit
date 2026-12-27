@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>我的比赛进度看板</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f766e'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white'>赛</text></svg>">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <h1>我的比赛进度看板</h1>
+      <span class="live-pill"><i class="pulse"></i><span id="live-time">实时同步中</span></span>
+    </div>
+    <nav class="page-tabs" role="tablist" aria-label="选择比赛">
+      <button id="tab-ac40" class="ptab active" role="tab" aria-selected="true">🚀 华为 AC40</button>
+      <button id="tab-fro" class="ptab" role="tab" aria-selected="false">🏆 FrontierOR</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== PAGE 1: HUAWEI AC40 ==================== -->
+    <div id="page-ac40" class="page">
+      <section id="ac40-light" class="light-card"></section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>5 秒动画看懂：我们到底在改什么？</h2>
+          <button id="btn-replay-sim" class="btn-ghost">↻ 重播</button>
+        </div>
+        <p class="hint">不用懂任何算法！把“大任务”想成<b>慢大卡车</b>，“小任务”想成<b>快小摩托</b>：</p>
+        <div class="sim-grid">
+          <div class="sim-box">
+            <div class="sim-title bad">❌ 老办法（P46-B）：大车一来，4车道全封</div>
+            <canvas id="cv-old" width="420" height="170"></canvas>
+            <div id="stat-old" class="sim-stat">小摩托干等排队，时间浪费多</div>
+          </div>
+          <div class="sim-box">
+            <div class="sim-title good">✅ 新办法（P49）：小车见缝插针先走</div>
+            <canvas id="cv-new" width="420" height="170"></canvas>
+            <div id="stat-new" class="sim-stat">大车照常走，小车飞速先完成</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>爬山进度图（点任意圆点看这一步发生了什么）</h2>
+        <div id="climb-chart" class="chart-wrap"></div>
+        <div id="climb-story" class="story-box">点击上方任意圆点，看这一步是大涨还是走岔路。</div>
+      </section>
+
+      <section class="card">
+        <h2>最大提分突破口（算力该往哪砸？）</h2>
+        <div id="gap-bars"></div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 2: FRONTIEROR ==================== -->
+    <div id="page-fro" class="page hidden">
+      <section id="fro-light" class="light-card"></section>
+
+      <section class="card">
+        <h2>3 张获奖“彩票”（多条路一起提高获奖概率）</h2>
+        <div id="ticket-grid" class="ticket-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>正式赛 10 大题型热身地图</h2>
+        <p class="hint">提前把常见题型练熟，1 月 4 日开赛就不慌。绿色打钩 = 已跑通官方检查器！</p>
+        <div id="fam-grid" class="fam-grid"></div>
+      </section>
+    </div>
+
+    <!-- ==================== SHARED QUICK ACTIONS ==================== -->
+    <section class="card action-card">
+      <div class="card-head">
+        <h2>快速交互（点一下就复制好指令，不用打字）</h2>
+        <button id="btn-copy-brief" class="btn-primary">📋 复制给 Gemini 讨论</button>
+      </div>
+      <div id="quick-cmds" class="quick-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden">已复制！</div>
+  <script src="./app.js"></script>
+</body>
+</html>
