@@ -142,7 +142,7 @@ html{scroll-padding-top:104px}body{font-size:13px;line-height:1.45}
 @media(max-width:380px){.hero .metric strong{font-size:17px}}
 </style></head><body><header class="top"><div class="wrap"><div class="brand-main"><div class="logo" aria-hidden="true">赛</div><div><div class="eyebrow">COMPETITION COCKPIT</div><h1>我的比赛看板</h1></div></div><nav class="nav" role="tablist" aria-label="选择比赛"><button id="tab-ac40" class="tab" role="tab" aria-controls="view-ac40" aria-selected="true">华为 AC40</button><button id="tab-fro" class="tab" role="tab" aria-controls="view-fro" aria-selected="false">FrontierOR</button></nav><div class="meta"><button id="theme-toggle" class="theme-button" type="button" aria-label="切换日夜模式" aria-pressed="false">◐ 夜间</button><span id="live-time" class="live-label" role="status">加载状态…</span><span class="label verified">V3</span></div><nav class="jumpnav" aria-label="快速定位"><button data-section="overview">总览</button><button data-section="architecture">架构 / 动画</button><button data-section="direction">下一步</button></nav></div></header><main class="wrap main"><section id="view-ac40" class="view" role="tabpanel" aria-labelledby="tab-ac40"><section id="ac40-overview" class="hero"><div class="hero-row"><div><div class="eyebrow">AC40 / 实时数据</div><h2 id="ac-title">等待状态同步</h2><p class="hero-note" id="ac-note">加载最新公开看板状态。</p><p class="hero-note live-mobile" id="ac-mobile-time"></p></div><span id="ac-status" class="label unknown">待数据</span></div><div class="metrics"><div class="metric"><span>公榜最高</span><strong id="ac-best" class="live-metric">—</strong><small id="ac-anchor">公榜记录</small></div><div class="metric"><span>榜首</span><strong id="ac-leader">—</strong></div><div class="metric"><span>差距</span><strong id="ac-gap">—</strong></div><div class="metric"><span>数据端剩余配额</span><strong id="ac-quota">—</strong></div></div><div class="scoreline" id="score-rail" role="img" aria-label="公榜比例未知"><i id="score-fill" style="width:0%"></i></div><div class="bar-labels"><span id="ac-ratio">公榜分数 / 榜首分数 未知</span><span>非完成度</span></div></section>
 <div class="overview-grid"><section class="card" id="verified-progress"><div class="cardhead"><div><div class="section-index">进度 / 门禁</div><h2>当前轮次与验收</h2></div><span id="progress-badge" class="label unknown">待回执</span></div>
-<div class="current-progress"><div class="line"><b id="active-round">当前轮次：待同步</b><span id="active-pct" class="label unknown">分母未知</span></div><div class="unknown-track" id="active-progress" aria-label="实时完成比例未知"></div><p id="active-progress-note">暂无可核验的实时执行分母，不显示估计比例。</p></div>
+<div class="current-progress"><div class="line"><b id="active-round">当前轮次：待同步</b><span id="active-pct" class="label unknown">分母未知</span></div><div class="unknown-track" id="active-progress" aria-label="实时完成比例未知"></div><p id="active-progress-note">暂无可核验的实时执行分母，不显示估计比例。</p><div class="controls" style="padding:0;margin-top:8px;border:0"><button class="btn" id="copy-brief" type="button" disabled>复制双赛事简报</button><span id="copy-brief-status" class="muted" role="status"></span></div><details class="v3-more"><summary>查看简报</summary><div class="disclosure-body"><pre id="brief-text" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0">等待同步。</pre></div></details></div>
 <div class="history-label">已归档历史 · P49 / 2026-12-28</div>
 <div class="progress-board" id="receipt-progress">
 <article class="progress-item v3-receipt"><div class="progress-head"><h3>P49-A · 新架构</h3><span class="label blocked">未过全闸</span></div><div class="gate-score"><b>15/21</b><span>71.4% 门禁通过</span></div><div class="receipt-meter gate-meter" role="progressbar" aria-label="P49-A 历史门禁通过数" aria-valuemin="0" aria-valuemax="21" aria-valuenow="15"><i style="width:71.4286%"></i></div><div class="execution-summary"><strong>已完成验收</strong><span>执行进度 100%</span></div><div class="receipt-meter exec-meter" role="progressbar" aria-label="P49-A 历史验收执行" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="width:100%"></i></div><p class="receipt-fail">复杂场景、稳定性门槛未过。</p><details class="v3-more receipt-more"><summary>验收说明</summary><div class="disclosure-body"><p>6项门槛未过；仅留验收证据，无候选。</p></div></details></article>
@@ -256,7 +256,7 @@ E('tab-fro').addEventListener('click',stopSim);addEventListener('hashchange',()=
 
 // State adapter: read only the existing published JSON. Never use free-form stories, commands,
 // paths, heuristic progress_pct, or unsupported fields as dashboard labels.
-const current={families:[],filter:false,last:null};
+const current={families:[],filter:false,last:null,brief:""};
 const set=(id,t)=>{E(id).textContent=String(t)};
 const isNum=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
 const fmt=v=>isNum(v)?Math.round(v).toLocaleString('en-US'):'—';
@@ -264,12 +264,20 @@ const datestr=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null;
 const quota=v=>typeof v==='string'&&/^\d{1,3}\s*\/\s*\d{1,3}$/.test(v)?v.replace(/\s*\/\s*/,' / '):'—';
 const rank=quota;
 const safeTime=v=>typeof v==='string'&&/^\d{2}:\d{2}:\d{2}$/.test(v)?v:'未知';
+function safePlain(v,max=1600){
+  if(typeof v!=='string'||v.length<1||v.length>max||/[A-Z]:[\\/]|https?:\/\/|\\\\|-----BEGIN|github_pat_|gh[pousr]_[A-Za-z0-9]|AKIA[A-Z0-9]{16}|sk-[A-Za-z0-9]{16,}|Bearer\s+[A-Za-z0-9._-]+|holdout|#include|<script|<iframe|<img|[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}/i.test(v))return'';
+  return v;
+}
+E('copy-brief').onclick=async()=>{const t=current.brief;if(!t)return;try{await navigator.clipboard.writeText(t);set('copy-brief-status','已复制');}catch(_){set('copy-brief-status','复制未完成，请展开查看简报并手动复制。');}};
 function badge(id,cls,label){const b=E(id);b.className='label '+cls;b.textContent=label}
 function stateSummary(light){
  const label=typeof light?.label==='string'?light.label:'';
  const head=typeof light?.headline==='string'?light.headline:'';
  const version=(label+' '+head).match(/\bP\d{1,3}(?:-[A-Z])?\b/i)?.[0]?.toUpperCase()||null;
  const whole=label+' '+head;
+ if(/本地验收通过/.test(whole)&&/公榜未核/.test(whole))return{version,cls:'verified',word:'本地验收通过 · 公榜未核'};
+ if(/本地验收通过/.test(whole)&&/另有日志公榜回执/.test(whole))return{version,cls:'pending',word:'本地验收通过 · 已有公榜回执'};
+ if(/已收到启动指令/.test(whole))return{version,cls:'pending',word:'已收到启动指令 · 执行分母待核'};
  if(/(归档|报告|完成|等待下一轮)/.test(whole))return{version,cls:'pending',word:'最新一轮已归档'};
  if(/(正在|运行|推进)/.test(whole))return{version,cls:'pending',word:'任务推进中'};
  if(light?.level==='red')return{version,cls:'blocked',word:'需复核'};
@@ -329,15 +337,15 @@ function applyState(s){
  E('score-fill').style.width=ratio==null?'0%':Math.min(100,Math.max(0,ratio))+'%';
  set('ac-ratio',ratio==null?'公榜分数 / 榜首分数 未知':'公榜分数 / 榜首分数 '+ratio.toFixed(2)+'%');
  E('score-rail').setAttribute('aria-label',E('ac-ratio').textContent);
- set('ac-title',(round?round+' · ':'')+live.word);set('ac-note','公开状态已同步；已归档验收与当前执行分开。');badge('ac-status',live.cls,live.word);
- set('active-round','当前轮次：'+(round||'待确认'));badge('progress-badge',live.cls,live.word);renderExplicitProgress(s,round);
+ set('ac-title',(round?round+' · ':'')+live.word);set('ac-note','已记录的公榜、榜首和配额非实时查询；本地验收不代表公榜实测。');badge('ac-status',live.cls,live.word);
+ set('active-round','当前轮次：'+(round||'待确认'));badge('progress-badge',live.cls,live.word);renderExplicitProgress(s,round);const acDetail=safePlain(s.ac40_light?.detail);if(acDetail)set('active-progress-note',acDetail+' 当前实时执行分母另行核验，不显示估计比例。');current.brief=safePlain(s.gemini_brief,4000);E('copy-brief').disabled=!current.brief;set('brief-text',current.brief||'简报待核。');
  const versions=Array.isArray(s.climb)?s.climb.filter(x=>x?.status==='best'&&typeof x.ver==='string'&&/^P\d{1,3}[a-z]?(?:-[A-Z])?$/i.test(x.ver)):[];set('ac-anchor',versions.length?versions[versions.length-1].ver:'公榜记录');
  drawHistory(s.climb,a.leader);
  set('fro-score',isNum(f.best_testing)?f.best_testing.toFixed(4):'—');set('fro-rank',rank(f.rank));
  const start=datestr(f.stage1_start);set('fro-start',start?start.slice(5).replace('-','/'):'—');set('fro-start-year',start?start.slice(0,4)+'年':'');
  const families=readFamilies(f),known=families.length===10,done=families.filter(x=>x.done).length;
  current.families=families;set('family-title',known?'10 类题型地图':'题型地图');set('fro-cover',known?done+'/10':'—');set('fro-cover-pct',known?done*10+'%':'未知');badge('fro-cover-badge',known?'pending':'unknown',known?done+'/10 有通过记录':'分母未知');badge('fro-badge',known?'pending':'unknown',known?'待练 '+(10-done)+' 类':'待数据');
- set('fro-next',known?'覆盖剩余 '+(10-done)+' 类':'扩大题型覆盖');set('fro-title','热身与正赛准备');set('fro-status-note',known?'题型通过记录 '+done+'/10；全链验收未知。':'全链验收与题型分母待确认。');
+ set('fro-next',known?'覆盖剩余 '+(10-done)+' 类':'扩大题型覆盖');set('fro-title','热身与正赛准备');set('fro-status-note',(known?'题型通过记录 '+done+'/10；全链验收未知。':'全链验收与题型分母待确认。')+' '+safePlain(s.fro_light?.detail));
  if(known){E('fro-progress').setAttribute('aria-valuemin','0');E('fro-progress').setAttribute('aria-valuemax','10');E('fro-progress').setAttribute('aria-valuenow',String(done));E('fro-progress-fill').style.width=done*10+'%'}else{E('fro-progress').removeAttribute('aria-valuenow');E('fro-progress-fill').style.width='0%'}
  drawFamilies(current.filter);renderTickets(f.tickets);
  current.last=ts;const msg='数据 '+ts+' · 每30秒刷新';set('live-time',msg);E('live-time').className='live-label ok';set('ac-mobile-time',msg);set('fro-mobile-time',msg);set('sync-footer','数据端 '+ts+' · 拉取成功');
