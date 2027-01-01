@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 07:31:34",
- "built_ts": 1798846294,
+ "built_at": "01-02 07:34:32",
+ "built_ts": 1798846472,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -108,22 +108,22 @@
    "port": 9225,
    "name": "Dot C",
    "state": "running",
-   "task": "P136 anytime 全时点化",
-   "note": "把 P125 终局 anytime 前推到每个决策空窗（等待显存释放/等待到达的空闲段）重排余下已知任务；只加不增硬帽。上单 P134 beam：三版 pilot −0.004%/+0.026%/+0.027% 无信号。"
+   "task": "P138 修 P136 安全闸",
+   "note": "P136 空窗 anytime 首版 core64 −0.15464%（最差单例 +1.264% 卡闸）；冷路径修订 20×3 −0.01263%（+1.096%）。现在修 guard：只留「严格安全」的采纳条件，目标 core64 ≤ −0.05% 且最差 ≤ +1% → 448×3 出包。"
   },
   {
    "port": 9226,
    "name": "Dot D",
    "state": "running",
-   "task": "P137 最大缺口三例解剖",
-   "note": "取 P125 vs LB 缺口最大的 3–5 例做离线反事实（单点改动能降多少 V），找 1 条因果可见的通用规则；有则出包，无则 NO_RELEASE。上单 P135 从零 ΣD beam +17.7% 止损。"
+   "task": "P139 P125 CPU 账本审计",
+   "note": "拆 P125 各阶段 CPU（中位 752ms / 帽 815ms），找等价变换省下的 ms 全喂 anytime；目标 core64 ≤ −0.3% 出包。"
   },
   {
    "port": 9334,
    "name": "Dot B",
    "state": "busy_other",
    "task": "AI4S Phase 9B 占用中",
-   "note": "正在扫 shard A 1600 关，AC40 暂不可用。"
+   "note": "AC40 暂不可用。"
   },
   {
    "port": 9224,
@@ -137,10 +137,10 @@
   "goal": "唯一目标：超越第一名 johiepu，冲最高分；不要保底、不设止损降级。",
   "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）",
   "gate": "主门禁 core64 ≤ −0.05%；守门 probe/fresh ≤ +0.05%；448/448 合法；0 例 ≥1.5×；ASan 64/64；maxCPU ≤ 815ms",
-  "status": "P134（anytime beam 加宽）与 P135（从零 ΣD beam）均 NO_RELEASE。当前两条线：P136 anytime 全时点化、P137 最大缺口三例反事实。",
+  "status": "P136 空窗 anytime 机制有效但最差单例 +1.26% 卡闸（NO_RELEASE）；P137 最大缺口五例即使全达 LB 也只值 0.66% core64，无通用规则。当前两线：P138 修 guard、P139 CPU 账本。",
   "next": [
-   "P136 20 例×3 pilot（≤45min）→ 过 −0.05% 扩 core64→448×3",
-   "P137 ≤45min 报三例是谁、缺口多大 → 有规则才做变体",
+   "P138 修好 guard → core64 过闸 → 448×3 出包含 P136 机制",
+   "P139 profile 表（45min）→ 有省下的 ms 就喂给 anytime",
    "今日 0/15 配额未动；只有 core64 ≤ −1.5% 的突破件才打公榜"
   ]
  },
@@ -205,14 +205,28 @@
    "id": "P136",
    "line": "9225",
    "topic": "anytime everywhere: replan at every decision idle window",
-   "result": "DISPATCHED_2027-01-02T04:35",
-   "detail": ""
+   "result": "NO_RELEASE",
+   "detail": "v1 core64x3 -0.15464% but worst +1.264%; cold-path revision 20x3 -0.01263% worst +1.096%; 504/504 strict, maxCPU 791.5ms; 7 idle windows adopted (14 total), 81 issued tuples matched; mechanism real (stress_low_concurrency_01 -0.543%) but safety gate fails; branch dot/p136-anytime-everywhere@f72f1a8"
   },
   {
    "id": "P137",
    "line": "9226",
-   "topic": "top-gap case anatomy + counterfactual -> one generic causal rule",
-   "result": "DISPATCHED_2027-01-02T04:37",
+   "topic": "top-gap case counterfactual anatomy",
+   "result": "NO_RELEASE",
+   "detail": "top5 gap cases even at math LB only ~0.66% core64 upper bound; no generalizable causal rule; P137_delivery.zip 1092624B sha 3901df35...f9c; branch not pushed"
+  },
+  {
+   "id": "P138",
+   "line": "9225",
+   "topic": "fix P136 idle-window replan safety guard -> READY",
+   "result": "DISPATCHED_2027-01-02T07:40",
+   "detail": ""
+  },
+  {
+   "id": "P139",
+   "line": "9226",
+   "topic": "P125 CPU ledger audit -> feed saved CPU to anytime rounds",
+   "result": "DISPATCHED_2027-01-02T07:43",
    "detail": ""
   }
  ],
@@ -230,7 +244,8 @@
   "在线期前瞻四机制（无信号）",
   "plan-suppress（恒等）",
   "终局 anytime beam 加宽（P134，余量仅 57.7ms 展不开）",
-  "从零 ΣD beam 新骨架（P135，+17.7%）"
+  "从零 ΣD beam 新骨架（P135，+17.7%）",
+  "最大缺口五例反事实（P137，上限仅 0.66%）"
  ],
  "rules": [
   "最终排名取最后一次提交 → 每次提交后若没超过冠军，必须立刻用 BEST_BACKUP 重锁",
@@ -585,7 +600,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T06:05:16+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T06:11:43+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T06:18:06+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T06:24:28+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
@@ -598,6 +612,7 @@
   "[2027-01-02T07:09:14+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T07:15:36+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T07:22:00+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T07:28:21+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
+  "[2027-01-02T07:28:21+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
+  "2027-01-02 07:45 | P136(9225) NO_RELEASE (v1 core64 -0.15464% worst +1.264%; revision 20x3 -0.01263% worst +1.096%; mechanism real); P137(9226) NO_RELEASE (LB upper bound 0.66%). DISPATCHED P138(9225 fix guard) & P139(9226 CPU ledger). quota 0/15, champ 144,49"
  ]
 }
