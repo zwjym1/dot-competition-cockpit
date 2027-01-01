@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 04:07:53",
- "built_ts": 1798834073,
+ "built_at": "01-02 04:08:08",
+ "built_ts": 1798834088,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -108,22 +108,22 @@
    "port": 9225,
    "name": "Dot C",
    "state": "running",
-   "task": "P132 叠加冲刺",
-   "note": "P125 solo + P126 根优先 / P129 slot_guard 叠合。首批 20 例×3：+126 −0.0858%、+129 −0.0618%、三合一 −0.0298%；三者都吃 tight_mem03(2738→2689)，不可加和。剩 44 例跑完再定全量 448。"
+   "task": "P134 anytime 加宽 beam",
+   "note": "P125 的终局 anytime 改成 top-K(K=4) beam + 按真实余量自适应轮数。先 16-20 例 pilot，≤45min 报一次。上单 P132 叠加：全 core64 −0.014%/−0.006%/−0.006% 无信号。"
   },
   {
    "port": 9226,
    "name": "Dot D",
    "state": "running",
-   "task": "P133 在线策略组合",
-   "note": "按运行开始可见特征在线选策略族；强制 LOOCV out-of-fold ≤ −0.5% 才算信号（上界 −1.09% 离线）。桥接离线期间先用 P93/P121 等可用候选。"
+   "task": "P135 从零 ΣD 直追 beam",
+   "note": "从零写事件驱动 beam 调度器，目标函数直接是 ΣD（不是 HEFT 的关键路径）。8 例 pilot，差 >5% 即 NO_RELEASE。上单 P133 portfolio：LOOCV 全选 P121，自适应净增益 0。"
   },
   {
    "port": 9334,
    "name": "Dot B",
    "state": "busy_other",
-   "task": "AI4S Phase 9A 占用中",
-   "note": "84 关真冷搜：首遍 D2 1.1028 / D3 1.1708，仍在迭代，AC40 暂不可用。"
+   "task": "AI4S Phase 9B Work-Stealing 占用中",
+   "note": "已跑完 1600 关 shard B，正在扫 shard A 1600 关，AC40 暂不可用。"
   },
   {
    "port": 9224,
@@ -137,12 +137,11 @@
   "goal": "唯一目标：超越第一名 johiepu，冲最高分；不要保底、不设止损降级。",
   "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）",
   "gate": "主门禁 core64 ≤ −0.05%；守门 probe/fresh ≤ +0.05%；448/448 合法；0 例 ≥1.5×；ASan 64/64；maxCPU ≤ 815ms",
-  "status": "三条高赔率线 P130/P128/P131 全部负结果；当前两条线：P132 叠加、P133 策略组合",
+  "status": "P132/P133 均 NO_RELEASE（叠加重复吃 tight_mem03；portfolio 自适应增益 0）。当前两条新线：P134 anytime beam、P135 从零 ΣD beam。",
   "next": [
-   "P132 全 core64 读数 → 若 ≤ −0.05% 且最差单例 ≤ +1%，扩 448×3 出包",
-   "P133 LOOCV out-of-fold 若有信号 → 出包；无信号即 NO_RELEASE",
-   "P133 跑完后 9226 空出 → 触发下一注（结构性大改）",
-   "9334 从 AI4S 释放后 → 让 Dot B 把 P131 交付推分支并补一注"
+   "P134 pilot 16-20 例读数（≤45min）→ 过 −0.05% 扩 64→448×3 出包",
+   "P135 8 例 pilot → 差 >5% 即放弃",
+   "今日 0/15 配额未动；有新候选且 core64 ≤ −1.5% 的突破件才打公榜，每次提交后必用 BEST_BACKUP 重锁"
   ]
  },
  "bets": [
@@ -178,14 +177,28 @@
    "id": "P132",
    "line": "9225",
    "topic": "stack P126+P129 onto P125 solo",
-   "result": "DISPATCHED_2027-01-02T00:50",
-   "detail": ""
+   "result": "NO_RELEASE",
+   "detail": "448? no: core64 x3: +126 -0.01428%(worst +0.715%), +129 -0.00579%(+0.763%), 3in1 -0.00554%(+0.694%, 820ms>815); overlap proved tight_mem03 t=0 8 roots->4 roots; rest 63 cases slight regression; branch dot/p132-stack@30d0a05"
   },
   {
    "id": "P133",
    "line": "9226",
    "topic": "instance-adaptive online portfolio (LOOCV)",
-   "result": "DISPATCHED_2027-01-02T00:52",
+   "result": "NO_RELEASE",
+   "detail": "nested LOOCV: 64/64 folds pick P121; OOF -0.5130% == P121 alone (no net adaptive gain); 5-member post-hoc best only -0.5738%; 960/960 legal; branch not pushed (bridge offline; report in chat attachments)"
+  },
+  {
+   "id": "P134",
+   "line": "9225",
+   "topic": "anytime beam K=4 + budget-adaptive rounds on P125",
+   "result": "DISPATCHED_2027-01-02T04:10",
+   "detail": ""
+  },
+  {
+   "id": "P135",
+   "line": "9226",
+   "topic": "from-scratch event-driven beam scheduler targeting sumD",
+   "result": "DISPATCHED_2027-01-02T04:12",
    "detail": ""
   }
  ],
@@ -556,7 +569,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T02:40:33+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T02:47:06+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T02:53:34+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T03:00:00+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
@@ -569,6 +581,7 @@
   "[2027-01-02T03:44:47+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T03:51:09+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T03:57:34+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T04:03:55+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
+  "[2027-01-02T04:03:55+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
+  "2027-01-02 04:15 | P132(9225) NO_RELEASE (core64 +126 -0.014%/+129 -0.006%/3in1 -0.006%, overlap tight_mem03); P133(9226) NO_RELEASE (LOOCV 64/64 pick P121, net adaptive gain 0). DISPATCHED P134(9225 anytime beam K=4) & P135(9226 from-scratch sumD beam). quota"
  ]
 }
