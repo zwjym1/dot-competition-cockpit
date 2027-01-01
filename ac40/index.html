@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>AC40 冲刺看板 · 超越第一</title>
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0f1730; --card:#121b32; --card2:#16203c; --line:#22304f;
+  --text:#e8eefc; --muted:#8ea0c0; --accent:#4da3ff; --green:#35d07f; --amber:#ffb454; --red:#ff5c7a; --purple:#a78bfa;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 20% -10%,#17264d 0%,var(--bg) 55%) fixed;color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:14px 12px 40px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:4px 2px 12px}
+h1{font-size:19px;margin:0;letter-spacing:.3px}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.live{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);white-space:nowrap;padding-top:3px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(53,208,127,.6);animation:pulse 2s infinite}
+.dot.err{background:var(--red);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(53,208,127,.55)}70%{box-shadow:0 0 0 8px rgba(53,208,127,0)}100%{box-shadow:0 0 0 0 rgba(53,208,127,0)}}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.hero{position:relative;overflow:hidden}
+.hero .lab{color:var(--muted);font-size:12px}
+.hero .big{font-size:34px;font-weight:700;letter-spacing:.5px;font-variant-numeric:tabular-nums;margin:2px 0 2px;color:#fff}
+.hero .big small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.gaprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:#0e1730;color:var(--muted)}
+.pill.red{color:#ffd0da;border-color:#5a2536;background:#2a1220}
+.pill.amber{color:#ffe0b5;border-color:#5c4220;background:#2a1e0e}
+.pill.green{color:#c9f5dd;border-color:#1e5540;background:#0f2a20}
+.pill.blue{color:#cfe4ff;border-color:#27456e;background:#10203a}
+.pill.purple{color:#e2d9ff;border-color:#41336e;background:#1c1638}
+.track{position:relative;height:34px;margin-top:12px}
+.track .rail{position:absolute;left:0;right:0;top:12px;height:8px;border-radius:99px;background:#1b2743;overflow:hidden}
+.track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#2f6fd6,#4da3ff 60%,#7fd0ff);box-shadow:0 0 12px rgba(77,163,255,.5)}
+.track .mk{position:absolute;top:3px;transform:translateX(-50%);font-size:10px;color:var(--muted);white-space:nowrap}
+.track .mk i{display:block;width:2px;height:14px;margin:11px auto 0;background:var(--muted);opacity:.7}
+.track .mk.me{color:#fff;font-weight:700}
+.track .mk.me i{background:#fff;opacity:1;height:18px;margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.tile .k{font-size:11px;color:var(--muted)}
+.tile .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .v.small{font-size:15px}
+.tile .n{font-size:11px;color:var(--muted);margin-top:1px}
+h2{font-size:14px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+h2 em{font-style:normal;color:var(--muted);font-weight:400;font-size:11px;margin-left:auto}
+.chartbox{width:100%;overflow:hidden}
+svg.chart{width:100%;height:auto;display:block}
+.chart-note{font-size:11px;color:var(--muted);margin-top:4px}
+.lane{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.lane:first-of-type{border-top:0;padding-top:2px}
+.lane .st{flex:0 0 auto;width:8px;height:8px;border-radius:50%;margin-top:6px}
+.st.running{background:var(--green);box-shadow:0 0 8px var(--green)}
+.st.busy_other{background:#5a6b8a}
+.st.idle{background:var(--amber)}
+.lane .body{flex:1;min-width:0}
+.lane .ttl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lane .nm{font-weight:700}
+.lane .note{color:var(--muted);font-size:12px;margin-top:3px;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{color:var(--muted);font-weight:500;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 4px;border-bottom:1px solid #1a2640;vertical-align:top;word-break:break-word}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;white-space:nowrap;border:1px solid}
+.b-green{color:#c9f5dd;border-color:#1e5540;background:#0f2a20}
+.b-red{color:#ffd0da;border-color:#5a2536;background:#2a1220}
+.b-blue{color:#cfe4ff;border-color:#27456e;background:#10203a}
+.b-amber{color:#ffe0b5;border-color:#5c4220;background:#2a1e0e}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;padding:3px 8px;border-radius:8px;background:#18213d;border:1px solid var(--line);color:#b9c7e2}
+ul.list{margin:0;padding-left:18px}
+ul.list li{margin:3px 0}
+ol.steps{margin:0;padding-left:20px}
+ol.steps li{margin:4px 0}
+.logs{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#9fb0cf;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all;line-height:1.55}
+.muted{color:var(--muted)}
+.err-banner{display:none;background:#2a1220;border:1px solid #5a2536;color:#ffd0da;border-radius:10px;padding:8px 10px;font-size:12px;margin-bottom:10px}
+@media(min-width:720px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .hero .big{font-size:42px}
+  h1{font-size:22px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  .cols>.card{margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>AC40 <span>冲刺看板</span></h1>
+      <div class="sub">华为算法挑战赛第40期 · 大规模推理请求内核图在线调度 · 唯一目标：超越第一</div>
+    </div>
+    <div class="live"><span class="dot" id="dot"></span><span id="liveTxt">连接中…</span></div>
+  </header>
+  <div class="err-banner" id="errBanner">数据刷新失败，显示的是上次成功获取的数据。</div>
+
+  <div class="card hero">
+    <div class="lab">我的冠军分（= 最后一次提交，最终排名取最后一次）</div>
+    <div class="big" id="bestScore">—<small id="bestZip"></small></div>
+    <div class="gaprow" id="heroPills"></div>
+    <div class="track" id="track"></div>
+  </div>
+
+  <div class="grid" id="tiles"></div>
+
+  <div class="card">
+    <h2>公榜分数走势 <em id="chartMeta"></em></h2>
+    <div class="chartbox"><svg class="chart" id="chart" viewBox="0 0 360 190" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="chart-note" id="chartNote"></div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h2>在跑 / 占用 <em>4 个 Dot</em></h2>
+      <div id="lanes"></div>
+    </div>
+    <div class="card">
+      <h2>方向与策略 <em id="dirTs"></em></h2>
+      <div id="direction"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>下注账本 <em>过门禁才算数</em></h2>
+    <div style="overflow-x:auto"><table id="bets"><thead><tr><th>派单</th><th>线</th><th>主题</th><th>结果</th><th>关键数字</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>死路清单 <em>别再回头</em></h2>
+    <div class="chips" id="deadEnds"></div>
+  </div>
+
+  <div class="card">
+    <h2>进度日志 <em>最近 14 条</em></h2>
+    <div class="logs" id="logs"></div>
+  </div>
+
+  <div class="card">
+    <h2>规则与线</h2>
+    <ul class="list" id="rules"></ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  var state = null, lastOk = 0, refreshMs = 30000;
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function fmt(n){ return (n==null||isNaN(n)) ? '—' : Number(n).toLocaleString('en-US'); }
+  function pad2(n){ return n<10 ? '0'+n : ''+n; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+
+  function badgeClass(res){
+    var r = (res||'').toUpperCase();
+    if(r.indexOf('READY')>=0) return 'b-green';
+    if(r.indexOf('DISPATCHED')>=0) return 'b-blue';
+    if(r.indexOf('LOW_VALUE')>=0) return 'b-amber';
+    if(r.indexOf('NO')>=0 || r.indexOf('FAIL')>=0) return 'b-red';
+    return 'b-amber';
+  }
+  function badgeText(res){
+    var r = (res||'').toUpperCase();
+    if(r.indexOf('READY')>=0) return 'READY';
+    if(r.indexOf('DISPATCHED')>=0) return '已派单';
+    if(r.indexOf('LOW_VALUE')>=0) return 'READY·低价值';
+    if(r.indexOf('NO_SIGNAL')>=0) return '无信号';
+    if(r.indexOf('NO_GO')>=0) return 'NO_GO';
+    if(r.indexOf('NO_RELEASE')>=0) return 'NO_RELEASE';
+    if(r.indexOf('CHAMPION')>=0) return '冠军';
+    return res || '—';
+  }
+  function laneChip(s){
+    if(s==='running') return 'pill green';
+    if(s==='busy_other') return 'pill';
+    return 'pill amber';
+  }
+  function laneTxt(s){
+    if(s==='running') return '运行中';
+    if(s==='busy_other') return '被占用';
+    return '空闲';
+  }
+
+  function renderHero(d){
+    var c = d.champion||{}, lb = d.leader||{};
+    $('bestScore').innerHTML = fmt(c.score) + '<small id="bestZip"></small>';
+    $('bestZip').textContent = (c.at? (' · '+c.at) : '');
+    var pills = $('heroPills'); pills.innerHTML = '';
+    pills.appendChild(el('span','pill red','距 #1 还差 ' + fmt(lb.gap) + ' (+' + (lb.gap_pct||0) + '%)'));
+    pills.appendChild(el('span','pill amber','距 前30 线 +' + fmt(lb.gap30)));
+    pills.appendChild(el('span','pill blue','今日配额 ' + ((d.quota||{}).used!=null?(d.quota.used+'/'+d.quota.cap):'—')));
+    var cd = $('countdown'); if(cd) cd.remove();
+    var cdEl = el('span','pill purple'); cdEl.id='countdown'; pills.appendChild(cdEl);
+    updateCountdown(d.deadline);
+    // track: from 144.0M baseline to #1
+    var base = 144000000, first = (lb.score||d.leaderboard.lines.first||147759521);
+    var me = c.score||0, span = first-base;
+    var pMe = Math.max(0, Math.min(100, (me-base)/span*100));
+    var p30 = Math.max(0, Math.min(100, ((lb.top30||0)-base)/span*100));
+    var tr = $('track'); tr.innerHTML='';
+    var rail = el('div','rail'); var fill = el('div','fill'); fill.style.width = pMe.toFixed(1)+'%'; rail.appendChild(fill); tr.appendChild(rail);
+    function mk(pct, label, cls){
+      var m = el('div','mk '+(cls||'')); m.style.left = pct.toFixed(1)+'%'; m.innerHTML = label + '<i></i>'; tr.appendChild(m);
+    }
+    mk(pMe, '我 ' + (me/1e6).toFixed(2)+'M', 'me');
+    if(p30 > pMe+6) mk(p30, '#30');
+    if(pMe < 82) mk(100, '#1');
+  }
+
+  function updateCountdown(deadline){
+    var cd = $('countdown'); if(!cd) return;
+    var t = Date.parse(deadline); if(!t){ cd.textContent='截止 —'; return; }
+    var ms = t - Date.now();
+    if(ms <= 0){ cd.textContent = '已到截止时间'; return; }
+    var h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000);
+    cd.textContent = '距截止 ' + Math.floor(h/24) + '天 ' + (h%24) + '小时 ' + m + '分';
+  }
+
+  function renderTiles(d){
+    var g = $('tiles'); g.innerHTML='';
+    var lb = d.leaderboard || {}, me = lb.me || {};
+    var c = d.champion||{}, l = d.leader||{}, q = d.quota||{}, ls = d.last_submit||{};
+    var items = [
+      ['#1 ' + ((lb.top||[])[0]||{}).team, fmt(l.score), '榜首 · ' + (lb.snapshot||''), ''],
+      ['前 30 名线', fmt(l.top30), '三等奖线（前30有奖）', ''],
+      ['我的名次', (me.rank||'—') + ' / ' + (me.total||'—'), '快照 ' + (me.rank_at||''), 'small'],
+      ['今日已发', (q.used!=null? q.used : '—') + ' / ' + (q.cap||15), (q.checked||''), ''],
+      ['最后提交', ls.zip||'—', (ls.at||'') + (ls.relock_needed? ' · ⚠需重锁' : ' · 已锁冠军'), 'small'],
+      ['冠军 zip', c.zip||'—', 'sha ' + (c.sha||''), 'small'],
+      ['距 #1 比例', '+' + (l.gap_pct||0) + '%', '绝对差 ' + fmt(l.gap), ''],
+      ['冠军时间', c.at||'—', '当日近确定性 ±10', 'small']
+    ];
+    items.forEach(function(it){
+      var t = el('div','tile');
+      t.appendChild(el('div','k', it[0]));
+      t.appendChild(el('div','v'+(it[3]?' '+it[3]:''), it[1]));
+      t.appendChild(el('div','n', it[2]));
+      g.appendChild(t);
+    });
+  }
+
+  function renderChart(d){
+    var svg = $('chart'); var hist = (d.history||[]).slice(-30);
+    if(!hist.length){ svg.innerHTML=''; return; }
+    var W=360,H=190,L=52,R=15,T=14,B=26;
+    var first = (d.leaderboard.lines||{}).first || d.leader.score;
+    var t30 = (d.leaderboard.lines||{}).top30 || 0;
+    var scores = hist.map(function(h){return h.score;});
+    var mn = Math.min.apply(null,scores), mx = Math.max.apply(null,scores);
+    var pad = Math.max((mx-mn)*0.15, 50);
+    var lo = mn - pad, hi = mx + pad;
+    var targets = [];
+    if(first && first<=hi && first>=lo) targets.push({v:first,label:'#1 '+fmt(first),color:'#ff5c7a'});
+    if(t30 && t30<=hi && t30>=lo) targets.push({v:t30,label:'#30 '+fmt(t30),color:'#ffb454'});
+    var xs = function(i){ return L + (W-L-R) * (hist.length>1 ? i/(hist.length-1) : .5); };
+    var ys = function(v){ return T + (H-T-B) * (1 - (v-lo)/(hi-lo)); };
+    var parts = [];
+    // gridlines: 3 horizontal
+    for(var g=0; g<=2; g++){
+      var vv = lo + (hi-lo)*g/2, yy = ys(vv);
+      parts.push('<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy.toFixed(1)+'" y2="'+yy.toFixed(1)+'" stroke="#1e2c4a" stroke-width="1"/>');
+      parts.push('<text x="'+(L-6)+'" y="'+(yy+3.5).toFixed(1)+'" fill="#7f92b3" font-size="9" text-anchor="end">'+ (vv/1e6).toFixed(2) + 'M</text>');
+    }
+    targets.forEach(function(t){
+      var yy = ys(t.v);
+      parts.push('<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy.toFixed(1)+'" y2="'+yy.toFixed(1)+'" stroke="'+t.color+'" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/>');
+      parts.push('<text x="'+(W-R-2)+'" y="'+(yy-4).toFixed(1)+'" fill="'+t.color+'" font-size="9.5" text-anchor="end">'+t.label+'</text>');
+    });
+    // area + line
+    var pts = hist.map(function(h,i){ return xs(i).toFixed(1)+','+ys(h.score).toFixed(1); });
+    var area = 'M'+xs(0).toFixed(1)+','+ys(lo).toFixed(1)+' L'+pts.join(' L')+' L'+xs(hist.length-1).toFixed(1)+','+ys(lo).toFixed(1)+' Z';
+    parts.push('<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4da3ff" stop-opacity=".42"/><stop offset="1" stop-color="#4da3ff" stop-opacity="0"/></linearGradient></defs>');
+    parts.push('<path d="'+area+'" fill="url(#ag)"/>');
+    parts.push('<polyline points="'+pts.join(' ')+'" fill="none" stroke="#7fd0ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+    // dots: highlight points that equal running max
+    var runMax = -1;
+    hist.forEach(function(h,i){
+      var isMax = h.score >= runMax; if(h.score>runMax) runMax = h.score;
+      parts.push('<circle cx="'+xs(i).toFixed(1)+'" cy="'+ys(h.score).toFixed(1)+'" r="'+(isMax?2.6:1.5)+'" fill="'+(isMax?'#ffffff':'#7fd0ff')+'" opacity="'+(isMax?'1':'.75')+'"/>');
+    });
+    // x labels: first & last time
+    parts.push('<text x="'+L+'" y="'+(H-8)+'" fill="#7f92b3" font-size="9">'+(hist[0].t||'').slice(5)+'</text>');
+    parts.push('<text x="'+(W-R)+'" y="'+(H-8)+'" fill="#7f92b3" font-size="9" text-anchor="end">'+(hist[hist.length-1].t||'').slice(5)+'</text>');
+    svg.innerHTML = parts.join('');
+    var best = hist[hist.length-1];
+    $('chartMeta').textContent = '最近 ' + hist.length + ' 次提交';
+    $('chartNote').textContent = '最新 ' + fmt(best.score) + ' · ' + (best.zip||'') + '。纵轴自动缩放（' + (lo/1e6).toFixed(2) + 'M–' + (hi/1e6).toFixed(2) + 'M）；白点为当时新高。';
+  }
+
+  function renderLanes(d){
+    var box = $('lanes'); box.innerHTML='';
+    (d.lanes||[]).forEach(function(l){
+      var row = el('div','lane');
+      var st = el('div','st '+(l.state||'')); row.appendChild(st);
+      var b = el('div','body');
+      var t = el('div','ttl');
+      t.appendChild(el('span','nm', l.name + ' · ' + l.port));
+      t.appendChild(el('span', laneChip(l.state), laneTxt(l.state)));
+      t.appendChild(el('span','pill', l.task||''));
+      b.appendChild(t);
+      if(l.note) b.appendChild(el('div','note', l.note));
+      row.appendChild(b); box.appendChild(row);
+    });
+  }
+
+  function renderDirection(d){
+    var box = $('direction'); box.innerHTML='';
+    var x = d.direction||{};
+    function kv(k,v){ var p=el('div'); p.style.margin='4px 0'; p.innerHTML='<span class="muted">'+esc(k)+'：</span>'+esc(v); box.appendChild(p); }
+    kv('目标', x.goal||'—');
+    kv('接受线', x.accept_bar||'—');
+    kv('门禁', x.gate||'—');
+    kv('现状', x.status||'—');
+    var h = el('div'); h.style.margin='8px 0 4px'; h.innerHTML='<span class="muted">✓ 下一步：</span>'; box.appendChild(h);
+    var ol = el('ol','steps'); (x.next||[]).forEach(function(s){ ol.appendChild(el('li','',s)); }); box.appendChild(ol);
+  }
+
+  function renderBets(d){
+    var tb = $('bets').querySelector('tbody'); tb.innerHTML='';
+    (d.bets||[]).slice().reverse().forEach(function(b){
+      var tr = el('tr');
+      tr.appendChild(el('td','', b.id));
+      tr.appendChild(el('td','', b.line));
+      tr.appendChild(el('td','', b.topic));
+      var td = el('td'); td.appendChild(el('span','badge '+badgeClass(b.result), badgeText(b.result))); tr.appendChild(td);
+      tr.appendChild(el('td','', b.detail));
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderAll(d){
+    state = d;
+    $('errBanner').style.display='none';
+    $('dot').className='dot';
+    $('liveTxt').textContent = '数据 ' + (d.built_at||'');
+    renderHero(d); renderTiles(d); renderChart(d); renderLanes(d); renderDirection(d); renderBets(d);
+    var de = $('deadEnds'); de.innerHTML=''; (d.dead_ends||[]).forEach(function(s){ de.appendChild(el('span','chip',s)); });
+    var lg = $('logs'); lg.textContent = (d.logs||[]).join('\n');
+    lg.scrollTop = lg.scrollHeight;
+    var ru = $('rules'); ru.innerHTML=''; (d.rules||[]).forEach(function(s){ ru.appendChild(el('li','',s)); });
+    var dt = $('dirTs'); if(dt) dt.textContent = d.built_at||'';
+  }
+
+  function load(){
+    fetch('board_state.json?_=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(d){ lastOk = Date.now(); renderAll(d); })
+      .catch(function(e){
+        $('dot').className='dot err';
+        $('liveTxt').textContent = state ? '刷新失败 · 上次 ' + state.built_at : '连接失败';
+        if(state) $('errBanner').style.display='block';
+      });
+  }
+  load();
+  setInterval(load, refreshMs);
+  setInterval(function(){ if(state) updateCountdown(state.deadline); }, 30000);
+})();
+</script>
+</body>
+</html>
