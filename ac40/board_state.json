@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 07:37:48",
- "built_ts": 1798846668,
+ "built_at": "01-02 07:38:15",
+ "built_ts": 1798846695,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -248,9 +248,11 @@
   "最大缺口五例反事实（P137，上限仅 0.66%）"
  ],
  "rules": [
+  "自动巡检：云端定时任务每小时 :00 唤醒一次（08:00 起，至 01-03 18:00），检查 9225/9226 两条线：Dot 一空闲立刻派下一单，结果写回本看板",
   "最终排名取最后一次提交 → 每次提交后若没超过冠军，必须立刻用 BEST_BACKUP 重锁",
-  "每日 15 发，截止 2027-01-03 18:00 (BJT)",
-  "提交前先查页面登录态（含 hw078304043010658 与 已报名），上传后 2.5–3.5 分钟出分"
+  "每日 15 发，截止 2027-01-03 18:00 (BJT)；今日 0/15 未动",
+  "提交前先查页面登录态（含 hw078304043010658 与 已报名），上传后 2.5–3.5 分钟出分",
+  "看板数据每 3 分钟自动重建推送；页面每 30 秒拉一次"
  ],
  "history": [
   {
@@ -600,7 +602,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T06:18:06+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T06:24:28+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T06:30:50+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T06:37:12+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
@@ -613,6 +614,7 @@
   "[2027-01-02T07:22:00+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T07:28:21+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "2027-01-02 07:45 | P136(9225) NO_RELEASE (v1 core64 -0.15464% worst +1.264%; revision 20x3 -0.01263% worst +1.096%; mechanism real); P137(9226) NO_RELEASE (LB upper bound 0.66%). DISPATCHED P138(9225 fix guard) & P139(9226 CPU ledger). quota 0/15, champ 144,49",
-  "[2027-01-02T07:34:41+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
+  "[2027-01-02T07:34:41+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
+  "2027-01-02 07:45 | 已建云端定时任务（cron 0 * * * *，cron_job_id 19335937505282，截止 01-03 18:00）每小时自动巡检并续派下一单；看板规则已加自动巡检说明。P138/P139 在跑。"
  ]
 }
