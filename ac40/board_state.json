@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 00:48:05",
- "built_ts": 1798822085,
+ "built_at": "01-02 00:51:17",
+ "built_ts": 1798822277,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -556,8 +556,6 @@
   }
  ],
  "logs": [
-  "[2027-01-01T23:27:07+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-01T23:33:33+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-01T23:39:54+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-01T23:46:23+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-01T23:52:48+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
@@ -569,6 +567,8 @@
   "[2027-01-02T00:31:31+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "2027-01-02 00:55 | P130(9225) NO_SIGNAL; P131(9334) NO_GO; P128(9226) NO_RELEASE; P129 READY low-value(slot guard -0.08%). DISPATCHED P132 (9225, stack P126+P129 on P125 solo) & P133 (9226, online portfolio w/ LOOCV). champ P125=144,494,331. 9334 occupied by A",
   "[2027-01-02T00:38:02+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T00:43:04+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
+  "[2027-01-02T00:43:04+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
+  "2027-01-02 00:48 | 公网看板已上线 https://zwjym1.github.io/dot-competition-cockpit/ac40/ （手机可开，30s自刷，后台pub_board.py --loop 180每3min重建推送；数据源 hq/state.json + knowledge/PUBLIC_LOG.csv + progress.log + ac40_dashboard/board_extra.json）",
+  "[2027-01-02T00:49:41+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
  ]
 }
