@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 08:50:59",
- "built_ts": 1798851059,
+ "built_at": "01-02 08:54:13",
+ "built_ts": 1798851253,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -618,7 +618,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T07:47:30+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T07:53:53+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:00:15+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:01:00+08:00] [patrol] P138 NO_RELEASE via 9225: A core64 -0.01087% worst dev_offline_tree_05 +1.0239%; B +0.09119% worst +2.2648%; 444/444 strict maxCPU 766.1ms; branch dot/p138-idle-replan-guard@5b9243a -> idle-window anytime line CLOSED as dea",
@@ -631,6 +630,7 @@
   "[2027-01-02T08:25:42+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:32:03+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:38:23+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T08:44:49+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
+  "[2027-01-02T08:44:49+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
+  "[2027-01-02T08:51:13+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
  ]
 }
