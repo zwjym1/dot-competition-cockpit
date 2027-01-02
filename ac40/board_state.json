@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 12:13:26",
- "built_ts": 1798863206,
+ "built_at": "01-02 13:05:31",
+ "built_ts": 1798866331,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -108,15 +108,15 @@
    "port": 9225,
    "name": "Dot C",
    "state": "running",
-   "task": "P148 把 P146 实用 700ms 缩放 oracle 接入 P125 T_in 接管终局（端到端验证）",
-   "note": "P146 NO_RELEASE：同一 60s 轨迹截断到 700ms 仅 −0.0027%；原二进制只缩总预算的实用曲线 700ms = −0.061008%（10胜10平0负，逐例中位 −0.004%，最差 0，raw CPU ≤710.16ms）。单次 suffix 完整构造中位 0.1176ms 但最慢 2.95s；结论：缺高命中率结构，但实用 700ms 已实测优于 P125 终局且落在 815ms 内。→ P148：正式移植进 Solution.cpp，T_in 起用缩放 oracle 接管终局（替换 anytime 续轮），端到端 20×3 → core64 → 448×3+ASan → READY ZIP。"
+   "task": "P150 P125 终局 anytime 保语义提速 · Lane C：calendar125 热点",
+   "note": "P148 NO_RELEASE：把 P146 实用缩放 oracle 替换 P125 主搜索后，真 AB/BA core20 +1.8868%（2胜1平17负，最差 +7.13%）——早锚比 P125 终局差 +5.195%，移植只回收 3.51pp，P125 主搜索不可省 → 替换式移植收口。P149 证实时间轴有大余量（wide12 8 倍时间 −1.41%），热点 calendar125 长档占 67.6%、原帽 32.5%。→ P150：只做 calendar125 的精确等价提速（可回滚日历增量 maxC/maxF、repack），固定迭代等价校验 + 真时钟 20×3 → core64 → 448×3+ASan → READY ZIP。"
   },
   {
    "port": 9226,
    "name": "Dot D",
    "state": "running",
-   "task": "P149 P125 自身 anytime 搜索的时间–收益延伸曲线（0.2–12s 离线诊断）+ CPU 剖面",
-   "note": "P147 NO_RELEASE：独立事件式后缀重建 20×3 逐例中位 +0.83801%（4胜/13负/3平），最差 +3.41%；129,709 份过 V74 候选仅 18 份严格更优，候选中位 +1.88%。替换原续轮会丢失 P125 成熟收益 → 替换式重建族收口。→ P149：只读量 P125 自己的 anytime 续轮在 800ms/1.5s/3s/6s/12s 还能降多少 + CPU 剖面，决定下一注是「提速同一机制」还是「换算子集」。"
+   "task": "P151 P125 终局 anytime 保语义提速 · Lane D：repair125 热点",
+   "note": "P149 TIME_SIGNAL_CONFIRMED：cap12 800→3000ms −0.62381%（12胜8平0负），wide12 800→3000ms −0.76275%、800→12000ms −1.41033%（16胜4平0负，相对原版独立终点 −0.98571%），800ms 后 461 次严格改善全在 P125 续轮。原帽热点 repair125 44.0%（12.2 万次调用）、calendar125 32.5%、simulate74 10.5%。→ P151：只做 repair125 的精确等价提速（ready 排序缓存/增量、父边稀疏缓存、去状态拷贝），固定迭代等价校验 + 真时钟 20×3 → core64 → 448×3+ASan → READY ZIP。"
   },
   {
    "port": 9334,
@@ -137,10 +137,11 @@
   "goal": "唯一目标：超越第一名 johiepu（快照 147,759,521），冲最高分；不要保底、不设止损降级。",
   "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）",
   "gate": "主门禁 core64 ≤ −0.05%；守门 probe/fresh ≤ +0.05%；448/448 合法；0 例 ≥1.5×/2×；ASan 64/64；maxCPU ≤ 815ms；最差单例 ≤ +1%",
-  "status": "12:15 巡检：P146（9225）与 P147（9226）双 NO_RELEASE。P146 把 P144 的 −0.503% 拆开了：同一 60s 轨迹截到 700ms 几乎归零（−0.0027%），但原二进制只缩总预算的实用 700ms 版仍比 P125 终局好 −0.061008%（10 胜 10 平 0 负，最差 0，raw CPU ≤710ms）——这是 P125 以来第一个在 815ms 内实测优于 P125 终局的真信号。P147 独立重写的后缀重建器配对 +0.838% 更差（4 胜 13 负），129,709 份合法候选仅 18 份更优 → 替换式重建收口。已续派 P148（9225：把实用缩放 oracle 正式接进 P125 的 T_in 接管终局，端到端 20×3→core64→448）与 P149（9226：量 P125 自身 anytime 在 0.2–12s 的时间–收益曲线与 CPU 剖面，决定提速还是换算子）。今日配额 0/15，冠军 P125 仍是最后提交。",
+  "status": "13:05 巡检：P148（9225）NO_RELEASE——把 oracle 移植进 P125 替换 anytime 后真 AB/BA core20 +1.8868%（2 胜 1 平 17 负），证明 P125 主搜索省不得。P149（9226）TIME_SIGNAL_CONFIRMED——P125 自己的 anytime 续轮远未时间耗尽：cap12 800→3000ms −0.62381%，wide12 800→12000ms −1.41033%（16 胜 4 平 0 负，相对原版 −0.98571%），800ms 后 461 次严格改善全在 P125 续轮。热点明确：repair125 44.0%、calendar125 32.5%（长档 67.6%）、simulate74 10.5%。已续派 P150（9225，calendar125 保语义提速）与 P151（9226，repair125 保语义提速）——同预算下把迭代吞吐放大，走固定迭代等价校验 + 真时钟 20×3。今日配额 0/15，冠军 P125 仍是最后提交。",
   "next": [
-   "P148（9225）：端到端 CPU 剖面 → 接线 → core20 20×3；若 ≤ −0.05% 走 core64 ×3 → 448×3 + ASan → READY ZIP",
-   "P149（9226）：若 3s 比 800ms 再降 ≥ −0.25% → 下一注做「同机制提速 k 倍」热点优化；若 1.5s 后持平 → 该轴封口，换算子集",
+   "P150（9225）：calendar125 内部耗时分解 → 精确等价提速（增量 maxC/maxF、repack add/undo）→ 固定迭代等价校验 → 真时钟 core20 20×3；过 −0.05% 走 core64×3 → 448×3 + ASan → READY ZIP",
+   "P151（9226）：repair125 内部耗时分解 → 精确等价提速（ready 排序缓存、父边稀疏缓存、去拷贝）→ 同上闸门",
+   "两条线各自出分支；谁先跑出过闸 READY 谁先扩全量，之后合并双热点收益",
    "今日配额 0/15；只有真正超过 144,494,331 的候选过闸才考虑打公榜（未超则立刻 BEST_BACKUP 重锁）",
    "9224 / 9334 仍被 AI4S 占用，不动"
   ]
@@ -290,15 +291,29 @@
    "id": "P148",
    "line": "9225",
    "topic": "integrate P146 practical scaled-budget oracle144 into P125 Solution.cpp as the terminal stage at T_in (replace anytime continuation), end-to-end 20x3 -> core64 -> 448x3+ASan",
-   "result": "DISPATCHED_2027-01-02T12:15",
-   "detail": "measure end-to-end CPU profile (online vs terminal vs p65/verify); port frozen oracle144 (scaled-budget practical variant) to take over terminal decisions at T_in with global budget configs; hard maxCPU <=815ms; gate: core20 end-to-end <=-0.05% -> core64 x3 -> 448x3 + ASan/UBSan 64 + probe/fresh <=+0.05% -> READY ZIP (root only Solution.cpp); branch dot/p148-oracle-integrated"
+   "result": "NO_RELEASE",
+   "detail": "replaced P125 turbo73::retry+P121+P125 anytime (5978B) at p65_final_pack with full P144 practical scaled search; 3-tier core20x1 screen: 500ms +2.172316%, 600ms +1.699439%, 700ms +1.806243% (all 2W/1T/17W-L); formal 20x3 on 600ms: first batch protocol-deviation (all AB) +1.730438% (2W/1T/17L, worst +6.9267%, maxCPU 765.852ms), true AB/BA re-run same source +1.886835% (2W/1T/17L, 13/20 >+1%, worst "
   },
   {
    "id": "P149",
    "line": "9226",
    "topic": "P125 own anytime terminal search: time-vs-gain extension curve (0.2-12s checkpoints, offline diagnostic) + CPU profile",
-   "result": "DISPATCHED_2027-01-02T12:15",
-   "detail": "instrumented copy only, no logic change: best-so-far V at real CPU 200/400/600/800ms/1.5s/3s/6s/12s on core20; per-continuation-round cost and gain; CPU split online vs terminal (verify/V74/audit) vs p65; decision: if 3s <=-0.25% vs 800ms -> next bet is speed-up/hotspot; if flat (<-0.05% extra at 1.5s) -> close axis; branch dot/p149-anytime-timecurve"
+   "result": "TIME_SIGNAL_CONFIRMED (offline diagnostic only, NO_READY)",
+   "detail": "instrumented P125 solo copy, core20, real CPU checkpoints. cap12 (outer cap extended only, per-round slice caps 125/168ms unchanged): 800->1500ms -0.43201%, 800->3000ms -0.62381% (12W/8T/0L); all 20 naturally end <=2.37s; final vs native -0.44346% (13W/5T/2L). wide12 (also per-round caps x15): 800->1500ms -0.29581%, ->3000ms -0.76275% (15W/5T/0L), ->6000ms -1.11279%, ->12000ms -1.41033% (16W/4T/0L"
+  },
+  {
+   "id": "P150",
+   "line": "9225",
+   "topic": "P125 terminal anytime engine semantics-preserving speedup, Lane C: calendar125 hotspot (rollback-able calendar updates, incremental maxC/maxF, repack Peak125 add/undo)",
+   "result": "DISPATCHED_2027-01-02T13:05",
+   "detail": "exact-equivalence throughput optimization only: first break down calendar125 exclusive CPU; then optimize with deterministic-iteration equivalence check on core20 (identical decision/V trajectory) + true-clock paired 20x3; gate: core20 end-to-end <=-0.05% (stretch -0.3%), worst <=+1%, maxCPU<=815ms, 120/120 strict -> core64 x3 -> 448x3 + ASan/UBSan 64 + probe/fresh <=+0.05% -> READY ZIP (root only"
+  },
+  {
+   "id": "P151",
+   "line": "9226",
+   "topic": "P125 terminal anytime engine semantics-preserving speedup, Lane D: repair125 hotspot (ready ordering cache/incremental, sparse parent-edge cache, no state copies)",
+   "result": "DISPATCHED_2027-01-02T13:05",
+   "detail": "independent lane for repair125 (44.007% of anytime exclusive at cap800, 122,531 calls); deterministic-iteration equivalence on core20 + true-clock paired 20x3; same gates as P150; branch dot/p151-repair-fast"
   }
  ],
  "dead_ends": [
@@ -326,7 +341,8 @@
   "随机权重解码采样（P145：多样性不是瓶颈，32,960 份随机键合法计划 0 胜 incumbent，best-of-K 中位 +4.19%）",
   "大预算离线最优的单算子稀释式蒸馏（P144 A1/A2：+0.019%/+0.076%，被旧搜索预算稀释；但离线 60s 本身 −0.503% 是真实可行见证）",
   "oracle 预算压缩 / 200–700ms 截断式直接接线（P146：同轨截断 −0.0027%；实用缩放版 700ms 仅 −0.061% 未达直连门 → 改走 P148 端到端移植实测）",
-  "独立从零事件式后缀重建替换原续轮（P147：20×3 +0.838%，129,709 份合法候选仅 18 份更优 → 替换式重建族收口）"
+  "独立从零事件式后缀重建替换原续轮（P147：20×3 +0.838%，129,709 份合法候选仅 18 份更优 → 替换式重建族收口）",
+  "用 P146 缩放 oracle 替换 P125 主搜索（P148：真 AB/BA core20 +1.887%，2胜1平17负，早锚太弱 → 替换式移植收口；P125 搜索不可省）"
  ],
  "rules": [
   "自动巡检：云端定时任务每小时 :00 唤醒一次（08:00 起，至 01-03 18:00），检查 9225/9226 两条线：Dot 一空闲立刻派下一单，结果写回本看板",
@@ -683,10 +699,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T09:58:00+08:00] [patrol] P143 NO_RELEASE via 9226: exact tail B&B K8 50 windows all hit internal deadline (0 strict better, median +0.09548% worst +1.17878%); K4 7 windows exhausted + 1 strict better leaf, median -0.00047% worst +0.59147%; maxCPU 7",
-  "[2027-01-02T09:58:00+08:00] [patrol] dispatched P144 to 9225 (terminal static subproblem offline big-budget headroom probe -> distill winning move structure or counterfactual on pre-T_in decisions) and P145 to 9226 (random-key constructive sampling: diversity ",
-  "[2027-01-02T10:07:54+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T10:14:23+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T10:20:51+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T10:27:13+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T11:10:00+08:00] [patrol] 9225/9226 Chrome CDP down (ECONNREFUSED) -> reopened with same profiles/URLs; both Dot conversations alive and finished.",
@@ -696,6 +708,10 @@
   "[2027-01-02T12:15:00+08:00] [patrol] 12:15 patrol: 9225/9226 CDP ports up; peek_dots read P146/P147 final replies; branches fetched (dot/p146-oracle-budget-port@ade681e, dot/p147-suffix-rebuild-direct@261746c).",
   "[2027-01-02T12:15:00+08:00] [patrol] P146 NO_RELEASE (9225): same-60s-track truncation 50/100/200/400/700ms = 0/0/-0.000494/-0.000494/-0.002744%; practical scaled binary = -0.024221/-0.008414/-0.030884/-0.045815/-0.061008% (700ms 10W/10T/0L, raw CPU <=710.16ms",
   "[2027-01-02T12:15:00+08:00] [patrol] P147 NO_RELEASE (9226): independent Rebuild147 20x3 +0.83801% (4W/13L/3E) worst +3.4137%, 120/120 strict, maxCPU 764.8ms; 129,709 V74-verified candidates, only 18 strictly better, candidate dV median +1.88%; replacing P125 ",
-  "[2027-01-02T12:15:00+08:00] [patrol] dispatched P148->9225 (integrate P146 practical scaled oracle into P125 Solution.cpp replacing terminal anytime at T_in, end-to-end CPU <=815ms, core20 20x3 -> core64 -> 448x3+ASan -> READY) and P149->9226 (P125 own anytime"
+  "[2027-01-02T12:15:00+08:00] [patrol] dispatched P148->9225 (integrate P146 practical scaled oracle into P125 Solution.cpp replacing terminal anytime at T_in, end-to-end CPU <=815ms, core20 20x3 -> core64 -> 448x3+ASan -> READY) and P149->9226 (P125 own anytime",
+  "[2027-01-02T13:05:00+08:00] [patrol] 13:05 patrol: 9225/9226 CDP up; peek_dots read P148/P149 final replies; branches fetched (dot/p148-oracle-integrated@09bcd38, dot/p149-anytime-timecurve@a158375).",
+  "[2027-01-02T13:05:00+08:00] [patrol] P148 NO_RELEASE (9225): oracle144 transplant replacing P125 retry+anytime at p65_final_pack. core20x1 screen 500/600/700ms = +2.1723/+1.6994/+1.8062%; formal 600ms first all-AB batch (protocol deviation, kept) +1.730438%, t",
+  "[2027-01-02T13:05:00+08:00] [patrol] P149 TIME_SIGNAL_CONFIRMED (9226, offline diagnostic): cap12 800->1500ms -0.43201%, ->3000ms -0.62381% (12W/8T/0L, ends <=2.37s, vs native -0.44346%); wide12 ->3000ms -0.76275%, ->6000ms -1.11279%, ->12000ms -1.41033% (16W/",
+  "[2027-01-02T13:05:00+08:00] [patrol] dispatched P150->9225 (semantics-preserving speedup Lane C: calendar125) and P151->9226 (Lane D: repair125). Both sent: True + prompt echoed. quota 0/15, P125 last submission, no relock."
  ]
 }
