@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 09:16:27",
- "built_ts": 1798852587,
+ "built_at": "01-02 09:19:35",
+ "built_ts": 1798852775,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -634,7 +634,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T08:06:39+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:13:00+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:19:21+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:25:42+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
@@ -647,6 +646,7 @@
   "[2027-01-02T09:06:00+08:00] [patrol] P140 NO_RELEASE via 9225: B block reorder +0.060685% (46 V-better proposals 0 legal), A lower-bound pruning +0.055929% (156,862 prunes no net gain), worst dev_hetero_gpu_04 +1.0945%, maxCPU 765.7ms, dot/p140-anytime-search@",
   "[2027-01-02T09:07:00+08:00] [patrol] P141 NO_RELEASE via 9226: tabu per-case median -0.01843% (4W/5L/11E), maxCPU 766.9ms, 165,804 proposals only 13 real state revisits -> local cycling not the bottleneck; dot/p141-terminal-search-dyn@ee4f354.",
   "[2027-01-02T09:12:00+08:00] [patrol] terminal anytime local-search axis (P134/P136/P138/P139/P140/P141) closed as saturated; dispatched P142 to 9225 (hetero misallocation diagnosis -> single-factor card-choice/ignition rule) and P143 to 9226 (tail exact reorde",
-  "[2027-01-02T09:10:19+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
+  "[2027-01-02T09:10:19+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
+  "[2027-01-02T09:16:40+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
  ]
 }
