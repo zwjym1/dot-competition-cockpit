@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 09:03:51",
- "built_ts": 1798851831,
+ "built_at": "01-02 09:06:59",
+ "built_ts": 1798852019,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -618,7 +618,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T08:00:15+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:01:00+08:00] [patrol] P138 NO_RELEASE via 9225: A core64 -0.01087% worst dev_offline_tree_05 +1.0239%; B +0.09119% worst +2.2648%; 444/444 strict maxCPU 766.1ms; branch dot/p138-idle-replan-guard@5b9243a -> idle-window anytime line CLOSED as dea",
   "[2027-01-02T08:10:00+08:00] [patrol] 9226 blocked on GitHub upload permission prompt -> clicked 始终允许向 github.com 上传 (nested Always-allow confirm) via CDP; upload proceeded; P139 NO_RELEASE: REUSE -0.06453% (-11.45ms), PEAK +0.01449% (-33.08ms), 192/192 legal m",
   "[2027-01-02T08:08:00+08:00] [patrol] dispatched P140 to 9225 (terminal anytime search quality: early-abort pruning or new neighborhood operators; target core64 <= -0.3%).",
@@ -631,6 +630,7 @@
   "[2027-01-02T08:38:23+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:44:49+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:51:13+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T08:57:34+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
+  "[2027-01-02T08:57:34+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
+  "[2027-01-02T09:03:55+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
  ]
 }
