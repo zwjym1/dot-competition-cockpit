@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 21:05:47",
- "built_ts": 1798895147,
+ "built_at": "01-02 22:12:15",
+ "built_ts": 1798899135,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -108,15 +108,15 @@
    "port": 9225,
    "name": "Dot C",
    "state": "running",
-   "task": "P167 开放结构注：Dot 自选非参数机制，目标 core64 中位 ≤ −0.3%",
-   "note": "P164（NO_RELEASE）：叠加注（天花板 910/1000 ＋ 去 stall）在压缩层双双 PASS（core20×3 −0.0863%、core64×3 −0.0574%），但 full_448 被打回：core 等权中位 −0.0318%（10W/40T/14L），最差中位 +2.3083%，all448 −0.1428%、probe −0.1739%、fresh −0.1233%；2688/2688 strict，maxCPU 900.661ms / maxwall 997.051ms，CPU 中位实增 +134.2ms，ASan 未跑。→ 加速/加预算类改动到全量层不稳、不涨分。\n→ P167（本注，开放命题）：不再由总指挥指定参数改动，改由 Dot 从 P125 源码 + P164/P166 全量数据出发自提至多 3 个「非参数微调」的结构性假设并给出量级证据（预测 core64 中位 ≤ −0.3% 才够格），选最强的做单因素实现；预算冻结在 P125（不抬），安全线 CPU≤815ms/wall≤850ms；先 core20×1（≤−0.05% 且 worst raw ≤ +1%）→ core20×3 → core64×3 → 448×3 → ASan64 → READY；若没有可信假设就如实 NO_RELEASE 诊断备忘。"
+   "task": "P169 公榜响应对账 + 低 CPU 预算探针候选（≤550ms，可提交）",
+   "note": "P167（NO_RELEASE，阶段0 ~20 分钟）：三个开放结构假设全部够不上 −0.3%。H1 固定卡+固定事件顺序的全局最早开始闭包：忽略显存松弛 −0.3019%（14 例）但 14/14 物理非法 GPU memory limit；加真实显存事件顺序 14/14 合法、仅 2/64 改善 → 等权 −0.0108%（离目标差 27.8 倍）。H2 无损独立组件分解：0/64 例有独立组件（支持集都含最大卡）→ 覆盖 0。H3 同时批匹配：乐观一阶代理 0.1983pp，无合法见证。另更正 P164：core 最差是 dev_low_concurrency_04 +1.267%，全量最差 fresh64/0072 +2.308%。\n→ P169（本注，新方向）：公榜响应对账。PUBLIC_LOG 显示本地 all −0.2% 级只换公榜 +2k~+8k（衰减 15–20×），而缺口 3,265,190 ≈ 2.26 例满分。造一个「低 CPU 预算探针」可提交候选（P125 克隆，仅下调预算常数到 maxCPU ≤550ms/maxwall ≤600ms，448×1 合法 + ASan64 → READY zip）；明天用 1 次配额提交判读：+≥100 万分 = 官方存在常驻 0 分例；−≤1 万 = 无 0 分例、衰减是分布问题。"
   },
   {
    "port": 9226,
    "name": "Dot D",
    "state": "running",
-   "task": "P168 开放结构注：评分口径 / 发布轨迹 / 评估器对齐 / 失败模式解剖",
-   "note": "P166（NO_RELEASE，平台漂移）：等值接受 + stall 重置——诊断里 16/20 例共 112 次真实审计等值提交，q125 轮数 128→151，但正式 core20×3 等权中位 +0.19262%、最差中位 +2.30445%（stress_online_tree_02），raw 均值 +0.118%，120/120 strict，CPU max 766.7ms / wall max 773.9ms → 双质量闸 FAIL，未扩核心层。\n→ P168（本注，开放命题）：换角度——从官方评分口径 V=ΣD_i+maxC_i+maxF_i 与交互协议、publish88/commit88 发布轨迹、V74/审计与官方 V 的对齐、P164 full_448 里 34 例变差/10 例变好的失败模式里，自提至多 3 个结构性假设并给量级证据，选最强做单因素实现；预算冻结 P125，安全线 815/850，门禁同 P167。"
+   "task": "P170 官方输入形态鲁棒性审计（查是否存在官方 0 分用例）",
+   "note": "P168（NO_RELEASE，阶段0 ~20 分钟）：A 评分/发布轨迹——64/64 最终输出 V = 最后审计 V = V74 最小 = 官方 V，859 次严格下降提交，可回收损失 0.00000%；旧 p22a_v3 的 +N 看似 2.26568% 实为每例常数，不改排序。B 评估器/失败解剖——1,459,920 次评分事件、169,921 次独立复算 0 失配，诊断 CPU max 764.7ms / wall max 787.4ms；P164 core64 10W/40T/14L；就算事后完美消除 14 例退化也只 −0.0958%；P125 三轮事后择优 −0.2128%；P125+P164 六轮事后择优 −0.2585%。\n→ P170（本注）：输入形态鲁棒性审计——本地 448 与官方边界（N≤2000、总 n≤32000、n_id=500、K=1/B=1、极端异构、全 t=0、tau/s=10000…）的覆盖差；造 12–20 个合法边界例跑 P125 二进制，查是否非法 / CPU≥900ms / 内存≥1.5GB / 崩溃。若命中，就是「官方 1–3 例 0 分」的候选解释。"
   },
   {
    "port": 9334,
@@ -135,14 +135,13 @@
  ],
  "direction": {
   "goal": "唯一目标：超越第一名 johiepu（快照 147,759,521），冲最高分；不要保底、不设止损降级。",
-  "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）",
-  "gate": "压缩门禁：core20×1 配对 → core20×3 → core64×3（≤−0.05%）→ full_448×3 + ASan64 最终认证；P167/P168 安全线恢复到 CPU≤815ms/wall≤850ms（不再抬预算）",
-  "status": "21:05 巡检：两条线都交了 NO_RELEASE。① P164（叠加注：天花板 910/1000 ＋ 去 stall）：pilot_20 −0.0863% PASS、pilot_64 −0.0574% PASS，但 full_448 失败——core −0.0318%（10W/40T/14L）、最差中位 +2.3083%、all448 −0.1428%、probe −0.1739%、fresh −0.1233%，2688/2688 strict，maxCPU 900.7ms / maxwall 997.1ms。② P166（平台漂移：等值也接受）：112 次真实等值提交、轮数 128→151，但正式 core20×3 +0.19262%、最差 +2.30445% FAIL。→ 结论：q125 的预算/轮数/stall/接受面这一类参数与局部机制都已测穿，继续在这上面抠最多 ±0.1pp。本轮起改为开放结构命题：两路各自让 Dot 从源码 + 全量数据出发自提「非参数」结构假设（P167 通用；P168 专攻评分口径/发布轨迹/评估器对齐/失败模式解剖），要求先给量级证据（预测 core64 ≤ −0.3% 才够格），再单因素实现走门禁。",
+  "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）；但对公榜的实测响应系数只有本地 1/15~1/20，需先查清口径",
+  "gate": "性能门禁：core20×1 配对 → core20×3 → core64×3（≤−0.05%）→ full_448×3 + ASan64；本轮新增「可提交性验证」：448×1 strict + 时间/内存在线内 + ASan64 即可作探针提交",
+  "status": "22:10 巡检：P167 与 P168 都在 ~11 分钟内以阶段 0 结论 NO_RELEASE 收口（没有任何一条结构假设达到可信 −0.3% 量级）。两个新事实：① P167：合法可证的最早开始闭包仅 −0.0108%（忽略显存的 −0.3019% 全部物理非法）；② P168：发布轨迹可回收损失 0.00000%，169,921 次独立复算 0 失配；六条已测轨迹事后逐例择优也只有 −0.2585%。→ 本地求解器这一族已探到硬顶。同轮发现新线索：公榜对本地增益的响应被衰减 ~15–20×，而 144,494,331 与第一名的 3,265,190 分差恰好约等于 2.26 例满分（第 30 名 ≈ 2.06 例）——所以本轮换问题：查「官方是不是有 1–3 例被我们判成 0 分」，以及「公榜口径到底怎么响应」。",
   "next": [
-   "P167（9225）：30 分钟检查点看 3 个假设与量级估计、选中的机制、core20×1 配对读数；过则 core20×3 → core64×3 → 448×3 + ASan64",
-   "P168（9226）：同上，看评分口径/评估器对齐方向是否找到可量化的损失",
-   "两路若都报「无可信 >−0.3% 假设」→ 下轮考虑换更激进路线（如终局算法重写/离线强 oracle 移植），并如实向用户说明机会很薄",
-   "今日配额仍 0/15（24:00 清零；01-03 得 15 次，截止 18:00 前可用）；P125 144,494,331 仍是最后一次提交，无需重锁；9224/9334 仍被 AI4S 占用"
+   "P169（9225）：公榜响应对账 + 造「低 CPU 探针」候选（P125 仅降预算常数到 maxCPU ≤550ms；448×1 合法 + ASan64 → READY zip）。若交付，明天 01-03 用 1 次配额提交后立刻 BEST_BACKUP 重锁，判读公榜：+≥100 万分 → 官方存在常驻 0 分例（转按例排查超时/内存/协议）；−≤1 万 → 无 0 分例，衰减来自官方分布差异",
+   "P170（9226）：官方输入形态鲁棒性审计（造 12–20 个合法边界例跑 P125，查非法/超时/内存/崩溃）；若命中小修复 → READY 候选",
+   "今日配额 0/15（24:00 清零 → 01-03 得 15 次，截止 18:00 前可用）；P125 144,494,331 仍是最后一次提交，无需重锁；9334 仍被 AI4S 占用"
   ]
  },
  "bets": [
@@ -430,15 +429,29 @@
    "id": "P167",
    "line": "9225",
    "topic": "OPEN structural bet (Dot proposes, diagnostic-first): up to 3 algorithmic/structural single-factor hypotheses (NOT constant tuning, NOT dead-end list) each with magnitude evidence (predict core64 median <= -0.3% to qualify); implement the strongest on P125 exact source, inverse restores P125 byte-identical; budgets stay P125 (807/806/799/788/808, wallHard93 800, slices, 12 rounds, 29ms, stall rules) - no budget raise; safe actual CPU<=815ms wall<=850ms; Phase0 <=20min diagnostic memo -> core20x1 paired (must be <= -0.05% and worst raw <= +1%) -> core20x3 -> core64x3 -> full_448x3 (448 strict, probe/fresh <= +0.05%, 0 >=1.5x/2x, maxCPU<=815, wall<=850) -> ASan+UBSan 64/64 -> READY ZIP. If no credible >-0.3% hypothesis: honest NO_RELEASE memo, no formal runs.",
-   "result": "DISPATCHED_2027-01-02T21:05",
-   "detail": "prompt P167_dot_c.txt (2722 chars) sent True + prompt echoed. Branch dot/p167-structural-open; timebox 1.5h; 30min checkpoint: 3 hypotheses + magnitude estimates, chosen one, line numbers, core20x1 paired readout. NOTE: 9225/9226 Chrome instances were dead at 21:00 (with error page earlier); relaunched with --proxy-server=http://127.0.0.1:7897 (profile dot_acct5 / dot_acct6), pages loaded and prio"
+   "result": "NO_RELEASE",
+   "detail": "dot/p167-structural-open@046fc63d0475bb4c20a41edf10d31ed21e6cf23b (2027-01-02 21:16:47 +0800), REPORT.md 14,454B, manifest.json 138,390B. Phase0 only (~20min), no candidate, no formal runs. H1 fixed GPU-assignment + fixed lane/event order global earliest-start closure: memory-ignoring relaxation -0.30186596% (14 cases affected, 14/14 physically ILLEGAL: GPU memory limit); with true memory event or"
   },
   {
    "id": "P168",
    "line": "9226",
    "topic": "OPEN structural bet (Dot proposes, diagnostic-first) angle = scoring formula / publish trajectory / evaluator alignment / failure-mode autopsy: up to 3 single-factor hypotheses with magnitude evidence (predict core64 median <= -0.3% to qualify); implement strongest on P125 exact source, inverse restores P125 byte-identical; budgets stay P125, no raise; safe CPU<=815ms wall<=850ms; Phase0 <=20min -> core20x1 paired (<= -0.05% and worst raw <= +1%) -> core20x3 -> core64x3 -> full_448x3 -> ASan+UBSan 64/64 -> READY ZIP. If no credible hypothesis: honest NO_RELEASE memo.",
-   "result": "DISPATCHED_2027-01-02T21:05",
-   "detail": "prompt P168_dot_d.txt (2809 chars) sent True + prompt echoed. Branch dot/p168-open-scoring; timebox 1.5h; 30min checkpoint: hypotheses + magnitude estimates, chosen one, line numbers, core20x1 paired readout."
+   "result": "NO_RELEASE",
+   "detail": "dot/p168-open-scoring@e7ed57d887c5089972557dfd78d61a3adcef5902 (2027-01-02 21:16:28 +0800), REPORT.md 14,514B, manifest.json 286,969B. Phase0 only (~20min), no candidate, no formal runs. A (scoring/publish trajectory): core64 64/64 legal, 859 strict-decrease commits, final emitted V = last audited V = minimal verified V74 = official V on 64/64 -> recoverable publish loss 0.00000%. Old p22a_v3 comp"
+  },
+  {
+   "id": "P169",
+   "line": "9225",
+   "topic": "PUBLIC-BOARD RESPONSE AUDIT + low-CPU probe candidate: (0) reconcile PUBLIC_LOG.csv (>=-0.2% local all-448 mapped to only +2k..+8k official, ~15-20x attenuation) and the 3.265M gap = ~2.26 perfect cases; (1) build submittable probe = P125 clone with ONLY internal time-budget constants cut so 448 maxCPU<=550ms maxwall<=600ms; (2) 448x1 legality + ASan64 -> READY zip. DS submits once on 01-03 with quota then relocks.",
+   "result": "DISPATCHED_2027-01-02T22:15",
+   "detail": "prompt P169_dot_c.txt (1973 chars) sent True + prompt echoed; Dot typing. branch dot/p169-fastprobe; timebox 1.5h; 30min checkpoint: reconciliation coefficients, probe constants+lines, 448x1 readout."
+  },
+  {
+   "id": "P170",
+   "line": "9226",
+   "topic": "OFFICIAL INPUT-SHAPE ROBUSTNESS AUDIT: inventory coverage of local 448 vs official bounds (N<=2000,K<=64,B<=128,n<=32000,n_id<=500,e_id<=1000,A_i<=5e5,tau<=10000,s<=10000,t_max<=4e6); generate 12-20 legal boundary inputs never covered locally; run P125 exact binary under local judge replica; look for any illegal / CPU>=900ms / peak mem>=1.5GB / crash / output-count mismatch (candidate explanation for 1-3 official zero-score cases). Small safe fix -> READY candidate allowed.",
+   "result": "DISPATCHED_2027-01-02T22:15",
+   "detail": "prompt P170_dot_d.txt (1515 chars) sent True + prompt echoed; Dot typing. branch dot/p170-boundary-audit; timebox 1.5h; 30min checkpoint: coverage inventory result."
   }
  ],
  "dead_ends": [
@@ -481,7 +494,9 @@
   "P163 只去掉终局 stall 早停：q125 轮数 137→156（+19），撞旧 807ms 天花板（wall 18 / size 2 退出），core20×3 +0.00083% FAIL；同轨迹多出 21 轮只 2 次严格 commit（−0.046% 单例）→ 单靠多跑轮不涨分",
   "P165 证据：1s 内单纯增加搜索时间（全局抬帽 P162、q125 专享 +103ms P165、去 stall P163）可兑现收益 ≈ 0～0.1pp；P149 的 −1.41% 是秒级同轨迹乐观值，不可搬进部署预期",
   "P162→P164 线索：自设天花板抬到 910/1000ms 在压缩层能 PASS（−0.086/−0.057%）但在 full_448 被打回（core −0.0318%、worst +2.31%、34/64 变差）→ 加预算在 448 层不稳、不涨分",
-  "P166 线索：等值接受（平台漂移）真实存在且频繁（16/20 例 112 次）但正式 core20×3 +0.19262%、worst +2.30% FAIL → 平级移动不是涨分机制"
+  "P166 线索：等值接受（平台漂移）真实存在且频繁（16/20 例 112 次）但正式 core20×3 +0.19262%、worst +2.30% FAIL → 平级移动不是涨分机制",
+  "P167 阶段0：固定卡+固定事件顺序最早开始闭包合法仅 −0.010808%；忽略显存 −0.301866% 的 14 例全部 GPU memory limit 非法 → 时间/起点类闭包无空间",
+  "P168 阶段0：发布轨迹可回收 0.00000%（859 次严格提交、64/64 最终 V = V74 = 官方 V）；169,921 次复算 0 失配；六轨迹事后择优 −0.2585% → 评分口径/评估器/发布链无漏点"
  ],
  "rules": [
   "自动巡检：云端定时任务每小时 :00 唤醒一次（08:00 起，至 01-03 18:00），检查 9225/9226 两条线：Dot 一空闲立刻派下一单，结果写回本看板",
@@ -838,11 +853,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T19:25:00+08:00] [patrol] 19:25 patrol: peek_dots read P162 final (NO_RELEASE) on 9225 and P163 final (NO_RELEASE) on 9226; fetched origin/dot/p162-budget-raised@ab0a7730 and origin/dot/p163-stall-continue@418f509; reports saved %TEMP%\\P162_REPORT.m",
-  "[2027-01-02T19:25:00+08:00] [patrol] P162 NO_RELEASE (ceiling raise C=910/W=1000): stage1 core20x1 -0.018163% (8/8/4), 40/40 strict, cand CPU 784.189/850.395/879.115ms, 19/20 >800ms, 18/20 >807ms. Formal core20x3 -0.00505743% (10W/3T/7L), worst median +0.97312",
-  "[2027-01-02T19:25:00+08:00] [patrol] P163 NO_RELEASE (stall-off): stage1 core20x1 -0.10924% (6/10/4), q125 rounds 137->156 (+19; 10/20 cases), exits stall 11/wall 7/size2 -> stall 0/wall 18/size 2. Formal core20x3 +0.00083% (3W/10T/7L), worst median +0.25660%,",
-  "[2027-01-02T19:28:00+08:00] [patrol] dispatched P164->9225: stack of the two already-tested single factors (P162 ceiling C=910/W=1000 + P163 stall-off) so q125 reaches 12-round cap or ~910ms ceiling; all else untouched, inverse restores P125; safe CPU<=960ms w",
-  "[2027-01-02T19:28:00+08:00] [patrol] dispatched P165->9226: reconciliation of P149 time curve (cap12 800->1500ms -0.43201%, ->3000 -0.62381%; wide12 ->12000 -1.41033%) vs P162 -0.005057% / P163 +0.00083% real-clock results; diagnostic-first, at most one single",
   "[2027-01-02T19:48:00+08:00] [patrol] 19:48 patrol: peek_dots read P164 interim on 9225 (running) and P165 final (NO_RELEASE) on 9226; fetched origin/dot/p165-timecurve-recon@6efbbe6; report saved %TEMP%\\P165_REPORT.md (16091B). 9334 CONNECT_FAIL (AI4S).",
   "[2027-01-02T19:48:00+08:00] [patrol] P164 interim (9225, ceiling 910/1000 + stall-off stack): diag 161 rounds exits CPU18/size2 (stall0/wall0), 55 strict-improvement rounds, 157 commits, +18 rounds vs old stall point but only 2 real improvements. core20x3 PASS",
   "[2027-01-02T19:48:00+08:00] [patrol] P165 NO_RELEASE (9226, time-curve reconciliation): P149 is same-trajectory seconds-budget optimistic growth, not deployable — P149/P162 core20 overlap only 8/20; cap12 start at 800ms already +0.18644% vs independent native;",
@@ -851,6 +861,11 @@
   "[2027-01-02T21:05:00+08:00] [patrol] P164 NO_RELEASE (9225, ceiling 910/1000 + stall-off stack): pilot_20 PASS -0.086259% (12W/6T/2L, worst +0.4745%, maxCPU 877.447/wall 886.698ms); pilot_64 PASS -0.057375% (15W/38T/11L, worst +0.6369%, maxCPU 878.416/wall 906",
   "[2027-01-02T21:05:00+08:00] [patrol] P166 NO_RELEASE (9226, tie-drift): diag core20x1 +0.09361% (6W/7T/7L), q125 rounds 128->151, 16/20 cases 112 real audited tie submissions (205 records), strict commits 154->153; formal core20x3 +0.19262% (6W/10T/4L), worst ",
   "[2027-01-02T21:05:00+08:00] [patrol] dispatched P167->9225 (2722 chars, sent True + echoed): OPEN structural bet — Dot proposes up to 3 non-constant algorithmic single-factor hypotheses with magnitude evidence (need core64 median <= -0.3% to qualify), implemen",
-  "[2027-01-02T21:05:00+08:00] [patrol] dispatched P168->9226 (2809 chars, sent True + echoed): OPEN structural bet angle = scoring formula / publish trajectory / evaluator alignment / failure-mode autopsy; up to 3 single-factor hypotheses with magnitude evidence"
+  "[2027-01-02T21:05:00+08:00] [patrol] dispatched P168->9226 (2809 chars, sent True + echoed): OPEN structural bet angle = scoring formula / publish trajectory / evaluator alignment / failure-mode autopsy; up to 3 single-factor hypotheses with magnitude evidence",
+  "[2027-01-02T22:10:00+08:00] [patrol] 22:10 patrol: peek shows P167 and P168 both NO_RELEASE at phase0 (stopped ~11 min after dispatch). git fetch: origin/dot/p167-structural-open@046fc63d, origin/dot/p168-open-scoring@e7ed57d. Reports saved %TEMP%\\P167_REPORT.",
+  "[2027-01-02T22:10:00+08:00] [patrol] P167 NO_RELEASE (9225, open structural, phase0 ~20min, no candidate/formal): H1 fixed GPU+evevnt-order earliest-start closure: memory-free relaxation -0.30186596% but 14/14 physically illegal (GPU memory limit); with real m",
+  "[2027-01-02T22:10:00+08:00] [patrol] P168 NO_RELEASE (9226, scoring/publish/evaluator audit, phase0 ~20min, no candidate/formal): A) 64/64 final emitted V = last audited V = V74 minimal = official V; 859 strict-decrease commits; recoverable publish loss 0.0000",
+  "[2027-01-02T22:15:00+08:00] [patrol] NEW HYPOTHESIS from PUBLIC_LOG: official response to local gains is attenuated ~15-20x (P115 front local all -0.213% -> +8,235; P121 -0.2176% -> +8,200; P125 core64 -0.59% -> +2,135; total score 144.49M on ~100 cases x ~1.4",
+  "[2027-01-02T22:15:00+08:00] [patrol] dispatched P170->9226 (1515 chars, sent True + echoed): official input-shape robustness audit — inventory local 448 coverage vs official bounds, generate 12-20 legal boundary inputs never covered locally (N=2000, total n~32"
  ]
 }
