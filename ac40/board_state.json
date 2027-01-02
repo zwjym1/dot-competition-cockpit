@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 11:07:46",
- "built_ts": 1798859266,
+ "built_at": "01-02 12:13:26",
+ "built_ts": 1798863206,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -108,15 +108,15 @@
    "port": 9225,
    "name": "Dot C",
    "state": "running",
-   "task": "P146 oracle144 预算压缩曲线（50–700ms）→ T_in 直接接线后缀重建",
-   "note": "P144 NO_RELEASE：真实 T_in 快照+固定前缀，60s/例离线强优化器 core20 等权 −0.503069%（14 改善 6 平），26/26 原 judge strict；大片 suffix 重建 −0.336333pp（66.86%，其中 72.6% 来自 maxF），整 task LNS −0.131485pp。但 1/4 概率稀释式蒸馏 A1 +0.0194% / A2 +0.0758%（最差 +1.18%）均未过闸。→ P146：量同一 oracle 在 50/100/200/400/700ms 截断下的 ΔV 曲线与首次改善时刻、单次 suffix 重建毫秒数；若 ≤700ms 仍 ≤ −0.10% 则直接移植接线（T_in 快照→事件式重建→严格核验→严格更优才替换），20×3→core64→448。"
+   "task": "P148 把 P146 实用 700ms 缩放 oracle 接入 P125 T_in 接管终局（端到端验证）",
+   "note": "P146 NO_RELEASE：同一 60s 轨迹截断到 700ms 仅 −0.0027%；原二进制只缩总预算的实用曲线 700ms = −0.061008%（10胜10平0负，逐例中位 −0.004%，最差 0，raw CPU ≤710.16ms）。单次 suffix 完整构造中位 0.1176ms 但最慢 2.95s；结论：缺高命中率结构，但实用 700ms 已实测优于 P125 终局且落在 815ms 内。→ P148：正式移植进 Solution.cpp，T_in 起用缩放 oracle 接管终局（替换 anytime 续轮），端到端 20×3 → core64 → 448×3+ASan → READY ZIP。"
   },
   {
    "port": 9226,
    "name": "Dot D",
    "state": "running",
-   "task": "P147 从零事件式「锁前缀后缀重建」构造器直插 T_in 终局（预算内 best-of-K）",
-   "note": "P145 NO_RELEASE：多样性不是瓶颈（首轮 20 次调用就产 100 份不同完整计划，单次中位 5）；随机键 429 窗 35,496 次解码→32,960 份 V74 核验合法，0 份严格优于 incumbent（最好 +0.194%，best-of-K 中位 +4.19%）；20×3 逐例中位 −0.03434%（1W/5L/14E），maxCPU 766.1ms。→ 随机采样族收口。P147：在 P125 源码上独立实现事件式锁前缀整段后缀重建（finish→目的卡分配→跨卡源释放；≥5 条确定性物理 law × cut 选择），T_in 先做一次直接与 incumbent 比 V，余下 anytime fence 做 best-of-K 重建；只接受严格更优。"
+   "task": "P149 P125 自身 anytime 搜索的时间–收益延伸曲线（0.2–12s 离线诊断）+ CPU 剖面",
+   "note": "P147 NO_RELEASE：独立事件式后缀重建 20×3 逐例中位 +0.83801%（4胜/13负/3平），最差 +3.41%；129,709 份过 V74 候选仅 18 份严格更优，候选中位 +1.88%。替换原续轮会丢失 P125 成熟收益 → 替换式重建族收口。→ P149：只读量 P125 自己的 anytime 续轮在 800ms/1.5s/3s/6s/12s 还能降多少 + CPU 剖面，决定下一注是「提速同一机制」还是「换算子集」。"
   },
   {
    "port": 9334,
@@ -137,11 +137,11 @@
   "goal": "唯一目标：超越第一名 johiepu（快照 147,759,521），冲最高分；不要保底、不设止损降级。",
   "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）",
   "gate": "主门禁 core64 ≤ −0.05%；守门 probe/fresh ≤ +0.05%；448/448 合法；0 例 ≥1.5×/2×；ASan 64/64；maxCPU ≤ 815ms；最差单例 ≤ +1%",
-  "status": "11:10 巡检：P144（9225）与 P145（9226）双 NO_RELEASE，但 P144 给出决定性正信号——**静态终局确有真实余量**：固定真实前缀下 60s/例离线可再降 0.503%（core20，14 胜 6 平，全部 strict 合法），且 66.9% 来自「锁前缀整段后缀重建」（其中 72.6% 降 maxF）。问题变为“这 0.5% 要多少毫秒才拿得到”。已续派 P146（9225：oracle 预算曲线 50–700ms + 单次构造耗时 → 达标就直接移植接线）与 P147（9226：从零独立实现同一构造器直插 T_in，预算内 best-of-K 重建）。今日配额 0/15，冠军 P125 仍是最后提交。",
+  "status": "12:15 巡检：P146（9225）与 P147（9226）双 NO_RELEASE。P146 把 P144 的 −0.503% 拆开了：同一 60s 轨迹截到 700ms 几乎归零（−0.0027%），但原二进制只缩总预算的实用 700ms 版仍比 P125 终局好 −0.061008%（10 胜 10 平 0 负，最差 0，raw CPU ≤710ms）——这是 P125 以来第一个在 815ms 内实测优于 P125 终局的真信号。P147 独立重写的后缀重建器配对 +0.838% 更差（4 胜 13 负），129,709 份合法候选仅 18 份更优 → 替换式重建收口。已续派 P148（9225：把实用缩放 oracle 正式接进 P125 的 T_in 接管终局，端到端 20×3→core64→448）与 P149（9226：量 P125 自身 anytime 在 0.2–12s 的时间–收益曲线与 CPU 剖面，决定提速还是换算子）。今日配额 0/15，冠军 P125 仍是最后提交。",
   "next": [
-   "P146 / P147 45min 报数（约 11:55）→ 谁先给出 ≤ −0.10%（20×3 中位）就走 core64→448×3→ASan→READY ZIP",
-   "P146 若 700ms 曲线仍 < −0.05%：看单次 suffix 重建毫秒数，缺的是次数还是构造质量",
-   "今日配额 0/15；一旦首个真正超过 144,494,331 的候选过闸即可打公榜（若未超则立刻 BEST_BACKUP 重锁）",
+   "P148（9225）：端到端 CPU 剖面 → 接线 → core20 20×3；若 ≤ −0.05% 走 core64 ×3 → 448×3 + ASan → READY ZIP",
+   "P149（9226）：若 3s 比 800ms 再降 ≥ −0.25% → 下一注做「同机制提速 k 倍」热点优化；若 1.5s 后持平 → 该轴封口，换算子集",
+   "今日配额 0/15；只有真正超过 144,494,331 的候选过闸才考虑打公榜（未超则立刻 BEST_BACKUP 重锁）",
    "9224 / 9334 仍被 AI4S 占用，不动"
   ]
  },
@@ -276,15 +276,29 @@
    "id": "P146",
    "line": "9225",
    "topic": "oracle144 time-budget compression curve (50/100/200/400/700ms) -> direct port of event-based suffix rebuild into P125 at T_in",
-   "result": "DISPATCHED_2027-01-02T11:10",
-   "detail": "measure DeltaV vs CPU cap on fixed core20 single-core, time to first strict improvement, single construction cost (large_suffix_rebuild / whole_task_lns iter / verify_full_schedule in ms); gate: <=700ms equal-weight <= -0.10% -> wire directly at T_in (snapshot real state, event-based suffix rebuild from cuts, strict verify, adopt only if better, 20x3 -> core64 -> 448x3+ASan); branch dot/p146-oracl"
+   "result": "NO_RELEASE",
+   "detail": "same-60s-trajectory truncation 50/100/200/400/700ms = 0/0/-0.000494/-0.000494/-0.002744% (2W/18T at 700ms); practical scaled binary (only total budget changed): 50/100/200/400/700ms = -0.024221/-0.008414/-0.030884/-0.045815/-0.061008% (700ms 10W/10T/0L, per-case median -0.003994%, worst +0.000000%, true-accept-cutoff repeat -0.060093%, raw CPU 700.18/700.27/710.16ms); same-track 60s repeat -0.4283"
   },
   {
    "id": "P147",
    "line": "9226",
    "topic": "independent from-scratch event-based suffix-rebuild constructor wired as T_in terminal candidate (budget-adaptive best-of-K)",
-   "result": "DISPATCHED_2027-01-02T11:10",
-   "detail": "implement event heap (finish -> destination alloc -> remote release), 5 deterministic physical laws + random spans, cut at random movable start time or earliest-unissued / maxF bottleneck root; at T_in construct once directly vs incumbent, then spend existing terminal anytime fence on best-of-K reconstructions; strict verify only adopt better; 20x3 -> core64 -> 448x3+ASan; report single constructi"
+   "result": "NO_RELEASE",
+   "detail": "Rebuild147 (10 laws, 3 cut classes, strict event ledger finish->alloc->cross-card release). 20x3 paired: +0.83801% (4W/13L/3E), worst +3.41373%; 120/120 strict legal, 0 cases >=1.5x/2x, maxCPU 764.824ms. Detailed diag: 131,264 constructs, 129,726 complete, 129,709 V74-verified, single CPU median 0.017536ms, candidate dV median +1.87573%, only 18/129,709 strictly better; law1 (remaining CP/span) 8 "
+  },
+  {
+   "id": "P148",
+   "line": "9225",
+   "topic": "integrate P146 practical scaled-budget oracle144 into P125 Solution.cpp as the terminal stage at T_in (replace anytime continuation), end-to-end 20x3 -> core64 -> 448x3+ASan",
+   "result": "DISPATCHED_2027-01-02T12:15",
+   "detail": "measure end-to-end CPU profile (online vs terminal vs p65/verify); port frozen oracle144 (scaled-budget practical variant) to take over terminal decisions at T_in with global budget configs; hard maxCPU <=815ms; gate: core20 end-to-end <=-0.05% -> core64 x3 -> 448x3 + ASan/UBSan 64 + probe/fresh <=+0.05% -> READY ZIP (root only Solution.cpp); branch dot/p148-oracle-integrated"
+  },
+  {
+   "id": "P149",
+   "line": "9226",
+   "topic": "P125 own anytime terminal search: time-vs-gain extension curve (0.2-12s checkpoints, offline diagnostic) + CPU profile",
+   "result": "DISPATCHED_2027-01-02T12:15",
+   "detail": "instrumented copy only, no logic change: best-so-far V at real CPU 200/400/600/800ms/1.5s/3s/6s/12s on core20; per-continuation-round cost and gain; CPU split online vs terminal (verify/V74/audit) vs p65; decision: if 3s <=-0.25% vs 800ms -> next bet is speed-up/hotspot; if flat (<-0.05% extra at 1.5s) -> close axis; branch dot/p149-anytime-timecurve"
   }
  ],
  "dead_ends": [
@@ -310,7 +324,9 @@
   "异构卡/任务错配诊断→同卡点火顺序（P142：卡只差容量，选卡 foreign 100% 一致；B 首20 +0.2886% 最差 +2.116%）",
   "终局尾窗精确枚举重排（P143：K8 全预算截断 0 严格改善；K4 仅 1 严格更优叶、中位 −0.00047%）",
   "随机权重解码采样（P145：多样性不是瓶颈，32,960 份随机键合法计划 0 胜 incumbent，best-of-K 中位 +4.19%）",
-  "大预算离线最优的单算子稀释式蒸馏（P144 A1/A2：+0.019%/+0.076%，被旧搜索预算稀释；但离线 60s 本身 −0.503% 是真实可行见证）"
+  "大预算离线最优的单算子稀释式蒸馏（P144 A1/A2：+0.019%/+0.076%，被旧搜索预算稀释；但离线 60s 本身 −0.503% 是真实可行见证）",
+  "oracle 预算压缩 / 200–700ms 截断式直接接线（P146：同轨截断 −0.0027%；实用缩放版 700ms 仅 −0.061% 未达直连门 → 改走 P148 端到端移植实测）",
+  "独立从零事件式后缀重建替换原续轮（P147：20×3 +0.838%，129,709 份合法候选仅 18 份更优 → 替换式重建族收口）"
  ],
  "rules": [
   "自动巡检：云端定时任务每小时 :00 唤醒一次（08:00 起，至 01-03 18:00），检查 9225/9226 两条线：Dot 一空闲立刻派下一单，结果写回本看板",
@@ -667,10 +683,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T09:48:38+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T09:55:05+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T10:01:26+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T09:58:00+08:00] [patrol] P142 NO_RELEASE via 9225: cards differ only in capacity (no speed/bandwidth), 1,760,377 kernels replayed 0 errors; normal card choice foreign 100% consistent (equal-local-capacity 96.79%, SigmaD 0.514%); terminal single-car",
   "[2027-01-02T09:58:00+08:00] [patrol] P143 NO_RELEASE via 9226: exact tail B&B K8 50 windows all hit internal deadline (0 strict better, median +0.09548% worst +1.17878%); K4 7 windows exhausted + 1 strict better leaf, median -0.00047% worst +0.59147%; maxCPU 7",
   "[2027-01-02T09:58:00+08:00] [patrol] dispatched P144 to 9225 (terminal static subproblem offline big-budget headroom probe -> distill winning move structure or counterfactual on pre-T_in decisions) and P145 to 9226 (random-key constructive sampling: diversity ",
   "[2027-01-02T10:07:54+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
@@ -680,6 +692,10 @@
   "[2027-01-02T11:10:00+08:00] [patrol] 9225/9226 Chrome CDP down (ECONNREFUSED) -> reopened with same profiles/URLs; both Dot conversations alive and finished.",
   "[2027-01-02T11:10:00+08:00] [patrol] P144 NO_RELEASE (9225): 60s/case offline oracle on real T_in snapshot with fixed prefix -> core20 equal-weight V -0.503069% (14W/6T), 26/26 strict; large_suffix_rebuild -0.336333pp (66.86%, maxF 72.6%), whole_task_lns -0.13",
   "[2027-01-02T11:10:00+08:00] [patrol] P145 NO_RELEASE (9226): diversity not bottleneck (20 initial calls -> 100 distinct plans, median 5/call); random-key 429 windows/35,496 attempts -> 32,960 V74-verified plans, 0 strict better than incumbent (best +0.194%, be",
-  "[2027-01-02T11:10:00+08:00] [patrol] dispatched P146->9225 (oracle144 budget compression curve 50/100/200/400/700ms + single construction cost; gate <=-0.10% at <=700ms -> direct wire suffix rebuild at T_in, 20x3->core64->448) and P147->9226 (independent from-"
+  "[2027-01-02T11:10:00+08:00] [patrol] dispatched P146->9225 (oracle144 budget compression curve 50/100/200/400/700ms + single construction cost; gate <=-0.10% at <=700ms -> direct wire suffix rebuild at T_in, 20x3->core64->448) and P147->9226 (independent from-",
+  "[2027-01-02T12:15:00+08:00] [patrol] 12:15 patrol: 9225/9226 CDP ports up; peek_dots read P146/P147 final replies; branches fetched (dot/p146-oracle-budget-port@ade681e, dot/p147-suffix-rebuild-direct@261746c).",
+  "[2027-01-02T12:15:00+08:00] [patrol] P146 NO_RELEASE (9225): same-60s-track truncation 50/100/200/400/700ms = 0/0/-0.000494/-0.000494/-0.002744%; practical scaled binary = -0.024221/-0.008414/-0.030884/-0.045815/-0.061008% (700ms 10W/10T/0L, raw CPU <=710.16ms",
+  "[2027-01-02T12:15:00+08:00] [patrol] P147 NO_RELEASE (9226): independent Rebuild147 20x3 +0.83801% (4W/13L/3E) worst +3.4137%, 120/120 strict, maxCPU 764.8ms; 129,709 V74-verified candidates, only 18 strictly better, candidate dV median +1.88%; replacing P125 ",
+  "[2027-01-02T12:15:00+08:00] [patrol] dispatched P148->9225 (integrate P146 practical scaled oracle into P125 Solution.cpp replacing terminal anytime at T_in, end-to-end CPU <=815ms, core20 20x3 -> core64 -> 448x3+ASan -> READY) and P149->9226 (P125 own anytime"
  ]
 }
