@@ -1,17 +1,17 @@
 {
- "built_at": "01-02 23:09:17",
- "built_ts": 1798902557,
+ "built_at": "01-02 23:18:33",
+ "built_ts": 1798903113,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
   "zip": "BEST_144494331_cand_p125_solo_ready.zip",
-  "at": "2027-01-01 20:17",
+  "at": "2027-01-02 23:14",
   "sha": "b5080f9554b0bd82"
  },
  "last_submit": {
-  "score": 144494331,
-  "at": "2027-01-01 20:17",
-  "zip": "cand_p125_solo_ready.zip",
+  "score": 144493060,
+  "at": "2027-01-02 23:14",
+  "zip": "BEST_144494331_cand_p125_solo_ready.zip",
   "relock_needed": false
  },
  "leader": {
@@ -137,12 +137,11 @@
   "goal": "唯一目标：超越第一名 johiepu（快照 147,759,521），冲最高分；不要保底、不设止损降级。",
   "accept_bar": "性能路线已到硬顶；当前主线是「边界兜底」——把可能的官方 0 分（CPU 1s 超时）变成合法拿分，每救回 1 例 ≈ +1.44M",
   "gate": "安全候选门禁：P170 冻结 20 边界例 20/20 strict 合法 + CPU≤800ms（#15–19 ≤450ms）+ 448×1 合法且输出与 P125 逐字节相同 + ASan64 CLEAN；探针候选另走「448×1 + 在线内 + ASan64」",
-  "status": "23:05 巡检：P169 出 READY（低 CPU 诊断探针），P170 NO_RELEASE 但证实「合法边界输入会让 P125 超 1s 上限」：N=2000/总核 32000/20 波到 A=500k/K64B1/极端异构 → 1001.8ms 超时、只发 3180/32000；全 t=0 对照 1006ms 零输出，卡在 L4657 无硬截止构造。另 P169 对账更正：15–20× 衰减高估 2.6 倍，真实缩水约 2.2–2.3 倍，A（分布差异）最相容、B 未识别。→ 两线转入边界安全：P171（9226）兜底修复，P172（9225）长空窗 CPU 余量。⚠️ 内置浏览器华为云登录态 23:12 失效，提交/重锁被阻塞，需用户重新登录。",
+  "status": "23:17 探针判决：P169 低 CPU 探针（预算 −300ms、maxCPU 472ms）公榜 144,419,901，比冠军 144,494,331 低 74,430（本地 all 差 +0.357%）。如果官方存在 1–3 例被 1s CPU 判 0 的用例，这个探针每例应救回 ~1.44M；结果反而按比例小跌 → 假说 B（官方 0 分例）不被支持，A（官方 100 例分布 ≠ 本地 448）仍是解释。随即 23:14 上传 BEST_BACKUP 重锁，得分 144,493,060（判分抖动 −1,271），最后一次提交恢复为冠军 P125。今日配额 2/15，24:00 清零 → 01-03 有 15 次。P171（9226 边界兜底）/ P172（9225 长空窗提速）仍在跑：探针之后它们的提分价值下降，主要剩鲁棒性保险。",
   "next": [
-   "P171（9226）：边界兜底修复（硬截止 + 合法保底计划 + 精确排空）→ 若 READY：448 输出与 P125 逐字节相同 + 20/20 边界合法 → 01-03 提交 1 次试射（公榜更高＝救回 0 分例，立刻存 BEST_BACKUP；不涨＝无风险安全垫）",
-   "P172（9225）：长空窗/晚到 CPU 提速（#15–19 800–881ms → 目标 ≤450ms）",
-   "⚠️ 阻塞：内置浏览器（bib）华为云登录态失效（提交页「登录/注册」「您尚未登录」，个人中心重载跳登录页）——用户重新登录后才能提交 P169 探针或重锁；P125 144,494,331 仍是最后一次提交（冠军未动）；今日配额 0/15 24:00 清零，01-03 得 15 次",
-   "提交顺序（登录恢复后）：先 P169 探针 1 次 → 读分 → 立即 BEST_BACKUP 重锁；P171 若 READY 再试射"
+   "P171（9226）边界兜底修复、P172（9225）长空窗 CPU 余量：均在跑（23:12 派出，1.5h 盒）；READY 后先看 448 输出是否与 P125 逐字节相同",
+   "01-03 配额 15 次（24:00 清零后），截止 18:00；最后一次提交必须是冠军包（当前 144,493,060，ATH 144,494,331）",
+   "探针之后：唯一目标仍是超越 147,759,521（差 3.265M ≈ 2.26 例满分）。按实测斜率 ~208k 分/pp，需要 all-448 再降 ~15.7pp——远超已知求解器余量；不再押「0 分例」，只能押新结构突破"
   ]
  },
  "bets": [
@@ -444,7 +443,7 @@
    "id": "P169",
    "line": "9225",
    "topic": "PUBLIC-BOARD RESPONSE AUDIT + low-CPU probe candidate: (0) reconcile PUBLIC_LOG.csv (>=-0.2% local all-448 mapped to only +2k..+8k official, ~15-20x attenuation) and the 3.265M gap = ~2.26 perfect cases; (1) build submittable probe = P125 clone with ONLY internal time-budget constants cut so 448 maxCPU<=550ms maxwall<=600ms; (2) 448x1 legality + ASan64 -> READY zip. DS submits once on 01-03 with quota then relocks.",
-   "result": "READY_PROBE_ONLY",
+   "result": "READY_PROBE_ONLY__SUBMITTED",
    "detail": "dot/p169-fastprobe@78248b60929708ee16c06627cbf7baad0a5c256c (2027-01-02 22:28:56 +0800), REPORT.md 69,143B, manifest.json 723,445B. READY = low-CPU diagnostic probe ONLY (not a champion replacement). Candidate = P125 exact source with ONLY 21 time-budget literals shifted -300ms (20 CPU + 1 wall-anchor; inverse restores P125 byte-identical; cand cpp sha256 ff74c0aa5aa00e7cdc7a61aa871279cb9feba5b934"
   },
   {
@@ -867,12 +866,19 @@
    "t": "2027-01-01 20:17",
    "score": 144494331,
    "zip": "cand_p125_solo_ready.zip"
+  },
+  {
+   "t": "2027-01-02 23:12",
+   "score": 144419901,
+   "zip": "cand_p169_fastprobe_ready.zip"
+  },
+  {
+   "t": "2027-01-02 23:14",
+   "score": 144493060,
+   "zip": "BEST_144494331_cand_p125_solo_ready.zip"
   }
  ],
  "logs": [
-  "[2027-01-02T21:05:00+08:00] [patrol] dispatched P167->9225 (2722 chars, sent True + echoed): OPEN structural bet — Dot proposes up to 3 non-constant algorithmic single-factor hypotheses with magnitude evidence (need core64 median <= -0.3% to qualify), implemen",
-  "[2027-01-02T21:05:00+08:00] [patrol] dispatched P168->9226 (2809 chars, sent True + echoed): OPEN structural bet angle = scoring formula / publish trajectory / evaluator alignment / failure-mode autopsy; up to 3 single-factor hypotheses with magnitude evidence",
-  "[2027-01-02T22:10:00+08:00] [patrol] 22:10 patrol: peek shows P167 and P168 both NO_RELEASE at phase0 (stopped ~11 min after dispatch). git fetch: origin/dot/p167-structural-open@046fc63d, origin/dot/p168-open-scoring@e7ed57d. Reports saved %TEMP%\\P167_REPORT.",
   "[2027-01-02T22:10:00+08:00] [patrol] P167 NO_RELEASE (9225, open structural, phase0 ~20min, no candidate/formal): H1 fixed GPU+evevnt-order earliest-start closure: memory-free relaxation -0.30186596% but 14/14 physically illegal (GPU memory limit); with real m",
   "[2027-01-02T22:10:00+08:00] [patrol] P168 NO_RELEASE (9226, scoring/publish/evaluator audit, phase0 ~20min, no candidate/formal): A) 64/64 final emitted V = last audited V = V74 minimal = official V; 859 strict-decrease commits; recoverable publish loss 0.0000",
   "[2027-01-02T22:15:00+08:00] [patrol] NEW HYPOTHESIS from PUBLIC_LOG: official response to local gains is attenuated ~15-20x (P115 front local all -0.213% -> +8,235; P121 -0.2176% -> +8,200; P125 core64 -0.59% -> +2,135; total score 144.49M on ~100 cases x ~1.4",
@@ -883,6 +889,9 @@
   "[2027-01-02T23:05:00+08:00] [patrol] P170 NO_RELEASE / BOUNDARY_TIMEOUT_CONFIRMED (9226, dot/p170-boundary-audit@3017a88, REPORT 19,087B): local 448 coverage gaps vs official bounds: A_max 10,000 vs 500,000; dur_max 3,000 vs 10,000; horizon max 1,370,522 vs 4,",
   "[2027-01-02T23:22:00+08:00] [patrol] dispatched P171->9226 (2214 chars, sent True + echoed): boundary fallback fix on P125 exact: absolute CPU deadline in all pre-first-publication construction paths (incl. L4657), legal per-task topological serial fallback on",
   "[2027-01-02T23:22:00+08:00] [patrol] dispatched P172->9225 (1968 chars, sent True + echoed): long-horizon/late-arrival CPU margin on P125 exact: profile 500k-tick CPU breakdown on #15-19, single-family safe speedup (buffered tick IO, O(1) idle tick, fewer cloc",
-  "[2027-01-02T23:12:00+08:00] [patrol] BLOCKER: built-in browser (bib) huaweicloud session is LOGGED OUT (viewport was 605px -> forced 1280x900 via CDP Emulation.setDeviceMetricsOverride; submission page then shows 登录/注册 + 您尚未登录; mycompetition tab reload lands o"
+  "[2027-01-02T23:12:00+08:00] [patrol] BLOCKER: built-in browser (bib) huaweicloud session is LOGGED OUT (viewport was 605px -> forced 1280x900 via CDP Emulation.setDeviceMetricsOverride; submission page then shows 登录/注册 + 您尚未登录; mycompetition tab reload lands o",
+  "[2027-01-02T23:10:00+08:00] [patrol] 23:10 login: built-in browser bib was logged out; asked user via browserControl, user re-logged in; verified submission page: hw078304043010658 + 已报名 + quota 0/15, viewport forced 1280x900 (CDP Emulation.setDeviceMetricsOve",
+  "[2027-01-02T23:12:09+08:00] [submit] P169 fastprobe READY zip (cand_p169_fastprobe_ready.zip, 92,792B sha cc326e7e...) uploaded -> success scored 144,419,901 = -74,430 vs P125 144,494,331 (-0.0515%). LOCAL all448 was +0.3568% worse; official fell roughly linea",
+  "[2027-01-02T23:14:12+08:00] [submit] RELOCK: BEST_144494331_cand_p125_solo_ready.zip (sha b5080f95...) uploaded -> success 144,493,060 (jitter -1,271 vs ATH). Last submission = champion P125 again; ATH stays 144,494,331. Quota 2/15 on 01-02; PUBLIC_LOG.csv app"
  ]
 }
