@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 13:05:31",
- "built_ts": 1798866331,
+ "built_at": "01-02 14:08:33",
+ "built_ts": 1798870113,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -108,15 +108,15 @@
    "port": 9225,
    "name": "Dot C",
    "state": "running",
-   "task": "P150 P125 终局 anytime 保语义提速 · Lane C：calendar125 热点",
-   "note": "P148 NO_RELEASE：把 P146 实用缩放 oracle 替换 P125 主搜索后，真 AB/BA core20 +1.8868%（2胜1平17负，最差 +7.13%）——早锚比 P125 终局差 +5.195%，移植只回收 3.51pp，P125 主搜索不可省 → 替换式移植收口。P149 证实时间轴有大余量（wide12 8 倍时间 −1.41%），热点 calendar125 长档占 67.6%、原帽 32.5%。→ P150：只做 calendar125 的精确等价提速（可回滚日历增量 maxC/maxF、repack），固定迭代等价校验 + 真时钟 20×3 → core64 → 448×3+ASan → READY ZIP。"
+   "task": "P152 anytime v2：合并 P150 日历 + P151 repair 双提速，再吃 repair 剩余热点",
+   "note": "P150（NO_RELEASE）：calendar125 精确等价提速固定工作 1.298×（迭代峰树）、2 个变体 5060 万事件逐字节一致；但 calendar 只占 P125 anytime 36.5%、整进程 14.9%，Amdahl 整进程只 1.0355×，真时钟 core20 −0.014%（迭代）/ −0.180%（峰树，core64 反 +0.045%）。P151（NO_RELEASE）：repair125 1.246×、anytime −5.45%，固定计数 20/20 等价；真时钟 core64 等权 −0.033%、逐例中位 +0.029%、最差中位 +1.329% 未过闸。→ P152：把两条已验证等价提速合并（理论 anytime ≈1.15×），再吃 misc_launch_fence 41.9% / ready_sort / gpu_eval 等剩余热点，目标 anytime −25~30% → core64 闸 → 448×3+ASan → READY ZIP。"
   },
   {
    "port": 9226,
    "name": "Dot D",
    "state": "running",
-   "task": "P151 P125 终局 anytime 保语义提速 · Lane D：repair125 热点",
-   "note": "P149 TIME_SIGNAL_CONFIRMED：cap12 800→3000ms −0.62381%（12胜8平0负），wide12 800→3000ms −0.76275%、800→12000ms −1.41033%（16胜4平0负，相对原版独立终点 −0.98571%），800ms 后 461 次严格改善全在 P125 续轮。原帽热点 repair125 44.0%（12.2 万次调用）、calendar125 32.5%、simulate74 10.5%。→ P151：只做 repair125 的精确等价提速（ready 排序缓存/增量、父边稀疏缓存、去状态拷贝），固定迭代等价校验 + 真时钟 20×3 → core64 → 448×3+ASan → READY ZIP。"
+   "task": "P153 整程序编译期提速：源码 GCC O3/unroll-loops/hot 属性（零逻辑改动）",
+   "note": "P151（NO_RELEASE）已入账：repair125 提速真实（1.246×，anytime −5.45%），但真时钟 core64 只 −0.03338%、最差中位 +1.329%。P125 solo 在评测口径 g++14.2 -std=c++20 -O2 下编译，源码无任何 optimize pragma / hot 属性。→ P153：不改一行逻辑，只加源码 pragma/属性（A: O3；B: O3+unroll-loops；C: O3+热函数 hot 属性；D: O2+hot/flatten），验证固定计数 core20 逐字节一致 + tape 40/40，再走 core20×3 → core64×3 → 448×3+ASan64 → READY ZIP。这是作用于全程序（含 online/turbo/P121/P125）的免费时间，可与 P152 相乘。"
   },
   {
    "port": 9334,
@@ -137,11 +137,11 @@
   "goal": "唯一目标：超越第一名 johiepu（快照 147,759,521），冲最高分；不要保底、不设止损降级。",
   "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）",
   "gate": "主门禁 core64 ≤ −0.05%；守门 probe/fresh ≤ +0.05%；448/448 合法；0 例 ≥1.5×/2×；ASan 64/64；maxCPU ≤ 815ms；最差单例 ≤ +1%",
-  "status": "13:05 巡检：P148（9225）NO_RELEASE——把 oracle 移植进 P125 替换 anytime 后真 AB/BA core20 +1.8868%（2 胜 1 平 17 负），证明 P125 主搜索省不得。P149（9226）TIME_SIGNAL_CONFIRMED——P125 自己的 anytime 续轮远未时间耗尽：cap12 800→3000ms −0.62381%，wide12 800→12000ms −1.41033%（16 胜 4 平 0 负，相对原版 −0.98571%），800ms 后 461 次严格改善全在 P125 续轮。热点明确：repair125 44.0%、calendar125 32.5%（长档 67.6%）、simulate74 10.5%。已续派 P150（9225，calendar125 保语义提速）与 P151（9226，repair125 保语义提速）——同预算下把迭代吞吐放大，走固定迭代等价校验 + 真时钟 20×3。今日配额 0/15，冠军 P125 仍是最后提交。",
+  "status": "14:05 巡检：P150（日历等价提速 1.298×）与 P151（repair 1.246×、anytime −5.45%）都交付 NO_RELEASE——等价校验全部通过，但各自真时钟 core64 只 −0.014%/+0.045% 与 −0.033%（最差中位 +1.329%），未过 −0.05% 主门。共同结论：单个函数级提速真实但量太小，且 calendar 只占整进程 14.9%（Amdahl 1.0355×）。已续派 P152（9225，合并双提速 + 吃 repair 剩余 58% 热点 → anytime v2）与 P153（9226，整程序 GCC O3 pragma/属性编译期提速，零逻辑改动，作用于 online/turbo/P121/P125 全阶段）。今日配额 0/15，冠军 P125 仍是最后提交。",
   "next": [
-   "P150（9225）：calendar125 内部耗时分解 → 精确等价提速（增量 maxC/maxF、repack add/undo）→ 固定迭代等价校验 → 真时钟 core20 20×3；过 −0.05% 走 core64×3 → 448×3 + ASan → READY ZIP",
-   "P151（9226）：repair125 内部耗时分解 → 精确等价提速（ready 排序缓存、父边稀疏缓存、去拷贝）→ 同上闸门",
-   "两条线各自出分支；谁先跑出过闸 READY 谁先扩全量，之后合并双热点收益",
+   "P152（9225）：anytime v2 = P150 迭代日历 + P151 repair 合并 → 重证 20/20 逐字节等价 + tape 40/40 → 固定工作量合并加速比 → 再吃 misc_launch_fence 41.9% / gpu_eval / finish_heap 等 → 真时钟 core20×3 → core64×3 → 448×3+ASan64+probe/fresh → READY ZIP",
+   "P153（9226）：整程序源码 pragma 提速（O3 / O3+unroll-loops / hot 属性 / O2+flatten）→ 固定计数 20/20 逐字节一致 → 固定工作量整进程加速倍数 → 真时钟 core20×3 → core64×3 → 同上闸门 → READY ZIP",
+   "两者都是纯增益叠加（P153 全阶段加速 × P152 anytime 加速），任一过闸后由 DS 合并再做一次性总验收",
    "今日配额 0/15；只有真正超过 144,494,331 的候选过闸才考虑打公榜（未超则立刻 BEST_BACKUP 重锁）",
    "9224 / 9334 仍被 AI4S 占用，不动"
   ]
@@ -305,15 +305,29 @@
    "id": "P150",
    "line": "9225",
    "topic": "P125 terminal anytime engine semantics-preserving speedup, Lane C: calendar125 hotspot (rollback-able calendar updates, incremental maxC/maxF, repack Peak125 add/undo)",
-   "result": "DISPATCHED_2027-01-02T13:05",
-   "detail": "exact-equivalence throughput optimization only: first break down calendar125 exclusive CPU; then optimize with deterministic-iteration equivalence check on core20 (identical decision/V trajectory) + true-clock paired 20x3; gate: core20 end-to-end <=-0.05% (stretch -0.3%), worst <=+1%, maxCPU<=815ms, 120/120 strict -> core64 x3 -> 448x3 + ASan/UBSan 64 + probe/fresh <=+0.05% -> READY ZIP (root only"
+   "result": "NO_RELEASE",
+   "detail": "two exact-equivalence variants, only Peak125 replaced, rest of P125 byte-identical. Variant1 peak (split mem/slot channels, recursive): fixed-work 1.113371x, core20x3 -0.180250% (7W/13T/0L, worst 0%) PASS -> core64x3 +0.045012% (13W/42T/9L, worst dev_tight_mem_02 +2.845361%, dev_online_tree_01 +1.8119%), FAIL; Variant2 iter (split channels + 2^k iterative tree): fixed-work 1.298343x, core20x3 -0.0"
   },
   {
    "id": "P151",
    "line": "9226",
    "topic": "P125 terminal anytime engine semantics-preserving speedup, Lane D: repair125 hotspot (ready ordering cache/incremental, sparse parent-edge cache, no state copies)",
-   "result": "DISPATCHED_2027-01-02T13:05",
-   "detail": "independent lane for repair125 (44.007% of anytime exclusive at cap800, 122,531 calls); deterministic-iteration equivalence on core20 + true-clock paired 20x3; same gates as P150; branch dot/p151-repair-fast"
+   "result": "NO_RELEASE",
+   "detail": "resolved-only patched repair125 (incremental ready sort, parent-charge cache, feasible-card bitset, container reuse). Fixed-count no-clock equivalence 20/20, real-clock tape replay 40/40 identical; repair125 exclusive 6236.854 -> 5004.425ms = 1.2463x (-19.76%), anytime 15966.925 -> 15097.203ms (-5.4470%). True-clock paired: core20x3 equal-weight -0.14604% (per-pair), per-case median -0.06093% (4W/"
+  },
+  {
+   "id": "P152",
+   "line": "9225",
+   "topic": "anytime v2: merge P150-iter calendar (1.298x) + P151 repair (1.246x) exact speedups, re-prove compound equivalence, then eat next repair hotspots (misc_launch_fence 41.9%, ready_sort, gpu_eval, finish_heap, remote_second_scan; simulate74/V74/soloRoll) -> true-clock paired core20x3 -> core64x3 -> 448x3+ASan+probe/fresh -> READY",
+   "result": "DISPATCHED_2027-01-02T14:05",
+   "detail": "merge two verified exact speedups into P125-derived engine (branch dot/p152-anytime-v2); fixed-count trace equality core20 (20/20), tape replay 40/40, fixed-work speed table, then continue exact-only optimization of remaining hotspots; gates: core64x3 equal-weight <=-0.05% (target -0.3%), worst median <=+1%, maxCPU<=815ms, 0 cases >=1.5x/2x -> 448x3 + ASan/UBSan 64 + probe/fresh <=+0.05% -> READY "
+  },
+  {
+   "id": "P153",
+   "line": "9226",
+   "topic": "whole-program compiler-level speedup without logic change: source pragmas/attributes (GCC optimize O3 [+unroll-loops] / hot+flatten on hottest functions) under judge compile command g++14.2 -std=c++20 -O2; no -march=native",
+   "result": "DISPATCHED_2027-01-02T14:05",
+   "detail": "P125 solo has no optimize pragma; variants A O3, B O3+unroll-loops, C O3+hot attrs, D O2+hot/flatten; pick fastest fixed-work whole-process; verify bit-identical fixed-count core20 outputs + tape replay 40/40; true-clock paired core20x3 -> core64x3 same gates -> 448x3+ASan64+probe/fresh -> READY; branch dot/p153-wholeprog-o3; time box 2h"
   }
  ],
  "dead_ends": [
@@ -342,7 +356,8 @@
   "大预算离线最优的单算子稀释式蒸馏（P144 A1/A2：+0.019%/+0.076%，被旧搜索预算稀释；但离线 60s 本身 −0.503% 是真实可行见证）",
   "oracle 预算压缩 / 200–700ms 截断式直接接线（P146：同轨截断 −0.0027%；实用缩放版 700ms 仅 −0.061% 未达直连门 → 改走 P148 端到端移植实测）",
   "独立从零事件式后缀重建替换原续轮（P147：20×3 +0.838%，129,709 份合法候选仅 18 份更优 → 替换式重建族收口）",
-  "用 P146 缩放 oracle 替换 P125 主搜索（P148：真 AB/BA core20 +1.887%，2胜1平17负，早锚太弱 → 替换式移植收口；P125 搜索不可省）"
+  "用 P146 缩放 oracle 替换 P125 主搜索（P148：真 AB/BA core20 +1.887%，2胜1平17负，早锚太弱 → 替换式移植收口；P125 搜索不可省）",
+  "单函数级精确提速单独上生产（P150 calendar125 1.298× 固定工作 → core64 +0.045%；P151 repair125 1.246×、anytime −5.45% → core64 −0.033%、最差中位 +1.329%；均为 NO_RELEASE；需合并叠加才有一点量）"
  ],
  "rules": [
   "自动巡检：云端定时任务每小时 :00 唤醒一次（08:00 起，至 01-03 18:00），检查 9225/9226 两条线：Dot 一空闲立刻派下一单，结果写回本看板",
@@ -699,10 +714,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T10:20:51+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T10:27:13+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T11:10:00+08:00] [patrol] 9225/9226 Chrome CDP down (ECONNREFUSED) -> reopened with same profiles/URLs; both Dot conversations alive and finished.",
-  "[2027-01-02T11:10:00+08:00] [patrol] P144 NO_RELEASE (9225): 60s/case offline oracle on real T_in snapshot with fixed prefix -> core20 equal-weight V -0.503069% (14W/6T), 26/26 strict; large_suffix_rebuild -0.336333pp (66.86%, maxF 72.6%), whole_task_lns -0.13",
   "[2027-01-02T11:10:00+08:00] [patrol] P145 NO_RELEASE (9226): diversity not bottleneck (20 initial calls -> 100 distinct plans, median 5/call); random-key 429 windows/35,496 attempts -> 32,960 V74-verified plans, 0 strict better than incumbent (best +0.194%, be",
   "[2027-01-02T11:10:00+08:00] [patrol] dispatched P146->9225 (oracle144 budget compression curve 50/100/200/400/700ms + single construction cost; gate <=-0.10% at <=700ms -> direct wire suffix rebuild at T_in, 20x3->core64->448) and P147->9226 (independent from-",
   "[2027-01-02T12:15:00+08:00] [patrol] 12:15 patrol: 9225/9226 CDP ports up; peek_dots read P146/P147 final replies; branches fetched (dot/p146-oracle-budget-port@ade681e, dot/p147-suffix-rebuild-direct@261746c).",
@@ -712,6 +723,10 @@
   "[2027-01-02T13:05:00+08:00] [patrol] 13:05 patrol: 9225/9226 CDP up; peek_dots read P148/P149 final replies; branches fetched (dot/p148-oracle-integrated@09bcd38, dot/p149-anytime-timecurve@a158375).",
   "[2027-01-02T13:05:00+08:00] [patrol] P148 NO_RELEASE (9225): oracle144 transplant replacing P125 retry+anytime at p65_final_pack. core20x1 screen 500/600/700ms = +2.1723/+1.6994/+1.8062%; formal 600ms first all-AB batch (protocol deviation, kept) +1.730438%, t",
   "[2027-01-02T13:05:00+08:00] [patrol] P149 TIME_SIGNAL_CONFIRMED (9226, offline diagnostic): cap12 800->1500ms -0.43201%, ->3000ms -0.62381% (12W/8T/0L, ends <=2.37s, vs native -0.44346%); wide12 ->3000ms -0.76275%, ->6000ms -1.11279%, ->12000ms -1.41033% (16W/",
-  "[2027-01-02T13:05:00+08:00] [patrol] dispatched P150->9225 (semantics-preserving speedup Lane C: calendar125) and P151->9226 (Lane D: repair125). Both sent: True + prompt echoed. quota 0/15, P125 last submission, no relock."
+  "[2027-01-02T13:05:00+08:00] [patrol] dispatched P150->9225 (semantics-preserving speedup Lane C: calendar125) and P151->9226 (Lane D: repair125). Both sent: True + prompt echoed. quota 0/15, P125 last submission, no relock.",
+  "[2027-01-02T14:05:00+08:00] [patrol] 14:05 patrol: env switched vm->Windows; 9225/9226 CDP up; peek_dots read P150/P151 final replies; branches fetched (dot/p150-calendar-fast@695d940, dot/p151-repair-fast@232b614); reports saved to %TEMP%\\P150_REPORT.md, P151",
+  "[2027-01-02T14:05:00+08:00] [patrol] P150 NO_RELEASE (9225, Lane C calendar125): iter variant fixed-work 1.298x (peak variant 1.113x); fixed-count trace byte-identical 20/20 x2 (50.6M events), 240/240 fixed-work equal; true clock core20x3 -0.014153% (4W/12T/4L",
+  "[2027-01-02T14:05:00+08:00] [patrol] P151 NO_RELEASE (9226, Lane D repair125): repair 1.2463x (-19.76% exclusive), anytime -5.4470% CPU; equivalence 20/20 fixed-count + 40/40 tape. True clock: core20x3 equal -0.14604% (per-case median -0.06093%, 4W/13T/3L, wor",
+  "[2027-01-02T14:05:00+08:00] [patrol] dispatched P152->9225 (anytime v2: merge P150-iter calendar + P151 repair, re-prove compound equivalence, continue remaining repair hotspots; core64 gate -> 448+ASan -> READY) and P153->9226 (whole-program compiler-level sp"
  ]
 }
