@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 10:01:08",
- "built_ts": 1798855268,
+ "built_at": "01-02 10:02:40",
+ "built_ts": 1798855360,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -108,15 +108,15 @@
    "port": 9225,
    "name": "Dot C",
    "state": "running",
-   "task": "P142 异构卡/任务错配诊断→选卡/点火单因素",
-   "note": "P140 NO_RELEASE：块重排 46 个更优提案 0 过物理约束；早停剪枝 156,862 次无净收益；最差 +1.0945%。P142：先诊断卡间可观测差异与 ready 集选卡一致率，有系统错配→单因素改选卡打分，否则改点火顺序或自证机制，目标 core64 ≤ −0.3%。"
+   "task": "P144 终局静态子问题离线探底（T_in 快照→不限时最优→蒸馏或反事实）",
+   "note": "P142 NO_RELEASE：卡只差容量无速度差；普通选卡 foreign 一致率 100%；终局 43,999 次唯一卡选择中 12,143 次存在更短 E 替代任务→同卡点火顺序 B 首20 +0.28860%（3W/7平/10L，最差 tight_mem03 +2.116%），未过闸。P144：在 P125 上导出 T_in 静态终局快照（20 例含 top-gap hetero 家族），不限时离线优化器求最低 V，报上界与获胜 move 指纹；若离线 ≥0.3% 则蒸馏单算子，否则量化 T_in 之前决策的反事实影响。"
   },
   {
    "port": 9226,
    "name": "Dot D",
    "state": "running",
-   "task": "P143 终局尾部精确重排（DFS/DP 合法空间枚举）",
-   "note": "P141 NO_RELEASE：tabu 逐例中位 −0.01843%，165,804 提议仅 13 次真正旧状态重访 → 局部循环不是瓶颈。P143：固定前缀，对最后 k≤8/12 个未发任务在真实资源日历下精确枚举顺序×卡位，只收严格 V 下降，目标 core64 ≤ −0.3%。"
+   "task": "P145 终局构造随机权重解码采样（多样性诊断→best-of-K）",
+   "note": "P143 NO_RELEASE：精确尾窗 B&B K8 50 窗口全触内部截止 0 严格改善（中位 +0.09548%，最差 +1.17878%）；K4 7 窗口穷尽仅 1 严格更优叶，中位 −0.00047%。→ incumbent 尾部已局部精确最优，邻域修补族收口。P145：改换盆地——先诊断现有终局生成器产出多少份不同计划与 V 分布，再用 4–8 个归一化特征的随机权重（随机键）解码采样，同一 CPU fence 内 best-of-K 作终局种子，目标 core64 ≤ −0.3%。"
   },
   {
    "port": 9334,
@@ -137,9 +137,10 @@
   "goal": "唯一目标：超越第一名 johiepu（快照 147,759,521），冲最高分；不要保底、不设止损降级。",
   "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）",
   "gate": "主门禁 core64 ≤ −0.05%；守门 probe/fresh ≤ +0.05%；448/448 合法；0 例 ≥1.5×/2×；ASan 64/64；maxCPU ≤ 815ms；最差单例 ≤ +1%",
-  "status": "09:05 巡检：P140(9225)、P141(9226) 双双 NO_RELEASE。终局 anytime 局部搜索轴（P134/P136/P138/P139/P140/P141）判定饱和。已续派 P142（9225：异构家族错配诊断→选卡/点火单因素）与 P143（9226：终局尾部精确枚举重排）。今日配额 0/15，冠军 P125 仍为最后提交。",
+  "status": "09:58 巡检：P142(9225)、P143(9226) 双双 NO_RELEASE —— 选卡/点火 + 尾窗精确枚举也都到顶（incumbent 已局部精确最优）。已续派 P144（9225：终局静态子问题大预算离线探底→蒸馏或反事实）与 P145（9226：随机权重解码采样→换盆地 best-of-K）。今日配额 0/15，冠军 P125 仍为最后提交。",
   "next": [
-   "P142 / P143 45min 报数（约 10:00）→ 有料就推 core64/448×3 出包",
+   "P144 / P145 45min 报数（约 10:45）→ 有料就推 core64/448×3 出包",
+   "P144 若离线探底 <0.1%，下一步直接转向 T_in 之前（online/plan）反事实方向",
    "今日配额 0/15 未动；只把突破件（core64 ≤ −1.5%）打公榜，其余留到截止前重锁用",
    "9224 / 9334 仍被 AI4S 占用，不动"
   ]
@@ -246,16 +247,30 @@
   {
    "id": "P142",
    "line": "9225",
-   "topic": "hetero card/task misallocation diagnosis -> single-factor card-choice / ordering rule",
-   "result": "DISPATCHED_2027-01-02T09:12",
-   "detail": "diagnose observable card differences + ready-set choice optimality (agreement rate, misallocation, sumD share); if systematic -> single-factor card-score change; else fallback B (ignition order) or C"
+   "topic": "hetero card/task misallocation diagnosis -> single-factor ignition-order rule",
+   "result": "NO_RELEASE",
+   "detail": "cards differ only in capacity (no speed/bandwidth); 1,760,377 kernels replayed 0 physical errors; normal-phase foreign consistency 100%, equal-local-capacity secondary consistency 96.79% (SigmaD 0.514%) -> card choice near-optimal; terminal 43,999 single-card choices, 12,143 had shorter-E ready alternative -> B same-card ignition order 20x3 +0.28860% (3W/7E/10L), worst tight_mem03 +2.116%, offline"
   },
   {
    "id": "P143",
    "line": "9226",
-   "topic": "terminal tail exact reorder (DFS branch-and-bound / DP over true resource calendar)",
-   "result": "DISPATCHED_2027-01-02T09:12",
-   "detail": "k<=8 then k<=12 unissued tail window, exact enumeration of order x card/time under true calendar, strict global V only; pilot 20x3 then core64"
+   "topic": "terminal tail exact reorder (DFS B&B / DP over true resource calendar)",
+   "result": "NO_RELEASE",
+   "detail": "K8: 50 DFS windows, avg 5,705 branch tries, 0 exhausted, 0 strict-improvement leaves, 20x3 per-case median +0.09548% (3W/4L/13E), worst +1.17878%, maxCPU 766.686ms; K4: 11 windows, avg 1,536 tries, 7 exhausted, 1 strict better leaf, median -0.00047% (4W/3L/13E), worst +0.59147%, maxCPU 766.847ms; 60/60 legal; no K12 expansion; branch dot/p143-tail-exact-reorder@b4d76a5"
+  },
+  {
+   "id": "P144",
+   "line": "9225",
+   "topic": "terminal static subproblem big-budget offline headroom probe -> distill winning move structure",
+   "result": "DISPATCHED_2027-01-02T09:58",
+   "detail": "export T_in snapshot on 20 core64 cases, unlimited-time offline optimizer (10-300s/case), measure headroom and move fingerprint; if >=0.3% distill single operator -> 20x3 pilot; if <0.1% quantify T_in-before decisions counterfactual; branch dot/p144-terminal-offline-headroom"
+  },
+  {
+   "id": "P145",
+   "line": "9226",
+   "topic": "random-key constructive sampling for terminal plan (diversity diagnostic -> best-of-K)",
+   "result": "DISPATCHED_2027-01-02T09:58",
+   "detail": "first diversity diagnostic (how many distinct plans existing generators emit, V spread); then sample randomized non-negative weight vectors over 4-8 normalized observable features, sorted-decode into valid plans within the same CPU fence, keep best-of-K as terminal seed; 20x3 pilot -> core64 if <= -0.3%; branch dot/p145-randomkey-construct"
   }
  ],
  "dead_ends": [
@@ -277,7 +292,9 @@
   "空窗 anytime 重排（P136 最差 +1.26% / P138 最差 +1.02%，相对改善门无法保证全局收益 → 线收口）",
   "CPU 等价提速喂 anytime（P139：省 33ms + 多 ~766 次迭代但 V 不变 → CPU 不是瓶颈）",
   "终局 anytime 块重排/残余下界剪枝（P140：46 更优提案 0 过张量约束；剪枝无净收益）",
-  "终局 anytime 平台逃逸+Tabu（P141：99.6% 命中是 no-op，局部循环不是瓶颈）"
+  "终局 anytime 平台逃逸+Tabu（P141：99.6% 命中是 no-op，局部循环不是瓶颈）",
+  "异构卡/任务错配诊断→同卡点火顺序（P142：卡只差容量，选卡 foreign 100% 一致；B 首20 +0.2886% 最差 +2.116%）",
+  "终局尾窗精确枚举重排（P143：K8 全预算截断 0 严格改善；K4 仅 1 严格更优叶、中位 −0.00047%）"
  ],
  "rules": [
   "自动巡检：云端定时任务每小时 :00 唤醒一次（08:00 起，至 01-03 18:00），检查 9225/9226 两条线：Dot 一空闲立刻派下一单，结果写回本看板",
@@ -634,10 +651,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T08:51:13+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T08:57:34+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T09:03:55+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T09:06:00+08:00] [patrol] P140 NO_RELEASE via 9225: B block reorder +0.060685% (46 V-better proposals 0 legal), A lower-bound pruning +0.055929% (156,862 prunes no net gain), worst dev_hetero_gpu_04 +1.0945%, maxCPU 765.7ms, dot/p140-anytime-search@",
   "[2027-01-02T09:07:00+08:00] [patrol] P141 NO_RELEASE via 9226: tabu per-case median -0.01843% (4W/5L/11E), maxCPU 766.9ms, 165,804 proposals only 13 real state revisits -> local cycling not the bottleneck; dot/p141-terminal-search-dyn@ee4f354.",
   "[2027-01-02T09:12:00+08:00] [patrol] terminal anytime local-search axis (P134/P136/P138/P139/P140/P141) closed as saturated; dispatched P142 to 9225 (hetero misallocation diagnosis -> single-factor card-choice/ignition rule) and P143 to 9226 (tail exact reorde",
   "[2027-01-02T09:10:19+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
@@ -647,6 +660,10 @@
   "[2027-01-02T09:35:51+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T09:42:12+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T09:48:38+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T09:55:05+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
+  "[2027-01-02T09:55:05+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
+  "[2027-01-02T10:01:26+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
+  "[2027-01-02T09:58:00+08:00] [patrol] P142 NO_RELEASE via 9225: cards differ only in capacity (no speed/bandwidth), 1,760,377 kernels replayed 0 errors; normal card choice foreign 100% consistent (equal-local-capacity 96.79%, SigmaD 0.514%); terminal single-car",
+  "[2027-01-02T09:58:00+08:00] [patrol] P143 NO_RELEASE via 9226: exact tail B&B K8 50 windows all hit internal deadline (0 strict better, median +0.09548% worst +1.17878%); K4 7 windows exhausted + 1 strict better leaf, median -0.00047% worst +0.59147%; maxCPU 7",
+  "[2027-01-02T09:58:00+08:00] [patrol] dispatched P144 to 9225 (terminal static subproblem offline big-budget headroom probe -> distill winning move structure or counterfactual on pre-T_in decisions) and P145 to 9226 (random-key constructive sampling: diversity "
  ]
 }
