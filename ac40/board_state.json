@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 08:06:31",
- "built_ts": 1798848391,
+ "built_at": "01-02 08:09:28",
+ "built_ts": 1798848568,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -618,7 +618,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T07:15:36+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T07:22:00+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T07:28:21+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "2027-01-02 07:45 | P136(9225) NO_RELEASE (v1 core64 -0.15464% worst +1.264%; revision 20x3 -0.01263% worst +1.096%; mechanism real); P137(9226) NO_RELEASE (LB upper bound 0.66%). DISPATCHED P138(9225 fix guard) & P139(9226 CPU ledger). quota 0/15, champ 144,49",
@@ -631,6 +630,7 @@
   "[2027-01-02T08:01:00+08:00] [patrol] P138 NO_RELEASE via 9225: A core64 -0.01087% worst dev_offline_tree_05 +1.0239%; B +0.09119% worst +2.2648%; 444/444 strict maxCPU 766.1ms; branch dot/p138-idle-replan-guard@5b9243a -> idle-window anytime line CLOSED as dea",
   "[2027-01-02T08:10:00+08:00] [patrol] 9226 blocked on GitHub upload permission prompt -> clicked 始终允许向 github.com 上传 (nested Always-allow confirm) via CDP; upload proceeded; P139 NO_RELEASE: REUSE -0.06453% (-11.45ms), PEAK +0.01449% (-33.08ms), 192/192 legal m",
   "[2027-01-02T08:08:00+08:00] [patrol] dispatched P140 to 9225 (terminal anytime search quality: early-abort pruning or new neighborhood operators; target core64 <= -0.3%).",
-  "[2027-01-02T08:14:00+08:00] [patrol] dispatched P141 to 9226 (terminal anytime search dynamics: plateau escape+tabu / exact top-k insertion / self-proposed; target core64 <= -0.3%)."
+  "[2027-01-02T08:14:00+08:00] [patrol] dispatched P141 to 9226 (terminal anytime search dynamics: plateau escape+tabu / exact top-k insertion / self-proposed; target core64 <= -0.3%).",
+  "[2027-01-02T08:06:39+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
  ]
 }
