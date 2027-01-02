@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 19:08:25",
- "built_ts": 1798888105,
+ "built_at": "01-02 19:26:29",
+ "built_ts": 1798889189,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -108,15 +108,15 @@
    "port": 9225,
    "name": "Dot C",
    "state": "running",
-   "task": "P162 预算天花板抬高（自设 CPU 910ms / wall 1000ms，单因素）",
-   "note": "P161（NO_RELEASE，仅诊断）：终局 q125 退出原因 stall 9 / 仅 wall 8 / both 1 / size_guard 2；9 个 stall 例退出时 CPU 还剩 47–102ms、wall 还剩 37–94ms（都够再跑 2–6 轮），所以 wall 不是唯一主因。→ P162（本注）：官方单用例 CPU 上限 1s，P125 实际只用 ~765ms；本轮单因素把内部自设截止整体抬到 C=910ms / W=1000ms（end 807→910、806→909、799→902、788→889、808→911；wallHard93 800→1000），算法/slice/stall/12 轮上限全不动，逆改逐字节还原 P125；安全线实际 CPU≤960ms、wall≤1050ms；core20×1 必须先看到真实 CPU 越过 807ms，再 core20×3→core64×3→448×3+ASan64→ READY ZIP。"
+   "task": "P164 叠加注：天花板 C=910/W=1000 ＋ 去终局 stall",
+   "note": "P162（NO_RELEASE）：把自设天花板抬到 C=910/W=1000 后真实 CPU 中位 751.98→851.59ms（max 893.3ms，60 次里 57 次 >807ms），但正式 core20×3 只有 −0.005057%（10W/3T/7L），没过 −0.05% 主门；隔离诊断退出原因 stall 12 / CPU 6 / size 2 / wall 0 —— 多给的时间一大半被「连续 5 轮无改良」stall 吃掉。P163（NO_RELEASE）：去掉 stall 后 q125 轮数 137→156（+19 轮），但撞旧 807ms 天花板（wall 18 例退出），正式 core20×3 +0.00083%（3W/10T/7L），同样归零。→ P164（本注）：把这两件各自测过的改动叠在一起（天花板 910/1000 + 去 stall），让 q125 第一次真正跑到 12 轮上限或 ~910ms 天花板；其余全不动；安全线 CPU≤960ms、wall≤1050ms；core20×1 看轮数/退出/commit → core20×3 → core64×3 → 448×3+ASan64 → READY ZIP。"
   },
   {
    "port": 9226,
    "name": "Dot D",
    "state": "running",
-   "task": "P163 stall 续命（只去掉终局 q125「连续 5 轮无改良」早停）",
-   "note": "P160（NO_RELEASE）：P121 末三轮 slice 125→28ms 回收 ~14.1ms 给终局——pilot20 −0.1238%、core64 −0.1067% 都 PASS，但全量 core64 −0.0355% FAIL、probe288 −0.0333%（最差中位 +2.91%）FAIL、fresh96 PASS、all448 −0.0298% FAIL；2688/2688 strict、maxCPU 790.2ms、无 ASan/READY。收益不复现，路线停。→ P163（本注）：P161 发现 9/20 例是被「连续 5 轮无严格改良」提前停机、预算剩 47–102ms CPU；本轮单因素只拆这条 stall 早停，让 q125 在预算内继续跑；CPU/wall 天花板 807/800、slice、29ms 阈值、12 轮上限、commit/审计全不动；安全线 CPU≤815ms、wall≤850ms；core20×1 配对读数 → core20×3 → core64×3 → 448×3+ASan64 → READY ZIP。"
+   "task": "P165 对账注：P149 时间曲线 vs P162/P163 实测",
+   "note": "矛盾：P149 时间曲线说 cap12 800→1500ms 能 −0.432%、wide12 →12000ms 能 −1.41%；但 P162 真实多给 100ms CPU 只 −0.005%，P163 多跑 19 轮只 +0.0008%。→ P165（本注）：先读回 P149 原报告逐字确认 cap12/wide12 到底是什么、口径是什么；再归因对照曲线收益消失在哪（12 轮上限封顶？solo 单轨迹 vs wide12 多候选？口径/噪声？）；一句话回答「1s CPU 红线内还能不能兑现 P149 曲线」，若能则实施最便宜的单因素并跑 core20×1 配对，若不能则如实收尾给上界估计。时间盒 1h。"
   },
   {
    "port": 9334,
@@ -136,13 +136,12 @@
  "direction": {
   "goal": "唯一目标：超越第一名 johiepu（快照 147,759,521），冲最高分；不要保底、不设止损降级。",
   "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）",
-  "gate": "压缩门禁：core20×3 → core64×3（≤−0.05%）→ 才补 full_448×3 + ASan64 作最终认证；P162 maxCPU ≤960ms/wall ≤1050ms；P163 maxCPU ≤815ms/wall ≤850ms",
-  "status": "19:05 巡检：P160（预算再分配）前两层 core20×3 −0.1238%、core64×3 −0.1067% 都 PASS，但全量 448 层被打回——全量 core64 −0.0355% FAIL、probe288 −0.0333%（最差中位 +2.91%、最差 raw +28.3% probe0233）FAIL、fresh96 −0.0156% PASS、all448 −0.0298% FAIL；2688/2688 strict、0 例 ≥1.5×/2×、maxCPU 790.2ms → NO_RELEASE，不出 READY。P161（双时钟）只做诊断就按前置条件停了：终局 q125 退出原因 stall 9 / 仅 wall 8 / both 1 / size_guard 2——9/20 例是被「连续 5 轮无改良」提前停机，退出时 CPU 还剩 47–102ms、wall 37–94ms 都够再跑几轮；wall 不是唯一主因。重要教训：core20/core64 的 PASS 会被全量 448 打回（选择噪声），本轮起对 core64 PASS 只当入围、不当结论。两条新注同时开工，都是单因素、都只动预算/停机规则、都能逆改逐字节还原 P125：P162（9225）把内部自设天花板抬到 CPU 910ms / wall 1000ms（官方上限 1s，P125 只用到 ~765ms）；P163（9226）只拆终局 stall 早停、把 stall 例剩下的 47–102ms 用完。",
+  "gate": "压缩门禁：core20×3 → core64×3（≤−0.05%）→ 才补 full_448×3 + ASan64 作最终认证；P164 maxCPU ≤960ms/wall ≤1050ms；P165 单因素 maxCPU ≤960ms/wall ≤1050ms",
+  "status": "19:25 巡检（两注 20 分钟内就交了）：P162（天花板抬到 CPU 910/wall 1000）——真实 CPU 确实用了 851.59ms 中位、893.3ms 最大、57/60 次越过 807ms，但正式 core20×3 只有 −0.005057%（10W/3T/7L），没过 −0.05% 主门 → NO_RELEASE；隔离诊断退出 stall 12 / CPU 6 / size 2 / wall 0 → 多给的时间大半被 stall 早停吃掉。P163（只去掉终局 stall 早停）——q125 轮数 137→156（10/20 例多跑），但撞旧 807ms 天花板（wall 18 / size 2 退出），正式 core20×3 +0.00083%（3W/10T/7L，raw 均值 −0.084%）→ NO_RELEASE。合起来看：「多给时间」与「多跑轮」单独做都归零。已派两条新注：P164（9225）把这两件叠在一起做（天花板 910/1000 + 去 stall），让 q125 真正跑到 12 轮上限/910ms；P165（9226）对账 P149 时间曲线（说 1500ms 值 −0.43%、12000ms 值 −1.41%）与 P162/P163 实测，查清矛盾并回答 1s 内还能否兑现曲线。",
   "next": [
-   "P162（9225）：先看 core20×1 配对里实际 CPU 是否真的越过 807ms（没越过就是抬错 → NO_RELEASE）→ core20×3 → core64×3 → full_448×3 + ASan64 → READY ZIP",
-   "P163（9226）：先看有多少例多跑了轮、多了多少轮、有多少次严格改良 → core20×3 → core64×3 → full_448×3 + ASan64 → READY ZIP",
-   "若任一过全量门 → 下一轮按完整门禁核对后，考虑用今日配额或明日（01-03，15 次，24:00 清零）高赔率试投公榜；提交前核对登录态 hw078304043010658 与「已报名」；未超冠军立刻 BEST_BACKUP 重锁",
-   "两注若都有正信号 → 下一轮考虑合成「抬天花板 + 去 stall + P152 combo 加速」的叠注",
+   "P164（9225）：core20×1 看 q125 轮数是否真的顶到 12 轮上限、退出原因（stall 应 0 / wall 应 0）、commit 数 → core20×3 → core64×3 → full_448×3 + ASan64 → READY ZIP",
+   "P165（9226）：给出「1s CPU 红线内，P149 曲线收益能否兑现」的一句话结论 + 上界估计；若实施单因素则看 core20×1 等权 ΔV 是否 ≤ −0.30%",
+   "若任一出现 READY 且过全量门 → 下一轮按完整门禁核对后考虑打公榜（今日配额 0/15，24:00 清零 → 01-03 得 15 次，截止 18:00 前用）；提交前核对登录态 hw078304043010658 与「已报名」；未超冠军立刻 BEST_BACKUP 重锁",
    "9224 / 9334 仍被 AI4S 占用，不动"
   ]
  },
@@ -396,15 +395,29 @@
    "id": "P162",
    "line": "9225",
    "topic": "budget raised single-factor: raise internal self-imposed CPU/wall deadline constants together to C=910ms / W=1000ms (end 807->910, 806->909, 799->902, 788->889, 808->911; wallHard93 800->1000, +1800 fallback kept non-binding); algorithm/RNG/clock/slice/round-cap/stall untouched; inverse restores P125 byte-identical; safe lines actual CPU<=960ms, wall<=1050ms; core20x1 paired readout (must show actual CPU crosses 807/800) -> core20x3 -> core64x3 -> full_448x3 + ASan64 -> READY ZIP",
-   "result": "DISPATCHED_2027-01-02T19:05",
-   "detail": "prompt P162_dot_c.txt (2942 chars) sent True + prompt echoed, Dot typing. Branch dot/p162-budget-raised; time box 1.5h; 30min checkpoint: constant list + core20x1 paired readout (maxCPU/maxwall, how many cases cross 807ms, exit cause distribution)."
+   "result": "NO_RELEASE",
+   "detail": "P125 + 8 CPU literals shifted +103 (788->889 twice, 807->910, 799->902, 806->909, 808->911) and wallHard93 800->1000; inverse restores P125 byte-identical; source 335,683B sha 5f31a66c5d39126f5275cc74f325b7f9238ff0b85ca4471cab55f64815c585a3. Stage1 core20x1: -0.018163% (8W/8T/4L), 40/40 strict, cand CPU min/med/max 784.189/850.395/879.115ms, wall 789.169/863.453/895.617ms, 19/20 >800ms, 18/20 >807"
   },
   {
    "id": "P163",
    "line": "9226",
    "topic": "stall continuation single-factor: remove terminal q125 'continuous 5 rounds no strict improvement -> stop' early exit only; ceilings 807/800, slices, 29ms entry threshold, 12-round cap, commit88/audit/RNG/clock all untouched; inverse restores P125; 9/20 cases expected to gain ~2-9 extra rounds with leftover 47-133ms; safe CPU<=815ms, wall<=850ms; core20x1 paired readout -> core20x3 -> core64x3 -> full_448x3 + ASan64 -> READY ZIP",
-   "result": "DISPATCHED_2027-01-02T19:05",
-   "detail": "prompt P163_dot_d.txt (2569 chars) sent True + prompt echoed, Dot typing. Branch dot/p163-stall-continue; time box 1.5h; 30min checkpoint: changed location + core20x1 paired readout (extra rounds per case, commit count, dV)."
+   "result": "NO_RELEASE",
+   "detail": "P125 + disable terminal q125 `if(stall125>=5)break;` only (q121 untouched); inverse restores P125 byte-identical; source 335,738B sha 15cc7b57d15017b7b073ca53e28907b85a50b2b94d0c4dbff41183c7fe123b33. Stage1 core20x1: -0.10924% (6W/10T/4L), 40/40 strict; q125 rounds 137->156 (+19; 10/20 cases more rounds), exits stall 11/wall 7/size 2 -> stall 0/wall 18/size 2. Formal core20x3: +0.00083% (3W/10T/7L"
+  },
+  {
+   "id": "P164",
+   "line": "9225",
+   "topic": "stack bet (two already-tested single factors together): P162 ceiling raise (C=910ms/W=1000ms: end 807->910, 806->909, 799->902, 788->889 twice, 808->911, wallHard93 800->1000) + P163 stall-off (disable L4391 if(stall125>=5)break;). Lets q125 actually reach either 12-round cap or ~910ms ceiling. all else untouched; inverse restores P125; safe actual CPU<=960ms wall<=1050ms; core20x1 paired (report round distribution, exits, commits, maxCPU/maxwall) -> core20x3 -> core64x3 -> 448x3 + ASan64 -> READY ZIP",
+   "result": "DISPATCHED_2027-01-02T19:28",
+   "detail": "prompt P164_dot_c.txt (3088 chars) sent True + prompt echoed. Branch dot/p164-ceiling-nostall; time box 1.5h; 30min checkpoint: changed line numbers + core20x1 paired readout."
+  },
+  {
+   "id": "P165",
+   "line": "9226",
+   "topic": "reconciliation bet (diagnostic-first, at most one single-factor implementation): reconcile P149 time curve (cap12 800->1500ms -0.43201%, ->3000ms -0.62381%; wide12 ->3000 -0.76275%, ->6000 -1.11279%, ->12000 -1.41033%) with P162 (-0.005057% at +100ms) / P163 (+0.00083% at +19 rounds); confirm what cap12/wide12 actually were from P149 REPORT; attribute where curve gain disappears (12-round cap / solo-vs-wide12 / measurement caliber / other); answer in one line whether any single-factor path inside 1s CPU can cash the curve; if yes implement the cheapest one and run core20x1 paired (escalate only if <= -0.30% and clean)",
+   "result": "DISPATCHED_2027-01-02T19:28",
+   "detail": "prompt P165_dot_d.txt (2208 chars) sent True + prompt echoed. Branch dot/p165-timecurve-recon; time box 1h."
   }
  ],
  "dead_ends": [
@@ -442,7 +455,9 @@
   "P157 属性档 A1 整进程仅 1.0238× vs misc（<1.03 闸；stack 1.013×、A2 0.996×、A3 0.994×）→ 选择性编译属性路线关闭",
   "P159 只抬 CPU 截止常数（850/895/935ms）无效：wall ~800ms 闸先触发，实际 CPU 从未越过旧 807ms（max 766ms），T1 core20×3 −0.0229% FAIL → 单改 CPU 常数无收益，必须连 wall 一起改",
   "P160 预算再分配（P121 末三轮 slice 125→28ms 回收 14.1ms 给终局 anytime，总帽不变）：core20×3 −0.1238%、core64×3 −0.1067% PASS，但全量 core64 −0.0355% FAIL、probe288 −0.0333% FAIL、all448 −0.0298% FAIL → 收益不复现，停",
-  "P161 只改单边闸（仅 CPU 常数，P159）或假设 wall 为唯一主因都错：终局 q125 退出 = stall 9 / wall 8 / both 1 / size_guard 2；必须同时处理「stall 早停」和「自设 800ms wall / 807ms CPU 天花板」两件事"
+  "P161 只改单边闸（仅 CPU 常数，P159）或假设 wall 为唯一主因都错：终局 q125 退出 = stall 9 / wall 8 / both 1 / size_guard 2；必须同时处理「stall 早停」和「自设 800ms wall / 807ms CPU 天花板」两件事",
+  "P162 把自设天花板抬到 C=910/W=1000：真实 CPU 中位 751.98→851.59ms、max 893.288ms（57/60 次 >807ms），正式 core20×3 只 −0.005% FAIL；隔离诊断退出 stall 12 / CPU 6 / size 2 / wall 0 → 多给的时间被 stall 早停吃掉",
+  "P163 只去掉终局 stall 早停：q125 轮数 137→156（+19），撞旧 807ms 天花板（wall 18 / size 2 退出），core20×3 +0.00083% FAIL；同轨迹多出 21 轮只 2 次严格 commit（−0.046% 单例）→ 单靠多跑轮不涨分"
  ],
  "rules": [
   "自动巡检：云端定时任务每小时 :00 唤醒一次（08:00 起，至 01-03 18:00），检查 9225/9226 两条线：Dot 一空闲立刻派下一单，结果写回本看板",
@@ -799,11 +814,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T17:25:00+08:00] [patrol] 17:25 patrol: 9225/9226 CDP up (9334 refused, AI4S); peek_dots read P158 and P157 final replies; fetched origin/dot/p158-misc-guard-formal@2fd00707 and origin/dot/p157-attr-select; reports saved %TEMP%\\P158_REPORT.md (10480",
-  "[2027-01-02T17:25:00+08:00] [patrol] P158 NO_RELEASE (9225, frozen misc+guard c87a6472 343,124B): independent NEW core20x3 equal median +0.06889650% (2W/13T/5L), worst median +0.731797%, 120/120 strict, maxCPU 765.804ms, raw>1% 2/60 diagnostic only -> core med",
-  "[2027-01-02T17:25:00+08:00] [patrol] P157 NO_RELEASE (9226, selective attrs on misc): 360/360 strict replay identical; whole-process CPU ms base 26542.615 / misc 24012.871 / stack 23705.203 / A1 23454.900 / A2 24111.920 / A3 24146.537; vs misc stack 1.012979x,",
-  "[2027-01-02T17:25:00+08:00] [patrol] dispatched P159->9225: budget dilation, P125 CPU deadline constants ~807 -> tiers T1 850 / T2 895 / T3 935ms (constants-only, relative gaps kept, wall unchanged; inverse restores P125 byte-identical); stage1 true-clock core",
-  "[2027-01-02T17:25:00+08:00] [patrol] dispatched P160->9226: stage CPU ledger (read-only, core20) of pre-terminal vs terminal q125 rounds; if pre-terminal search <40ms -> NO_RELEASE; else single-factor reallocation donating ms to terminal anytime end within sam",
   "[2027-01-02T18:05:00+08:00] [patrol] 18:05 patrol: 9225/9226 CDP up (9334 refused, AI4S); peek_dots read P159 final (NO_RELEASE), P160 mid-results (RUNNING), fetched origin/dot/p159-budget-dilation@42a1916, report saved %TEMP%\\P159_REPORT.md (18552B).",
   "[2027-01-02T18:05:00+08:00] [patrol] P159 NO_RELEASE (9225, CPU deadline constants-only 850/895/935; 8 literals, inverse restores P125, 0 warn): core20x1 T1 -0.084822% (6/13/1), T2 +0.108570% (4/12/4), T3 -0.066404% (4/11/5); picked T1 -> formal core20x3 -0.02",
   "[2027-01-02T18:05:00+08:00] [patrol] P160 MID (9226): ledger: real core20 online seen<n search mean 51.471ms/median 22.328/max 192.403; last-arrival CPU mean 57.571; init+parse+protocol 5.584ms; replan45 mean 43.091 (max 153.29) = high-tail sink; q125 median 8",
@@ -812,6 +822,11 @@
   "[2027-01-02T19:05:00+08:00] [patrol] P160 NO_RELEASE (9226, reallocate P121 last-3 slice cap 125->28ms, ~14.10ms to terminal anytime, cap unchanged ~807ms): candidate 335,698B sha b4b6da06; Pilot20x3 -0.12384% PASS, Core64x3 -0.10670% PASS, full Core64 -0.0355",
   "[2027-01-02T19:05:00+08:00] [patrol] P161 NO_RELEASE (9225, diagnostic only): native 20 real-clock q125 exit = stall 9 / wall-only 8 / both 1 / size_guard 2; q125 128 rounds, last fence CPU 126 / wall 2; commit88 audit rejects 0. Stall cases exit with CPU 47.2",
   "[2027-01-02T19:05:00+08:00] [patrol] dispatched P162->9225: budget ceiling raise single-factor, internal self-imposed deadlines lifted together to C=910ms / W=1000ms (end 807->910, 806->909, 799->902, 788->889, 808->911; wallHard93 800->1000), algorithm/RNG/sl",
-  "[2027-01-02T19:05:00+08:00] [patrol] dispatched P163->9226: stall continuation single-factor, remove terminal q125 continuous-5-no-improvement early exit only; ceilings 807/800, slices, 29ms threshold, 12-round cap, commit/audit/RNG/clock untouched; inverse re"
+  "[2027-01-02T19:05:00+08:00] [patrol] dispatched P163->9226: stall continuation single-factor, remove terminal q125 continuous-5-no-improvement early exit only; ceilings 807/800, slices, 29ms threshold, 12-round cap, commit/audit/RNG/clock untouched; inverse re",
+  "[2027-01-02T19:25:00+08:00] [patrol] 19:25 patrol: peek_dots read P162 final (NO_RELEASE) on 9225 and P163 final (NO_RELEASE) on 9226; fetched origin/dot/p162-budget-raised@ab0a7730 and origin/dot/p163-stall-continue@418f509; reports saved %TEMP%\\P162_REPORT.m",
+  "[2027-01-02T19:25:00+08:00] [patrol] P162 NO_RELEASE (ceiling raise C=910/W=1000): stage1 core20x1 -0.018163% (8/8/4), 40/40 strict, cand CPU 784.189/850.395/879.115ms, 19/20 >800ms, 18/20 >807ms. Formal core20x3 -0.00505743% (10W/3T/7L), worst median +0.97312",
+  "[2027-01-02T19:25:00+08:00] [patrol] P163 NO_RELEASE (stall-off): stage1 core20x1 -0.10924% (6/10/4), q125 rounds 137->156 (+19; 10/20 cases), exits stall 11/wall 7/size2 -> stall 0/wall 18/size 2. Formal core20x3 +0.00083% (3W/10T/7L), worst median +0.25660%,",
+  "[2027-01-02T19:28:00+08:00] [patrol] dispatched P164->9225: stack of the two already-tested single factors (P162 ceiling C=910/W=1000 + P163 stall-off) so q125 reaches 12-round cap or ~910ms ceiling; all else untouched, inverse restores P125; safe CPU<=960ms w",
+  "[2027-01-02T19:28:00+08:00] [patrol] dispatched P165->9226: reconciliation of P149 time curve (cap12 800->1500ms -0.43201%, ->3000 -0.62381%; wide12 ->12000 -1.41033%) vs P162 -0.005057% / P163 +0.00083% real-clock results; diagnostic-first, at most one single"
  ]
 }
