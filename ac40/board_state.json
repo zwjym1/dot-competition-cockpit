@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 15:05:40",
- "built_ts": 1798873540,
+ "built_at": "01-02 15:52:24",
+ "built_ts": 1798876344,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -108,15 +108,15 @@
    "port": 9225,
    "name": "Dot C",
    "state": "running",
-   "task": "P154 全栈 v3：P152-misc（repair+日历+饱和扫描）+ P153-D 编译属性（O2+hot/flatten）",
-   "note": "P152（NO_RELEASE）：combo（repair 1.147× + 迭代日历 1.400×，整进程 tape 1.053×）固定等价 20/20+40/40，core20 −0.178% 过但 core64 −0.049245% 差 0.000755pp；misc 饱和扫描：core64 −0.06317% 过，正式 448×3 FAIL（core +0.006%、probe +0.461%、fresh +0.022%、最差 dev_hetero_gpu_04 +1.549%、probe0218 悬崖中位 2.30×），2688/2688 strict、max 794.3ms、ASan 64/64 CLEAN。P153（NO_RELEASE）：D 档 O2+热点 hot/flatten 整程序 CPU −5.145%（tape 1.054×、P125 续轮 1.066×），但 core64 逐例中位 −0.043%、最差中位 +1.252% 未过闸。→ P154：把 P152-misc 源 + P153-D 属性合成全栈（预期整进程 ≈1.10–1.11×、anytime ≈1.18×），预注册跑满 core20×3→core64×3→448×3+ASan64 → 全过出 READY ZIP。"
+   "task": "P156 misc + guard 固版候选（P152-misc 引擎 + P155 精确输出守卫）",
+   "note": "P154（NO_RELEASE）：stack v3 = P152-misc + P153-D 属性，固定计数 20/20 与 tape 60/60 全等价；固定工作表显示 stack 相对 misc repair 快 1.111×，但 calendar125 反而慢 23.39%（0.810×），anytime 仅 1.0015×，整进程 1.093× vs P125 / 1.022× vs misc；真时钟 pilot20 +0.023% FAIL，未扩 64/448。→ P156（本注）：把 P152-misc 与 P155 已验证的 deferred-commit 守卫合并，做固版候选并跑满 core20×3→core64×3→448×3+ASan64，全过出 READY ZIP；重点复核 probe0218 是否回到 ~3.97–3.98M。"
   },
   {
    "port": 9226,
    "name": "Dot D",
    "state": "running",
-   "task": "P155 终局悬崖根因 + 只输出已验证最佳计划的精确守卫",
-   "note": "P153（NO_RELEASE）已入账：属性提速真实（整进程 −5.145%）但单独兑现不了 worst-case 门；属性落点交给 P154。P152 在 448×3 暴露悬崖：probe60/0218.in 上 P125 自己 V 三轮 4.1M/14.7M/6.4M，misc 12.3M/14.7M/14.7M（中位 2.30×、raw 2.99×）。→ P155：只读插桩 P125 终局 q125 循环 / p65_final_pack / audit-commit / emit，查清 14.7M 是否来自「输出了比本 run 已完整验证过的最佳计划更差的排程」（fence 打断半状态、提交判据 bug）还是纯路径方差；量化 448 上输出守卫余量；若是真实缺陷则做最小精确守卫并按同口径过闸 → READY。"
+   "task": "P157 选择性编译属性档（misc 上不给 calendar125 加属性）",
+   "note": "P155（NO_RELEASE，但确认真实缺陷）：post-audit-fence 会拒绝已通过 V74+slow+outer audit 的更好解（受控暂停 24 轮中 4 轮复现：14.7M→12.26M / 6.4M→4.99M）；最小守卫 c02f35b6 只改最终输出选择，固定 20/20、正常 tape 60/60 全一致、压力 24/24 修 4/4；正常 448 两轮零触发（常规无余量）。守卫单独真时钟 core64 worst 中位 +1.0256% FAIL。→ P157（本注）：在 misc 上做三档选择性属性（去掉 calendar125 属性；simulate74 加/不加 flatten；仅 hot），先固定工作同 capture 表选最快档（需 ≥1.03× vs misc），再走同一套配对门禁；全过出 READY ZIP。"
   },
   {
    "port": 9334,
@@ -137,12 +137,11 @@
   "goal": "唯一目标：超越第一名 johiepu（快照 147,759,521），冲最高分；不要保底、不设止损降级。",
   "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）",
   "gate": "主门禁 core64 ≤ −0.05%；守门 probe/fresh ≤ +0.05%；448/448 合法；0 例 ≥1.5×/2×；ASan 64/64；maxCPU ≤ 815ms；最差单例 ≤ +1%",
-  "status": "15:05 巡检：P152 与 P153 都交付 NO_RELEASE。P152 把 repair+日历代价降到整进程 tape 1.053×，misc 版 core64 −0.063% 首次过主门，但正式 448×3 在 worst-case 上失败：core 最差 dev_hetero_gpu_04 +1.549%，probe60/0218.in 出现 4.1M↔14.7M 的终局悬崖（中位 2.30×、raw 2.99×，P125 自己也中过一次），core +0.006%、probe +0.461%。P153 证明源码属性 D（O2+hot/flatten）可白拿整程序 5.1% CPU（tape 1.054×、P125 续轮 1.066×），但 core64 逐例中位只 −0.043%、最差中位 +1.252%。结论：吞吐提速真实且可相乘（stack ≈1.10–1.11×），但 448 的尾部悬崖/最差单例是当前真正卡点。已续派 P154（9225，全栈 v3 = P152-misc + P153-D，预注册跑满全门 → READY）与 P155（9226，悬崖根因 + 「只输出已验证最佳计划」精确守卫）。今日配额 0/15，P125 仍是最后提交。",
+  "status": "15:52 巡检：P154 与 P155 双 NO_RELEASE，但拿到两条关键新事实。① P154：属性叠加不呈乘积——stack 把 repair 提速 1.111× 却把 calendar 拖慢 23.4%，整进程仅 1.093× vs P125；真时钟 pilot20 +0.023% FAIL。② P155：确认真实缺陷——commit88 在 V74+slow+outer audit 全通过后若 post-audit fence 到期会拒绝发布更优解（受控暂停 24 轮中 4 轮复现：14.7M→12.26M、6.4M→4.99M）。致命的是该 fence 由 wall 时间触发：机器有竞争时 wallHard93 先到，即使 CPU 只有 ~70ms 也会拒发——这正好解释 P152-misc 在 448×3 上 probe0218 的 2.30× 悬崖（P125 自己也中过一次）。最小守卫 c02f35b6 只改最终输出选择：固定 20/20、正常 tape 60/60 逐字节一致、压力 4/4 修复；常规 448 两轮零触发（说明常规下它不改分数）。守卫单独跑真时钟 core64 worst 中位 +1.0256% 属 P125 自身抖动（dev_tight_mem_02 V 在 2425↔2556 间变）。→ 已续派 P156（9225，misc+guard 固版，冲 READY）与 P157（9226，去掉 calendar125 属性的选择性属性档，固定工作选档后冲 READY）。今日配额 0/15，P125 仍是最后提交，无需重锁。",
   "next": [
-   "P154（9225）：stack v3 = P152-misc 源（sha fae4934b）+ P153-D 属性（simulate74/V74.check/repair125/Peak125.add0/calendar125 加 hot，非递归热点加 flatten）→ 删属性还原 misc 逐字节 → 固定计数 20/20 + tape 60/60 → 四实现固定工作加速表（P125/misc/P153-D/stack）→ core20×3 → core64×3 → 448×3（含 probe/fresh ≤+0.05%、worst ≤+1%、maxCPU ≤815ms）→ ASan/UBSan 64 → READY ZIP（根目录仅 Solution.cpp）",
-   "P155（9226）：probe0218 多轮复现 + P125 终局 q125/p65_final_pack/audit/emit 只读插桩，判定 14.7M 高 V 是否来自输出差于已验证最佳（fence 半状态/提交判据缺陷）或纯路径方差；量化 448 守卫余量；若为真实缺陷则做最小精确输出守卫并走同一套配对闸门 → READY",
-   "两者都可能过闸则再由 DS 合并验收（P154 提速 × P155 防悬崖）",
-   "今日配额 0/15；只有真正超过 144,494,331 的候选过闸才考虑打公榜（未超则立刻 BEST_BACKUP 重锁）",
+   "P156（9225）：P152-misc 源（fae4934b）+ P155 守卫（c02f35b6 语义）→ 删守卫还原 misc 逐字节、纯 P125+守卫 == P155 guard → 固定计数 20/20、正常 tape 60/60、压力 ≥24 条修复 4/4 → probe0218 正常负载 ≥5 轮 V 分布 → core20×3 → core64×3 → 448×3（probe/fresh ≤+0.05%、worst ≤+1%、0 例 ≥1.5×/2×、maxCPU ≤815ms）→ ASan/UBSan 64 → READY ZIP",
+   "P157（9226）：在 misc 上做三档属性 A1（去掉 calendar125 属性）/A2（simulate74 仅 hot）/A3（全仅 hot），固定工作同 capture 表选最快档（需 ≥1.03× vs misc）→ 固定等价 20/20+tape 60/60 → core20×3 → core64×3 → 448×3 + ASan64 → READY ZIP",
+   "后续合并路线：任一 READY 且过口径即可考虑打公榜（今日 15 配额全未用，未超冠军立刻 BEST_BACKUP 重锁）；若两者都过，再合并「最快引擎 + 守卫」",
    "9224 / 9334 仍被 AI4S 占用，不动"
   ]
  },
@@ -333,15 +332,29 @@
    "id": "P154",
    "line": "9225",
    "topic": "stack v3: P152-misc engine (repair + iter calendar + saturated scan, sha fae4934b) + P153-D compile attributes (O2 + hot/flatten on simulate74/V74.check/repair125/Peak125.add0/calendar125) -> full stack -> re-prove fixed-count 20/20 + tape 60/60 + 4-impl fixed-work table -> core20x3 -> core64x3 -> 448x3 + ASan64 + probe/fresh -> READY",
-   "result": "DISPATCHED_2027-01-02T15:05",
-   "detail": "merge two orthogonal verified speedups (expected whole-process ~1.10-1.11x, anytime ~1.18x); attributes removed must restore misc byte-identical, P152 edits reverted must restore P125 1c41afb7...; pre-registered gates, no cherry-picking, probe0218 cliff fully counted; if any gate FAIL -> NO_RELEASE truthfully; branch dot/p154-stack-v3; time box 3h; 45min checkpoint: compile ok, attr list, fixed-co"
+   "result": "NO_RELEASE",
+   "detail": "stack v3 = P152-misc (fae4934b...) + P153-D attributes (5 sites: simulate74/repair125/calendar125/V74.check hot+flatten, Peak125.add0 hot; iterative add0 hot only); stack src SHA ec8bf659...081c 342,696B; binary 1,971,880B (.text 1,733,878B = 2.215x misc); inverse-delete restores misc/P125 byte-identical; g++14.2 -std=c++20 -O2 0 warn/err. Fixed-count 20/20 identical trace+V+plan, 40/40 judge repl"
   },
   {
    "id": "P155",
    "line": "9226",
    "topic": "terminal-cliff root cause + exact output guard (probe0218 V 4.1M vs 14.7M): read-only instrumentation of P125 q125 anytime loop / p65_final_pack / audit-commit / emit; determine whether a worse-than-verified-best plan is ever emitted (deadline-fence half-state / comparator bug) or benign path variance; quantify guard headroom on 448; if provable minimal exact guard -> paired gates -> READY",
-   "result": "DISPATCHED_2027-01-02T15:05",
-   "detail": "only-if root cause is a real defect; guard must only affect final selection/output, never candidates/RNG/clock reads; gates same as P152 (core20x3 -> core64x3 -> 448x3 + ASan64 -> READY); if benign or gate fails -> NO_RELEASE with evidence + 448 guard-headroom numbers; branch dot/p155-cliff-guard; time box 2.5h; 45min checkpoint: probe0218 multi-run V distribution + preliminary evidence"
+   "result": "NO_RELEASE",
+   "detail": "DEFECT CONFIRMED (fixable). probe0218 normal n=20 V in {3,973,880:7, 3,983,766:13}, CPU 735.6/741.6/746.5ms; unloaded never reproduces 14.7M. Controlled real OS pause (judge's own 5ms sampling hook pauses child 800ms) 24/24 tape-equivalent: V freq {14,716,134:7, 12,264,649:11, 6,402,071:3, 4,994,512:1, 4,103,266:2}; 4/24 rounds (2,3,20,23) = fully V74+slow+outer-audit-verified better candidate REF"
+  },
+  {
+   "id": "P156",
+   "line": "9225",
+   "topic": "solid READY candidate: P152-misc engine (fae4934b) + P155 exact deferred-commit guard (c02f35b6) -> equivalence (guard removal restores misc; guard-only==P155) + normal tape 60/60 + stress repair + probe0218 5-run distribution -> core20x3 -> core64x3 -> 448x3 + ASan64 -> READY ZIP",
+   "result": "DISPATCHED_2027-01-02T15:52",
+   "detail": "rationale: P152-misc passed core64 (-0.063%) but 448 failed only via probe0218 cliff (median 2.30x) now explained by post-audit-fence defect fired under wall contention; guard fixes it without touching search. pre-registered gates, no rerun/pick; if any layer FAIL -> NO_RELEASE truthfully; branch dot/p156-misc-guard; time box 2.75h; 45min checkpoint: compile, guard port, SHA restore, fixed-count 2"
+  },
+  {
+   "id": "P157",
+   "line": "9226",
+   "topic": "selective compile attributes on P152-misc: A1 = stack minus calendar125 attr (simulate74/repair125/V74.check hot+flatten, Peak125.add0 hot), A2 = A1 with simulate74 hot-only, A3 = hot-only all four; fixed-work same-capture tape table vs base/misc/stack; pick fastest whole-process (needs >=1.03x vs misc else NO_RELEASE); then true-clock core20x3 -> core64x3 -> 448x3 + ASan64 -> READY ZIP",
+   "result": "DISPATCHED_2027-01-02T15:52",
+   "detail": "rationale: P154 stack whole-process only 1.022x vs misc because calendar attr slowed calendar 23.4% while repair got 1.111x; dropping calendar attr could reach ~1.11x vs P125 (~1.05x vs misc). same gates/wording as P156; branch dot/p157-attr-select; time box 2.75h; 45min checkpoint: 3-variant compile cleanliness, SHA restore, fixed-work table"
   }
  ],
  "dead_ends": [
@@ -372,7 +385,8 @@
   "独立从零事件式后缀重建替换原续轮（P147：20×3 +0.838%，129,709 份合法候选仅 18 份更优 → 替换式重建族收口）",
   "用 P146 缩放 oracle 替换 P125 主搜索（P148：真 AB/BA core20 +1.887%，2胜1平17负，早锚太弱 → 替换式移植收口；P125 搜索不可省）",
   "单函数级精确提速单独上生产（P150 calendar125 1.298× 固定工作 → core64 +0.045%；P151 repair125 1.246×、anytime −5.45% → core64 −0.033%、最差中位 +1.329%；均为 NO_RELEASE；需合并叠加才有一点量）",
-  "只靠等价提速叠满仍过不了 448 worst-case 门（P152 combo+misc：整进程 1.053×、core64 −0.063% 过但 448×3 core +0.006%/probe +0.461%/worst +1.549%/probe0218 悬崖 2.30×；P153 D 编译属性 1.054×：core64 逐例中位 −0.043%、最差中位 +1.252%；单靠吞吐不能稳定兑现 → 转查悬崖根因与输出守卫）"
+  "只靠等价提速叠满仍过不了 448 worst-case 门（P152 combo+misc：整进程 1.053×、core64 −0.063% 过但 448×3 core +0.006%/probe +0.461%/worst +1.549%/probe0218 悬崖 2.30×；P153 D 编译属性 1.054×：core64 逐例中位 −0.043%、最差中位 +1.252%；单靠吞吐不能稳定兑现 → 转查悬崖根因与输出守卫）",
+  "编译属性叠满（P154 stack v3）：固定工作 1.093× vs P125 但 calendar125 属性使 calendar 慢 23.4%，anytime 仅 1.0015× vs misc；真时钟 pilot20 +0.023% FAIL → 属性叠加不呈乘积；转 P157 去掉 calendar125 属性的选择性档"
  ],
  "rules": [
   "自动巡检：云端定时任务每小时 :00 唤醒一次（08:00 起，至 01-03 18:00），检查 9225/9226 两条线：Dot 一空闲立刻派下一单，结果写回本看板",
@@ -729,10 +743,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T12:15:00+08:00] [patrol] P147 NO_RELEASE (9226): independent Rebuild147 20x3 +0.83801% (4W/13L/3E) worst +3.4137%, 120/120 strict, maxCPU 764.8ms; 129,709 V74-verified candidates, only 18 strictly better, candidate dV median +1.88%; replacing P125 ",
-  "[2027-01-02T12:15:00+08:00] [patrol] dispatched P148->9225 (integrate P146 practical scaled oracle into P125 Solution.cpp replacing terminal anytime at T_in, end-to-end CPU <=815ms, core20 20x3 -> core64 -> 448x3+ASan -> READY) and P149->9226 (P125 own anytime",
-  "[2027-01-02T13:05:00+08:00] [patrol] 13:05 patrol: 9225/9226 CDP up; peek_dots read P148/P149 final replies; branches fetched (dot/p148-oracle-integrated@09bcd38, dot/p149-anytime-timecurve@a158375).",
-  "[2027-01-02T13:05:00+08:00] [patrol] P148 NO_RELEASE (9225): oracle144 transplant replacing P125 retry+anytime at p65_final_pack. core20x1 screen 500/600/700ms = +2.1723/+1.6994/+1.8062%; formal 600ms first all-AB batch (protocol deviation, kept) +1.730438%, t",
   "[2027-01-02T13:05:00+08:00] [patrol] P149 TIME_SIGNAL_CONFIRMED (9226, offline diagnostic): cap12 800->1500ms -0.43201%, ->3000ms -0.62381% (12W/8T/0L, ends <=2.37s, vs native -0.44346%); wide12 ->3000ms -0.76275%, ->6000ms -1.11279%, ->12000ms -1.41033% (16W/",
   "[2027-01-02T13:05:00+08:00] [patrol] dispatched P150->9225 (semantics-preserving speedup Lane C: calendar125) and P151->9226 (Lane D: repair125). Both sent: True + prompt echoed. quota 0/15, P125 last submission, no relock.",
   "[2027-01-02T14:05:00+08:00] [patrol] 14:05 patrol: env switched vm->Windows; 9225/9226 CDP up; peek_dots read P150/P151 final replies; branches fetched (dot/p150-calendar-fast@695d940, dot/p151-repair-fast@232b614); reports saved to %TEMP%\\P150_REPORT.md, P151",
@@ -742,6 +752,10 @@
   "[2027-01-02T15:05:00+08:00] [patrol] 15:05 patrol: env switched vm->Windows; 9225/9226 CDP up (9334 refused, AI4S); peek_dots read P152/P153 final replies; branches fetched (dot/p152-anytime-v2@1b149bd, dot/p153-wholeprog-o3@0db2a1c); reports saved to %TEMP%\\P",
   "[2027-01-02T15:05:00+08:00] [patrol] P152 NO_RELEASE (9225, anytime v2): combo (repair 1.147x + calendar 1.400x tape; whole process 1.053x) fixed equivalence 20/20 + tape 40/40; combo core20 -0.17780% PASS, combo core64 -0.049245% FAIL by 0.000755pp (worst +0.",
   "[2027-01-02T15:05:00+08:00] [patrol] P153 NO_RELEASE (9226, compile attrs): all 4 variants g++14.2 -std=c++20 -O2 clean, attributes removed restores P125 byte-identical; tape accel A O3 1.0204x, B O3+unroll 0.9975x, C O3+hot 1.0266x, D O2+hot/flatten 1.0542x (",
-  "[2027-01-02T15:05:00+08:00] [patrol] dispatched P154->9225 (stack v3: P152-misc sha fae4934b + P153-D attributes, 4-impl fixed-work table, pre-registered core20x3->core64x3->448x3+ASan64 -> READY) and P155->9226 (probe0218 cliff root cause: read-only instrumen"
+  "[2027-01-02T15:05:00+08:00] [patrol] dispatched P154->9225 (stack v3: P152-misc sha fae4934b + P153-D attributes, 4-impl fixed-work table, pre-registered core20x3->core64x3->448x3+ASan64 -> READY) and P155->9226 (probe0218 cliff root cause: read-only instrumen",
+  "[2027-01-02T15:52:00+08:00] [patrol] 15:52 patrol: env switched vm->Windows; 9225/9226 CDP up (9334 refused, AI4S); peek_dots read P154/P155 final replies; branches fetched (dot/p154-stack-v3@6ef4b8f, dot/p155-cliff-guard@2f2e860); reports saved to %TEMP%\\P154",
+  "[2027-01-02T15:52:00+08:00] [patrol] P154 NO_RELEASE (9225, stack v3 = P152-misc + P153-D attrs): src ec8bf659 342,696B -> binary 1,971,880B (.text 1,733,878B = 2.215x misc); inverse-delete restores misc/P125 byte-identical; fixed 20/20 + tape 60/60 (old40+new",
+  "[2027-01-02T15:52:00+08:00] [patrol] P155 NO_RELEASE (9226) but DEFECT CONFIRMED: post-audit-fence in commit88 refuses a fully V74+slow+outer-audit verified better candidate (returns false, candidate destroyed). probe0218 normal V {3,973,880:7, 3,983,766:13} n",
+  "[2027-01-02T15:52:00+08:00] [patrol] dispatched P156->9225 (misc+guard solid candidate: port guard into fae4934b, prove guard removal restores misc + guard-only==P155, normal tape 60/60, stress repair, probe0218 5-run distribution, core20x3->core64x3->448x3+AS"
  ]
 }
