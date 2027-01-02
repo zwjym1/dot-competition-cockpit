@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 09:06:59",
- "built_ts": 1798852019,
+ "built_at": "01-02 09:08:00",
+ "built_ts": 1798852080,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -108,15 +108,15 @@
    "port": 9225,
    "name": "Dot C",
    "state": "running",
-   "task": "P140 终局 anytime 搜索质量升级",
-   "note": "P138 空窗 anytime NO_RELEASE（最差单例 +1.02% 仍卡闸）→ 空窗线收口。P140：同 CPU 下提升 anytime 搜索质量（早停剪枝 / 邻域新算子），目标 core64 ≤ −0.3%，45min 报选型。"
+   "task": "P142 异构卡/任务错配诊断→选卡/点火单因素",
+   "note": "P140 NO_RELEASE：块重排 46 个更优提案 0 过物理约束；早停剪枝 156,862 次无净收益；最差 +1.0945%。P142：先诊断卡间可观测差异与 ready 集选卡一致率，有系统错配→单因素改选卡打分，否则改点火顺序或自证机制，目标 core64 ≤ −0.3%。"
   },
   {
    "port": 9226,
    "name": "Dot D",
    "state": "running",
-   "task": "P141 终局 anytime 搜索动力学",
-   "note": "P139 证「省 CPU 加 anytime 轮数」不转化为分数（REUSE −0.0645%、PEAK +0.0145%）。P141：允许等值平坦 move + tabu 逃逸 / top-k 精确插入穷举 / 自证机制，目标 core64 ≤ −0.3%。"
+   "task": "P143 终局尾部精确重排（DFS/DP 合法空间枚举）",
+   "note": "P141 NO_RELEASE：tabu 逐例中位 −0.01843%，165,804 提议仅 13 次真正旧状态重访 → 局部循环不是瓶颈。P143：固定前缀，对最后 k≤8/12 个未发任务在真实资源日历下精确枚举顺序×卡位，只收严格 V 下降，目标 core64 ≤ −0.3%。"
   },
   {
    "port": 9334,
@@ -137,9 +137,9 @@
   "goal": "唯一目标：超越第一名 johiepu（快照 147,759,521），冲最高分；不要保底、不设止损降级。",
   "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）",
   "gate": "主门禁 core64 ≤ −0.05%；守门 probe/fresh ≤ +0.05%；448/448 合法；0 例 ≥1.5×/2×；ASan 64/64；maxCPU ≤ 815ms；最差单例 ≤ +1%",
-  "status": "08:15 巡检：P138(9225)、P139(9226) 双双 NO_RELEASE；空窗 anytime 与 CPU 提速两线收口。已续派 P140（9225：anytime 搜索质量：早停剪枝/新邻域算子）与 P141（9226：anytime 搜索动力学：平坦逃逸+tabu / top-k 精确插入 / 自选）。9226 的 GitHub 上传权限弹窗已代点「始终允许」。",
+  "status": "09:05 巡检：P140(9225)、P141(9226) 双双 NO_RELEASE。终局 anytime 局部搜索轴（P134/P136/P138/P139/P140/P141）判定饱和。已续派 P142（9225：异构家族错配诊断→选卡/点火单因素）与 P143（9226：终局尾部精确枚举重排）。今日配额 0/15，冠军 P125 仍为最后提交。",
   "next": [
-   "P140 / P141 45min 报数（约 09:00）→ 有料就推 core64/448×3 出包",
+   "P142 / P143 45min 报数（约 10:00）→ 有料就推 core64/448×3 出包",
    "今日配额 0/15 未动；只把突破件（core64 ≤ −1.5%）打公榜，其余留到截止前重锁用",
    "9224 / 9334 仍被 AI4S 占用，不动"
   ]
@@ -232,16 +232,30 @@
   {
    "id": "P140",
    "line": "9225",
-   "topic": "terminal anytime search-quality upgrade (early-abort pruning / new neighborhood operators)",
-   "result": "DISPATCHED_2027-01-02T08:08",
-   "detail": ""
+   "topic": "terminal anytime search-quality upgrade (block reorder / early-abort lower bound)",
+   "result": "NO_RELEASE",
+   "detail": "B 任务块拓扑重排 初20 +0.060685% (46 V-better proposals, 0 passed tensor physical constraints); A 残余目标下界 初20 +0.055929% (156,862 real prunes, no net gain); worst dev_hetero_gpu_04 +1.0945%, 240/240 strict, maxCPU 765.7ms, 0>=1.5x/2x; branch dot/p140-anytime-search@9c9f0fb; local-search axis saturated"
   },
   {
    "id": "P141",
    "line": "9226",
-   "topic": "terminal anytime search dynamics (plateau escape+tabu / exact top-k insertion / self-proposed)",
-   "result": "DISPATCHED_2027-01-02T08:14",
-   "detail": ""
+   "topic": "terminal anytime search dynamics (plateau escape + tabu)",
+   "result": "NO_RELEASE",
+   "detail": "D 20x3 per-case median -0.01843% (4W/5L/11E), rounds +0.22169/+0.13961/-0.03682%, 60/60 legal, maxCPU 766.905ms; diagnosis 165,804 proposals, 810 tabu hits, 797 no-op, 13 real revisits (0.0078%); branch dot/p141-terminal-search-dyn@ee4f354"
+  },
+  {
+   "id": "P142",
+   "line": "9225",
+   "topic": "hetero card/task misallocation diagnosis -> single-factor card-choice / ordering rule",
+   "result": "DISPATCHED_2027-01-02T09:12",
+   "detail": "diagnose observable card differences + ready-set choice optimality (agreement rate, misallocation, sumD share); if systematic -> single-factor card-score change; else fallback B (ignition order) or C"
+  },
+  {
+   "id": "P143",
+   "line": "9226",
+   "topic": "terminal tail exact reorder (DFS branch-and-bound / DP over true resource calendar)",
+   "result": "DISPATCHED_2027-01-02T09:12",
+   "detail": "k<=8 then k<=12 unissued tail window, exact enumeration of order x card/time under true calendar, strict global V only; pilot 20x3 then core64"
   }
  ],
  "dead_ends": [
@@ -261,7 +275,9 @@
   "从零 ΣD beam 新骨架（P135，+17.7%）",
   "最大缺口五例反事实（P137，上限仅 0.66%）",
   "空窗 anytime 重排（P136 最差 +1.26% / P138 最差 +1.02%，相对改善门无法保证全局收益 → 线收口）",
-  "CPU 等价提速喂 anytime（P139：省 33ms + 多 ~766 次迭代但 V 不变 → CPU 不是瓶颈）"
+  "CPU 等价提速喂 anytime（P139：省 33ms + 多 ~766 次迭代但 V 不变 → CPU 不是瓶颈）",
+  "终局 anytime 块重排/残余下界剪枝（P140：46 更优提案 0 过张量约束；剪枝无净收益）",
+  "终局 anytime 平台逃逸+Tabu（P141：99.6% 命中是 no-op，局部循环不是瓶颈）"
  ],
  "rules": [
   "自动巡检：云端定时任务每小时 :00 唤醒一次（08:00 起，至 01-03 18:00），检查 9225/9226 两条线：Dot 一空闲立刻派下一单，结果写回本看板",
@@ -618,9 +634,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T08:01:00+08:00] [patrol] P138 NO_RELEASE via 9225: A core64 -0.01087% worst dev_offline_tree_05 +1.0239%; B +0.09119% worst +2.2648%; 444/444 strict maxCPU 766.1ms; branch dot/p138-idle-replan-guard@5b9243a -> idle-window anytime line CLOSED as dea",
-  "[2027-01-02T08:10:00+08:00] [patrol] 9226 blocked on GitHub upload permission prompt -> clicked 始终允许向 github.com 上传 (nested Always-allow confirm) via CDP; upload proceeded; P139 NO_RELEASE: REUSE -0.06453% (-11.45ms), PEAK +0.01449% (-33.08ms), 192/192 legal m",
-  "[2027-01-02T08:08:00+08:00] [patrol] dispatched P140 to 9225 (terminal anytime search quality: early-abort pruning or new neighborhood operators; target core64 <= -0.3%).",
   "[2027-01-02T08:14:00+08:00] [patrol] dispatched P141 to 9226 (terminal anytime search dynamics: plateau escape+tabu / exact top-k insertion / self-proposed; target core64 <= -0.3%).",
   "[2027-01-02T08:06:39+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:13:00+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
@@ -631,6 +644,9 @@
   "[2027-01-02T08:44:49+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:51:13+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T08:57:34+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
-  "[2027-01-02T09:03:55+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
+  "[2027-01-02T09:03:55+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
+  "[2027-01-02T09:06:00+08:00] [patrol] P140 NO_RELEASE via 9225: B block reorder +0.060685% (46 V-better proposals 0 legal), A lower-bound pruning +0.055929% (156,862 prunes no net gain), worst dev_hetero_gpu_04 +1.0945%, maxCPU 765.7ms, dot/p140-anytime-search@",
+  "[2027-01-02T09:07:00+08:00] [patrol] P141 NO_RELEASE via 9226: tabu per-case median -0.01843% (4W/5L/11E), maxCPU 766.9ms, 165,804 proposals only 13 real state revisits -> local cycling not the bottleneck; dot/p141-terminal-search-dyn@ee4f354.",
+  "[2027-01-02T09:12:00+08:00] [patrol] terminal anytime local-search axis (P134/P136/P138/P139/P140/P141) closed as saturated; dispatched P142 to 9225 (hetero misallocation diagnosis -> single-factor card-choice/ignition rule) and P143 to 9226 (tail exact reorde"
  ]
 }
