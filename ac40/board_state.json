@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 10:10:39",
- "built_ts": 1798855839,
+ "built_at": "01-02 10:17:12",
+ "built_ts": 1798856232,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -651,7 +651,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T09:12:00+08:00] [patrol] terminal anytime local-search axis (P134/P136/P138/P139/P140/P141) closed as saturated; dispatched P142 to 9225 (hetero misallocation diagnosis -> single-factor card-choice/ignition rule) and P143 to 9226 (tail exact reorde",
   "[2027-01-02T09:10:19+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T09:16:40+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
   "[2027-01-02T09:23:06+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
@@ -664,6 +663,7 @@
   "[2027-01-02T09:58:00+08:00] [patrol] P142 NO_RELEASE via 9225: cards differ only in capacity (no speed/bandwidth), 1,760,377 kernels replayed 0 errors; normal card choice foreign 100% consistent (equal-local-capacity 96.79%, SigmaD 0.514%); terminal single-car",
   "[2027-01-02T09:58:00+08:00] [patrol] P143 NO_RELEASE via 9226: exact tail B&B K8 50 windows all hit internal deadline (0 strict better, median +0.09548% worst +1.17878%); K4 7 windows exhausted + 1 strict better leaf, median -0.00047% worst +0.59147%; maxCPU 7",
   "[2027-01-02T09:58:00+08:00] [patrol] dispatched P144 to 9225 (terminal static subproblem offline big-budget headroom probe -> distill winning move structure or counterfactual on pre-T_in decisions) and P145 to 9226 (random-key constructive sampling: diversity ",
-  "[2027-01-02T10:07:54+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
+  "[2027-01-02T10:07:54+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%",
+  "[2027-01-02T10:14:23+08:00] [watchdog] ds:idle:100% | watchdog:idle:0% | dot_a:idle:100% | dot_b:idle:100% | dot_c:running:5% | dot_d:running:5%"
  ]
 }
