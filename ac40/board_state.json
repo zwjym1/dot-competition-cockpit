@@ -1,6 +1,6 @@
 {
- "built_at": "01-02 17:27:34",
- "built_ts": 1798882054,
+ "built_at": "01-02 18:06:43",
+ "built_ts": 1798884403,
  "deadline": "2027-01-03T18:00:00+08:00",
  "champion": {
   "score": 144494331,
@@ -108,15 +108,15 @@
    "port": 9225,
    "name": "Dot C",
    "state": "running",
-   "task": "P159 预算贴顶（终局 CPU 截点 850/895/935ms 三档，常数平移）",
-   "note": "P158（NO_RELEASE）：冻结源 misc+guard（c87a6472）独立新跑 core20×3 = +0.0689%（2W/13T/5L），最差中位 +0.732%，120/120 strict，maxCPU 765.8ms —— P156 的 −0.0972% 未复现，两批合看是噪声级（±0.08%），misc+guard 路线关闭。→ P159（本注）：P149 时间曲线证明多给真 CPU 就有收益（800→1500ms −0.43%，→12000ms −1.41%），而 P125 正式 maxCPU 只有 766ms、官方上限 1000ms。只平移终局 CPU 截止常数：T1 850 / T2 895 / T3 935ms（逆向逐字节还原 P125）；先 core20×1 真时钟选档，再过 core20×3→core64×3→448×3→ASan → READY ZIP；安全线 任一轮 CPU>960ms 该档作废。"
+   "task": "P161 双时钟贴顶（wall+CPU 截止同抬，D1 860/1000，D2 900/1150，D3 940/1300ms）",
+   "note": "P159（NO_RELEASE）：只抬 CPU 常数（850/895/935）无效——所有运行实际 CPU 都没越过旧 807ms（max 766ms），保留的 wall 闸（约 800ms）先把搜索切死了；T1 core20×3 −0.0229%（5W/9T/6L）未过门，−0.08% 只是噪声。→ P161（本注）：先只读定位 wall 截止常数与逐例实际 CPU/wall、确认哪个闸先触发；再把 CPU 与 wall 截止一起平移三档（D1 860/1000、D2 900/1150、D3 940/1300ms，逆改逐字节还原 P125），安全线 CPU≤960ms、wall≤1500ms；core20×1 选档→core20×3→core64×3→448×3+ASan→ READY ZIP。"
   },
   {
    "port": 9226,
    "name": "Dot D",
    "state": "running",
-   "task": "P160 阶段预算账本 + 再分配（807ms 内把预算搬到终局 anytime）",
-   "note": "P157（NO_RELEASE）：属性路线关闭 —— 固定工作 60 新 capture×6 角色 360/360 全同；整进程 CPU base 26542.6 / misc 24012.9 / stack 23705.2 / A1 23454.9 / A2 24111.9 / A3 24146.5 ms，相对 misc 最快 A1 仅 1.0238×（<1.03 闸），只省 2.32%（~9.3ms/例）；stack 的 calendar 伤害复现（+22.7%）。→ P160（本注）：先只读拆 800ms 账本（输入/normal/plan/终局各 q125 轮/audit/publish），若预终局搜索 <40ms 直接 NO_RELEASE；否则把低边际收益的预终局搜索预算砍掉、同毫秒数加给终局 anytime，总上限不动 807ms；core20×3→core64×3→448×3→ASan → READY ZIP。"
+   "task": "P160 预算再分配到终局 anytime（core20/core64 已 PASS，正在跑 448×3）",
+   "note": "P160（进行中）：账本——真实 core20 在线 seen<n 搜索均值 51.5ms、中位 22.3、最大 192.4；末次到达 CPU 均值 57.6ms；init+解析+协议 5.6ms；replan45 均值 43.1ms（最大 153.3）是高尾吞噬点；q125 中位 8 轮、共 138 轮 45 次严格改善。候选：core20×3 −0.12384%（5W/12T/3L）PASS；core64×3 −0.10670%（16W/38T/10L）、最差中位 +0.8895%（dev_offline_dag_04 1349→1361）、384/384 strict、0 raw≥1.5×/2×、maxCPU 765.810ms PASS（raw 单对最差 +6.92% stress_online_tree_02 4480→4790，已披露）。现在跑 full_448×3（约 35 分钟）→ 全过再跑 ASan+UBSan 64 → 可能出 READY ZIP（根仅 Solution.cpp）。"
   },
   {
    "port": 9334,
@@ -136,12 +136,11 @@
  "direction": {
   "goal": "唯一目标：超越第一名 johiepu（快照 147,759,521），冲最高分；不要保底、不设止损降级。",
   "accept_bar": "接受线 core64 中位 ΔV ≤ −1.5%（突破候选即可打公榜）",
-  "gate": "压缩门禁：探索层只跑 core20×3→core64×3；过 core64（≤−0.05%）才补 full_448×3 + ASan64 作最终认证；maxCPU 上限按注（P159 ≤960ms 且逐档安全线）",
-  "status": "17:25 巡检：两条线都在 17:24 前后收工、均 NO_RELEASE。P158 把 P156 的 −0.0972% 复验成 +0.0689%（2W/13T/5L），misc+guard 是噪声，关门；P157 属性档最快 A1 整进程仅比 misc 快 2.32%（<1.03 闸），属性路线关门。至此守卫/属性/微提速三条「提速」支线全部关闭，而 P149 证明剩余可用的正收益杠杆只有「真实 CPU 时间」与「时间用什么算法花」。→ 已同时派两注（均压缩门禁，1.5h 时间盒）：P159 把 P125 的终局 CPU 截点从 ~807ms 推向官方 1s 上限（850/895/935 三档，safe line 960ms）直接吃 P149 的时间曲线；P160 先拆 800ms 阶段账本，把预终局低收益搜索的时间搬到终局 anytime。即便两者全过，量级预期 −0.1%~−0.4%，仍远不足追平 #1（需 ~−1.5% 级 / 公榜 +3.26M），但这是当前唯一有实测依据的正期望方向。",
+  "gate": "压缩门禁：core20×3 → core64×3（≤−0.05%）→ 才补 full_448×3 + ASan64 作最终认证；maxCPU 按注（P161 ≤960ms、wall ≤1500ms）",
+  "status": "18:05 巡检：出现第一个真正过核心门的候选——P160（9226，把预终局低收益搜索预算搬到终局 anytime，总上限仍 ~807ms）：core20×3 −0.12384%（5W/12T/3L）PASS，core64×3 −0.10670%（16W/38T/10L）PASS，最差中位 +0.8895%，384/384 strict，maxCPU 765.810ms，正在跑 448×3（约 35 分钟）→ 过了再 ASan64 → 可能出 READY ZIP。注意两点：① 这是量级 ~−0.1% 的改进，按历史映射公榜只值 +几千到几万分，距 #1 的 3.26M 还差两个数量级；② raw 单对最差 +6.92%（stress_online_tree_02 4480→4790），只按中位门通过，448 层需重点看 probe/fresh 与 0 例 ≥1.5×/2×。另一线 P159 证实只抬 CPU 常数没用（wall ~800ms 闸先触发，实际 CPU 从未越过 766ms），P161 已改为 wall+CPU 双时钟同抬（D1 860/1000，D2 900/1150，D3 940/1300ms，CPU≤960、wall≤1500）。",
   "next": [
-   "P159（9225）：三档常数平移 → 逐字节还原证明 → core20×1 真时钟选档 → core20×3 → core64×3 →（过）448×3 + ASan64 → READY ZIP（根仅 Solution.cpp）",
-   "P160（9226）：阶段 A 只读账本（<40ms 预终局搜索即停）→ 阶段 B 单因素预算再分配（总上限仍 807ms）→ 固定 20/20 + tape 60/60 strict → core20×3 → core64×3 →（过）448×3 + ASan64 → READY ZIP",
-   "若任一 READY：今日配额 0/15 未用（24:00 清零），可按门禁核对后打公榜试投；提交前核对登录态 hw078304043010658 与「已报名」；未超冠军立刻 BEST_BACKUP 重锁",
+   "P160（9226）：full_448×3（~35 分钟）→ 若 448/448 strict、probe288/fresh96 ≤ +0.05%、0 例 ≥1.5×/2×、maxCPU ≤815ms → ASan+UBSan 64 → READY ZIP（根仅 Solution.cpp）。出来后在下一轮巡检核对门禁，再决定是否用今日 0/15 配额打公榜试投（提交前核对登录态 hw078304043010658 与「已报名」；未超冠军立刻 BEST_BACKUP 重锁）",
+   "P161（9225）：只读定位 wall 闸 → 三档双时钟同抬 → core20×1 选档 → core20×3 → core64×3 →（过）448×3 + ASan64 → READY ZIP",
    "9224 / 9334 仍被 AI4S 占用，不动"
   ]
  },
@@ -374,8 +373,8 @@
    "id": "P159",
    "line": "9225",
    "topic": "budget dilation: raise P125 terminal anytime CPU deadline constants from ~807ms toward official 1s limit; tiers T1 C=850, T2 C=895, T3 C=935 (constants-only shift keeping relative gaps 807/806/788, wall unchanged); stage1 true-clock core20x1 curve per tier vs 807; then compressed gate core20x3 -> core64x3 -> (pass) full_448x3 + ASan/UBSan 64 -> READY ZIP. Hard safe line: any run CPU > C+12ms or >960ms voids tier",
-   "result": "DISPATCHED_2027-01-02T17:25",
-   "detail": "rationale: P149 time-benefit curve (cap12 800->1500ms -0.432%, ->3000ms -0.624%; wide12 ->3000ms -0.763%, ->6000ms -1.113%, ->12000ms -1.410%); P125 formal maxCPU only 765-766ms vs official 1000ms. Gates: tier chosen = most negative core20x1 dV (none better -> NO_RELEASE); core20x3 median <= -0.05%, worst median <= +1%, 0 >=1.5x, strict all, maxCPU <= 960; core64x3 same main gate, 0 >=1.5x/2x, 384"
+   "result": "NO_RELEASE",
+   "detail": "P125 CPU deadline constants-only shift (8 literals; inverse restores P125 byte-identical; g++14.2 -std=c++20 -O2 clean): T1 CPU 850 / T2 895 / T3 935. core20x1 true-clock: T1 -0.084822% (6/13/1, maxCPU 765.555ms), T2 +0.108570% (4/12/4, 765.966ms), T3 -0.066404% (4/11/5, 764.555ms). Picked T1 per pre-registration -> formal new core20x3: equal median -0.022933% (5W/9T/6L), worst median +0.633714%, "
   },
   {
    "id": "P160",
@@ -383,6 +382,13 @@
    "topic": "stage CPU ledger + budget reallocation: keep total CPU cap ~807ms; read-only ledger of where 800ms goes (input/normal/plan/terminal q125 rounds/audit/publish) on core20; if pre-terminal search < 40ms -> NO_RELEASE immediately; else single-factor candidate trimming lowest-marginal pre-terminal search budget and donating ms to terminal anytime end; fixed-count 20/20 + tape 60/60 strict; compressed gate core20x3 -> core64x3 -> (pass) full_448x3 + ASan64 -> READY ZIP",
    "result": "DISPATCHED_2027-01-02T17:25",
    "detail": "rationale: P149 time-benefit index positive up to 12s; P142 core64 stage shares normal 2.988% / plan 1.570% / terminal 98.405% of sum-D; P150-152 exact speedups only reached whole-process ~1.05-1.15x. Gates: core20x3 equal median <= -0.05%, worst median <= +1%, 0 >=1.5x, strict all, maxCPU <= 815; core64x3 same, 384/384 strict; 448x3 448/448, probe288/fresh96 <= +0.05%; ASan+UBSan 64 CLEAN. Branch"
+  },
+  {
+   "id": "P161",
+   "line": "9225",
+   "topic": "dual-clock dilation: P159 showed wall fence (~800ms) binds before CPU fence; first read-only locate the wall deadline constants and per-case actual CPU/wall + which fence fires; then shift BOTH CPU and wall deadline constants (inverse restores P125 byte-identical): D1 CPU860/W1000, D2 CPU900/W1150, D3 CPU940/W1300; safe lines CPU<=960ms, wall<=W+50 and <=1500ms; core20x1 pick best -> core20x3 -> core64x3 -> (pass) 448x3 + ASan64 -> READY ZIP",
+   "result": "DISPATCHED_2027-01-02T18:05",
+   "detail": "prompt P161_dot_c.txt (2710 chars) sent True + prompt echoed, Dot typing. If diagnosis shows wall is not the binding fence (or wall constants cannot be shifted cleanly) -> NO_RELEASE immediately. Branch dot/p161-dual-clock-dilation; time box 1.5h; 30min checkpoint: wall fence localization + 3-tier core20x1 curve."
   }
  ],
  "dead_ends": [
@@ -417,7 +423,8 @@
   "编译属性叠满（P154 stack v3）：固定工作 1.093× vs P125 但 calendar125 属性使 calendar 慢 23.4%，anytime 仅 1.0015× vs misc；真时钟 pilot20 +0.023% FAIL → 属性叠加不呈乘积；转 P157 去掉 calendar125 属性的选择性档",
   "P156 自加的「每对 raw ≤+1%」硬闸不可用（P156 misc+guard）：pilot_20 等权 −0.0972%、最差中位 +0.395%、120/120 strict，却因 stress_tight_mem_02 单对 7304→7402（+1.34%）失手；该例 P125 自身三轮 7342/7352/7304、固定 tape 轮 7430/7382/7362，抖动 1.3–1.5% → raw 单对阈值落在测量噪声内，降为诊断项",
   "P158 misc+guard（c87a6472）独立复验 core20×3 = +0.0689%（2W/13T/5L），与 P156 的 −0.0972% 合并为噪声（±0.08%）→ 守卫+misc 路线关闭",
-  "P157 属性档 A1 整进程仅 1.0238× vs misc（<1.03 闸；stack 1.013×、A2 0.996×、A3 0.994×）→ 选择性编译属性路线关闭"
+  "P157 属性档 A1 整进程仅 1.0238× vs misc（<1.03 闸；stack 1.013×、A2 0.996×、A3 0.994×）→ 选择性编译属性路线关闭",
+  "P159 只抬 CPU 截止常数（850/895/935ms）无效：wall ~800ms 闸先触发，实际 CPU 从未越过旧 807ms（max 766ms），T1 core20×3 −0.0229% FAIL → 单改 CPU 常数无收益，必须连 wall 一起改"
  ],
  "rules": [
   "自动巡检：云端定时任务每小时 :00 唤醒一次（08:00 起，至 01-03 18:00），检查 9225/9226 两条线：Dot 一空闲立刻派下一单，结果写回本看板",
@@ -774,10 +781,6 @@
   }
  ],
  "logs": [
-  "[2027-01-02T15:05:00+08:00] [patrol] dispatched P154->9225 (stack v3: P152-misc sha fae4934b + P153-D attributes, 4-impl fixed-work table, pre-registered core20x3->core64x3->448x3+ASan64 -> READY) and P155->9226 (probe0218 cliff root cause: read-only instrumen",
-  "[2027-01-02T15:52:00+08:00] [patrol] 15:52 patrol: env switched vm->Windows; 9225/9226 CDP up (9334 refused, AI4S); peek_dots read P154/P155 final replies; branches fetched (dot/p154-stack-v3@6ef4b8f, dot/p155-cliff-guard@2f2e860); reports saved to %TEMP%\\P154",
-  "[2027-01-02T15:52:00+08:00] [patrol] P154 NO_RELEASE (9225, stack v3 = P152-misc + P153-D attrs): src ec8bf659 342,696B -> binary 1,971,880B (.text 1,733,878B = 2.215x misc); inverse-delete restores misc/P125 byte-identical; fixed 20/20 + tape 60/60 (old40+new",
-  "[2027-01-02T15:52:00+08:00] [patrol] P155 NO_RELEASE (9226) but DEFECT CONFIRMED: post-audit-fence in commit88 refuses a fully V74+slow+outer-audit verified better candidate (returns false, candidate destroyed). probe0218 normal V {3,973,880:7, 3,983,766:13} n",
   "[2027-01-02T15:52:00+08:00] [patrol] dispatched P156->9225 (misc+guard solid candidate: port guard into fae4934b, prove guard removal restores misc + guard-only==P155, normal tape 60/60, stress repair, probe0218 5-run distribution, core20x3->core64x3->448x3+AS",
   "[2027-01-02T17:05:00+08:00] [patrol] 17:05 patrol: env switched vm->Windows; 9225/9226 CDP up (9334 refused, AI4S); peek_dots read P156 final reply (NO_RELEASE) and P157 (BLOCKED: needs P152-misc.cpp); fetched origin/dot/p156-misc-guard@035ad5d; report+manifes",
   "[2027-01-02T17:05:00+08:00] [patrol] P156 NO_RELEASE (9225, P152-misc + P156 guard c87a6472, 343,124B, +565B in p65 only): inverse patch restores misc fae4934b byte-identical; same guard on P125 == P155 guard c02f35b6; g++14.2 -std=c++20 -O2 clean. Fixed-count",
@@ -787,6 +790,10 @@
   "[2027-01-02T17:25:00+08:00] [patrol] P158 NO_RELEASE (9225, frozen misc+guard c87a6472 343,124B): independent NEW core20x3 equal median +0.06889650% (2W/13T/5L), worst median +0.731797%, 120/120 strict, maxCPU 765.804ms, raw>1% 2/60 diagnostic only -> core med",
   "[2027-01-02T17:25:00+08:00] [patrol] P157 NO_RELEASE (9226, selective attrs on misc): 360/360 strict replay identical; whole-process CPU ms base 26542.615 / misc 24012.871 / stack 23705.203 / A1 23454.900 / A2 24111.920 / A3 24146.537; vs misc stack 1.012979x,",
   "[2027-01-02T17:25:00+08:00] [patrol] dispatched P159->9225: budget dilation, P125 CPU deadline constants ~807 -> tiers T1 850 / T2 895 / T3 935ms (constants-only, relative gaps kept, wall unchanged; inverse restores P125 byte-identical); stage1 true-clock core",
-  "[2027-01-02T17:25:00+08:00] [patrol] dispatched P160->9226: stage CPU ledger (read-only, core20) of pre-terminal vs terminal q125 rounds; if pre-terminal search <40ms -> NO_RELEASE; else single-factor reallocation donating ms to terminal anytime end within sam"
+  "[2027-01-02T17:25:00+08:00] [patrol] dispatched P160->9226: stage CPU ledger (read-only, core20) of pre-terminal vs terminal q125 rounds; if pre-terminal search <40ms -> NO_RELEASE; else single-factor reallocation donating ms to terminal anytime end within sam",
+  "[2027-01-02T18:05:00+08:00] [patrol] 18:05 patrol: 9225/9226 CDP up (9334 refused, AI4S); peek_dots read P159 final (NO_RELEASE), P160 mid-results (RUNNING), fetched origin/dot/p159-budget-dilation@42a1916, report saved %TEMP%\\P159_REPORT.md (18552B).",
+  "[2027-01-02T18:05:00+08:00] [patrol] P159 NO_RELEASE (9225, CPU deadline constants-only 850/895/935; 8 literals, inverse restores P125, 0 warn): core20x1 T1 -0.084822% (6/13/1), T2 +0.108570% (4/12/4), T3 -0.066404% (4/11/5); picked T1 -> formal core20x3 -0.02",
+  "[2027-01-02T18:05:00+08:00] [patrol] P160 MID (9226): ledger: real core20 online seen<n search mean 51.471ms/median 22.328/max 192.403; last-arrival CPU mean 57.571; init+parse+protocol 5.584ms; replan45 mean 43.091 (max 153.29) = high-tail sink; q125 median 8",
+  "[2027-01-02T18:05:00+08:00] [patrol] dispatched P161->9225: dual-clock dilation. First read-only locate wall deadline constants + per-case actual CPU/wall + which fence fires; if wall is not the binding fence -> NO_RELEASE. Candidate: shift BOTH CPU and wall d"
  ]
 }
